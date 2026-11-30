@@ -1,0 +1,50 @@
+College Server Activity Log
+===========================
+
+Append new server actions at the end, using the format in rules.txt. This
+initial tracked copy preserves the recorded actions and uses project-relative
+paths. The original detailed log is in .local/logs.txt on the initial checkout.
+
+**********************
+TIMESTAMP: 2026-11-30 19:31 IST
+ACTION: Created the initial project directory tree.
+SERVER_LOCATION: rtlKGD project root
+EVIDENCE: The 21 created leaf paths are listed in directory-structure.md.
+RESULT: Directory tree created, with zero files at this step.
+
+**********************
+TIMESTAMP: 2026-11-30 19:36 IST
+ACTION: Copied the original Lab 5 FIFO RTL into the project.
+SERVER_LOCATION: rtl/fifo16x8_m2.v
+SOURCE: Verilog Lab 5, rtl/fifo16x8_m2.v
+RESULT: Exact byte match, 2120 bytes and 65 lines.
+RTL_SHA256: a21bf27675b7932d51a8d288967ab97fd8af76667fb6fd765c87967204e8286a
+
+**********************
+TIMESTAMP: 2026-11-30 19:49 IST
+ACTION: Copied the FIFO RTL and the revised testbench. The testbench changed
+        aw/dw to 4/8, used active-low rst_n, and added VCD dumping.
+SERVER_LOCATION: rtl/fifo16x8_m2.v and tb/fifo16x8_m2_tb.v
+SOURCE: Verilog Lab 5 RTL and a testbench adapted from Verilog Lab 5.
+RESULT: Verified the copied source checksums. RTL 2120 bytes, TB 2078 bytes.
+RTL_SHA256: a21bf27675b7932d51a8d288967ab97fd8af76667fb6fd765c87967204e8286a
+TB_SHA256: 7f67d0cd62e3f63cb110b148b1d36218e479d89e2bc3019c96f517da31f07672
+
+**********************
+TIMESTAMP: 2026-11-30 19:56 IST
+ACTION: Ran RTL simulation for fifo16x8_m2 with fifo16x8_m2_tb.
+STAGE: RTL simulation
+TOOL_VERSION: Cadence Xcelium 20.09-s012
+RUN_DIR: sim/rtl/
+COMMAND: xrun -64bit -access +rwc -timescale 1ns/1ps ../../rtl/fifo16x8_m2.v ../../tb/fifo16x8_m2_tb.v
+SERVER_LOCATION: sim/rtl/
+EVIDENCE:
+- sim/rtl/fifo16x8_m2.vcd (7612 bytes)
+- sim/rtl/xrun.log (4073 bytes)
+- sim/rtl/xrun.history
+- sim/rtl/xcelium.d/ (compiled work directory)
+RESULT: Recorded PASS, exit code 0, finish at 2220 ns, license checkout OK.
+        Zero errors, zero RTL warnings, and one TB empty-parentheses warning.
+        Recorded checks covered all 16 writes, full assertion at 710 ns and
+        2070 ns, overflow and underflow protection, FIFO readback, and empty
+        transitions at 110 ns, 1390 ns, and 1470 ns.

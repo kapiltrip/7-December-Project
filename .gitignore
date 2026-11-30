@@ -1,0 +1,11 @@
+# Private access notes and original server records
+/.local/
+
+# Generated run data
+xcelium.d/
+*.shm/
+*.vcd
+xrun.log
+xrun.history
+/synth/runs/
+/pnr/runs/

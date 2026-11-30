@@ -1,0 +1,78 @@
+Project Rules
+=============
+
+1. Shared-server scope and approval
+-----------------------------------
+- Use the rtlKGD project root recorded in .local/InformationAndLocations.txt.
+  Verify the current and resolved target paths before writing. Keep Kapil's
+  real name out of server paths and leave other users' files and shared
+  settings alone.
+- Keep local edits within the scope Kapil authorized for the current task.
+- Confirm that Kapil's authorization covers creating or populating server
+  project files. Ask before irreversible actions, including deletion of
+  server data, and before replacing an existing saved baseline. Proceed within
+  approval already given for the current task.
+- Treat Kapil's RTL, testbenches, and lab source files as read-only by
+  default. Edit them only at his explicit request. For an authorized project
+  copy, record the origin, revision, and any differences from the original.
+- Use the local access reference for login and host details. Keep credentials,
+  internal endpoints, and raw logs with private details in Git-ignored storage.
+  Prefer the college-approved credential store when one is available.
+
+2. Inputs, constraints, and run folders
+---------------------------------------
+- Before a run, confirm the top, RTL and testbench inputs, parameters, tool
+  version, and library set that the stage needs. For synthesis and timing,
+  record the clock target, relevant I/O assumptions, and library corners.
+- Put design settings in config/, timing constraints in constraints/, and
+  stage-specific Tcl under that stage's scripts/ folder. Check source and
+  constraint revisions or hashes before reporting a repeatable run.
+- Give each new experiment a distinct run ID. Use that ID in stage run folders
+  where supported and in the logs. Record the upstream run ID if reusing an
+  output such as the synthesized netlist. Keep a successful baseline available
+  for comparisons.
+- Retain raw waveforms, generated tool databases, and full run logs with their
+  run. Use reports/ for selected evidence and release/ for reviewed handoff
+  files. The GitHub record uses shareable project files, relative paths, and
+  result summaries. Follow the college's permissions for RTL, PDKs, and
+  generated images or data before copying those artifacts into Git.
+
+3. Verification and logging
+---------------------------
+- Check the content of the expected outputs and the outcome of each stage.
+  Review errors, relevant warnings, and unconstrained timing paths. Record
+  any remaining issues with the result. For simulation, distinguish a
+  self-checking pass, a manual waveform check, and an exit code.
+- Append each completed or attempted server action to logs.txt. Preserve
+  previous entries. Start with ********************** and record TIMESTAMP
+  (YYYY-MM-DD HH:MM IST), ACTION, SERVER_LOCATION (project-relative), and
+  RESULT. Include STAGE and RUN_ID for a run. Record SOURCE and revision or
+  checksum for copied files, plus TOOL_VERSION, COMMAND, and EVIDENCE for a
+  tool run when available.
+- Document a failure, skipped check, or blocked stage explicitly. Mark a
+  rerun as such and link it to its inputs so results can be compared.
+
+4. Server, local notes, and GitHub
+---------------------------------
+1. At the start of a server session, verify the server project root and
+   compare the relevant live paths and active run with directory-structure.md.
+   Use the latest local and GitHub notes to identify what needs reconciling.
+2. After each meaningful server change, verify the affected paths. Update
+   directory-structure.md when a project path is added, moved, or removed.
+   Record the observation time and where it came from. Group tool-generated
+   files inside a named work directory when individual paths add no value.
+3. Update CleanContext.txt when the current status, evidence, or next action
+   changes. Update InformationAndLocations.txt when the environment or
+   reference locations change. Append the outcome and paths to logs.txt.
+4. Before closing the work session, check the diff and stage the intended,
+   shareable files. Confirm the remote is kapiltrip/7-December-Project.
+   Commit and push to the existing project branch. Verify that GitHub's
+   branch tip matches local HEAD and check git status. Any files copied
+   from GitHub back to the server follow section 1.
+5. If one side is unavailable, record which side is pending and keep the
+   local update. On reconnection, reconcile from the verified server state
+   and current GitHub branch. Resolve differences while preserving both the
+   server evidence and any independent GitHub work.
+
+A local documentation edit uses the same commit and push steps. The server
+snapshot date changes when new server evidence is recorded.

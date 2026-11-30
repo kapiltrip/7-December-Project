@@ -1,0 +1,36 @@
+Project Environment and Locations
+=================================
+
+Server access
+-------------
+The project uses SSH on the shared college EDA server. On this checkout,
+.local/InformationAndLocations.txt contains the prior access reference,
+absolute installation paths, and the approved server project root. Follow the
+college's access procedure and the boundaries in rules.txt.
+
+Project paths in tracked notes are relative to rtlKGD/. The server tree and
+stage folders are indexed in directory-structure.md. The original FIFO source
+and testbench came from Verilog Lab 5. The local ReportsFormat/ folder is
+reserved for report templates.
+
+Environment recorded on 2026-11-30
+----------------------------------
+- Cadence is the primary flow on the college server. Start csh and load
+  ~/cshrc_cad. Xcelium license checkout succeeded during the recorded run.
+- Use the command line for batch runs and report inspection. The X11 client is
+  available when a GUI view or a layout screenshot is needed.
+- Xcelium 20.09 for RTL and gate-level simulation. The build recorded in
+  logs.txt is 20.09-s012.
+- Genus 20.1 Common UI for synthesis, Conformal 20.2 for equivalence, and
+  Innovus 20.1 for place and route.
+- Quantus 21.1 for RC extraction, Tempus and Voltus (SSV202) for timing and
+  power, and PVS 20.1 for physical verification.
+- The inventory also recorded Assura 4.1, Virtuoso IC6.1.8, Mentor/Siemens,
+  Silvaco TCAD, and Vivado 2020.2. It recorded a stale Synopsys setup reference
+  and no corresponding tool installation.
+- The 45 nm setup uses gsclib045 / gpdk045. The prior inventory lists slow,
+  typical, and fast Liberty files, technology and macro LEF, the Quantus
+  technology file, PVS decks, and the GDS stream map.
+- Recheck the executable, library files, and license for the next stage when
+  the server session resumes. Record any changed version or location here and
+  in the local access reference as applicable.

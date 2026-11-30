@@ -1,0 +1,32 @@
+Current Project Context
+=======================
+
+Active design       fifo16x8_m2, single-clock 16x8 synchronous FIFO
+Parameters          aw=4, dw=8
+Clock and reset     clk, active-low asynchronous rst_n
+Target libraries    Cadence gsclib045 / gpdk045, 45 nm
+Current milestone   Prepare a repeatable Genus 20.1 synthesis run
+Last server result  2026-11-30 19:56 IST, Xcelium RTL simulation PASS
+Snapshot basis      Saved local records from 2026-11-30
+
+Last recorded simulation
+------------------------
+- Full and empty transitions, 16-entry readback, overflow protection, and
+  underflow protection were checked. Simulation ended at 2220 ns.
+- The run reported zero errors, zero RTL warnings, and one testbench warning
+  for empty parentheses. See logs.txt for the command and input checksums.
+- The RTL copy matched the original Lab 5 source byte for byte. The testbench
+  used the revised parameter settings, reset polarity, and VCD dump.
+
+Next action
+-----------
+Confirm the clock target and I/O timing assumptions. When Kapil authorizes
+populating the server files, prepare config/design.tcl, constraints/fifo16x8.sdc,
+and synth/scripts/synth.tcl. Capture the mapped netlist, timing and area reports,
+and the exact constraints used.
+
+Resume work
+-----------
+Read rules.txt for scope and approvals, directory-structure.md for the latest
+recorded layout, InformationAndLocations.txt for the environment, and logs.txt
+for the evidence. Refresh the layout and tool checks on the next server visit.
