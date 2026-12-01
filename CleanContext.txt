@@ -22,14 +22,14 @@ Local FIFO files and verification
 ---------------------------------
 - rtl/fifo16x8_m2.v is a byte-for-byte copy of the original Lab 5 RTL.
   SHA-256 a21bf27675b7932d51a8d288967ab97fd8af76667fb6fd765c87967204e8286a
-- tb/fifo16x8_m2_a_tb.v matches the simplified Lab 5 self-checking bench.
-  It follows the Lab 5 reset, write, and read tasks and compares expected
-  bytes and flags directly.
-  SHA-256 6aab57830188f63386ed02d5515c1ede703fe82bb555b06a7a63bf7ce96082a2
+- tb/fifo16x8_m2_a_tb.v matches the Lab 5 self-checking bench. An array
+  and entry count model the FIFO and supply expected data and flags.
+  SHA-256 4c698c746e866283ade5731f309b9afd1d9da8caffa3e356eada2747ce0c5501
 - 2026-12-01 local runs in ModelSim 2020.1 and Icarus Verilog 12.0 passed
-  reset, 16 ordered readbacks, overflow, underflow, and reuse at 1480 ns.
-  An injected read error triggered a failure. Icarus reported that the
-  original RTL inherits its timescale from the testbench.
+  at 1880 ns. The tests cover ordered readback, overflow, underflow,
+  interleaved and simultaneous reads and writes, and reset with data
+  queued. The checker caught injected read and overflow faults. Icarus
+  reported that the original RTL inherits its timescale from the bench.
 
 Next action
 -----------
