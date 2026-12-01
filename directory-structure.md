@@ -4,7 +4,7 @@
 
 ## College server
 
-**Latest recorded state** · 30 November 2026, 19:56 IST. The tree combines the directories recorded in the 19:31 creation entry with the subsequent source copies and RTL simulation artifacts. Paths are relative to the `rtlKGD/` project root. The next server session will verify this snapshot against the live directory. [logs.txt](logs.txt)
+**Latest recorded state** · 1 December 2026, 17:05 IST (verified live against the server `rtlKGD/` directory). Paths are relative to the `rtlKGD/` project root. [logs.txt](logs.txt)
 
 ```text
 rtlKGD/
@@ -32,6 +32,11 @@ rtlKGD/
 │   ├── gls/
 │   └── rtl/
 │       ├── fifo16x8_m2.vcd
+│       ├── rtl_selfcheck_20261201/
+│       │   ├── fifo16x8_m2_a.vcd
+│       │   ├── xcelium.d/
+│       │   ├── xrun.history
+│       │   └── xrun.log
 │       ├── xcelium.d/
 │       ├── xrun.history
 │       └── xrun.log
@@ -43,13 +48,14 @@ rtlKGD/
 │   │       └── reports/
 │   └── scripts/
 └── tb/
+    ├── fifo16x8_m2_a_tb.v
     └── fifo16x8_m2_tb.v
 ```
 
 | Stage | Recorded state |
 | --- | --- |
-| RTL and testbench | Source copies verified by checksum |
-| RTL simulation | Pass recorded with waveform and run log in `sim/rtl/` |
+| RTL and testbench | `rtl/fifo16x8_m2.v` unchanged and `tb/fifo16x8_m2_a_tb.v` added; all copies verified by SHA-256 (baseline `tb/fifo16x8_m2_tb.v` preserved) |
+| RTL simulation | Self-checking Xcelium PASS (`rtl_selfcheck_20261201`, 1880 ns, VCD + log in `sim/rtl/rtl_selfcheck_20261201/`); 2026-11-30 baseline preserved in `sim/rtl/` |
 | Synthesis | Run folders created. Config, SDC, and Genus Tcl are pending |
 | Equivalence, place and route, extraction, timing, physical verification, and release | Stage folders created. Results are pending in the saved record |
 

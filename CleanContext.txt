@@ -6,17 +6,20 @@ Parameters          aw=4, dw=8
 Clock and reset     clk, active-low asynchronous rst_n
 Target libraries    Cadence gsclib045 / gpdk045, 45 nm
 Current milestone   Prepare a repeatable Genus 20.1 synthesis run
-Last server result  2026-11-30 19:56 IST, Xcelium RTL simulation PASS
-Snapshot basis      Saved local records from 2026-11-30
+Last server result  2026-12-01 17:05 IST, Xcelium self-checking RTL simulation PASS (rtl_selfcheck_20261201)
+Snapshot basis      Live server verification on 2026-12-01 17:05 IST
 
 Last recorded simulation
 ------------------------
-- Full and empty transitions, 16-entry readback, overflow protection, and
-  underflow protection were checked. Simulation ended at 2220 ns.
-- The run reported zero errors, zero RTL warnings, and one testbench warning
-  for empty parentheses. See logs.txt for the command and input checksums.
-- The RTL copy matched the original Lab 5 source byte for byte. The testbench
-  used the revised parameter settings, reset polarity, and VCD dump.
+- Run ID rtl_selfcheck_20261201 (Cadence Xcelium 20.09-s012) in
+  sim/rtl/rtl_selfcheck_20261201/ passed self-checking verification against
+  the reference model ("PASS fifo16x8_m2_a_tb: FIFO matched the reference
+  model"), exit code 0, finishing at 1880 ns with fifo16x8_m2_a.vcd dumped.
+- Zero errors and zero warnings in both fifo16x8_m2.v and fifo16x8_m2_a_tb.v
+  (1 benign external DLCPTH warning from an unrelated entry in shared cds.lib).
+- rtl/fifo16x8_m2.v on server matched the original Lab 5 source byte for byte
+  (unchanged). tb/fifo16x8_m2_a_tb.v was copied to server and checksum-verified;
+  prior baseline tb/fifo16x8_m2_tb.v and 2026-11-30 sim/rtl/ run are preserved.
 
 Local FIFO files and verification
 ---------------------------------

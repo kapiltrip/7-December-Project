@@ -48,3 +48,35 @@ RESULT: Recorded PASS, exit code 0, finish at 2220 ns, license checkout OK.
         Recorded checks covered all 16 writes, full assertion at 710 ns and
         2070 ns, overflow and underflow protection, FIFO readback, and empty
         transitions at 110 ns, 1390 ns, and 1470 ns.
+
+**********************
+TIMESTAMP: 2026-12-01 17:04 IST
+ACTION: Verified rtl/fifo16x8_m2.v unchanged on server and copied the self-checking
+        testbench fifo16x8_m2_a_tb.v (preserving tb/fifo16x8_m2_tb.v).
+SERVER_LOCATION: rtl/fifo16x8_m2.v (verified unchanged) and tb/fifo16x8_m2_a_tb.v (added)
+SOURCE: Local project copies rtl/fifo16x8_m2.v and tb/fifo16x8_m2_a_tb.v (matching Verilog Lab 5).
+RESULT: Exact byte-for-byte SHA-256 match. RTL 2120 bytes (65 lines), TB 3946 bytes (144 lines).
+RTL_SHA256: a21bf27675b7932d51a8d288967ab97fd8af76667fb6fd765c87967204e8286a
+TB_SHA256: 42af534e105966e73dd7ed7a5a0c9886b47241cfb3002a6eb3801aa1a5baf9fb
+
+**********************
+TIMESTAMP: 2026-12-01 17:05 IST
+ACTION: Ran self-checking RTL simulation for fifo16x8_m2 with fifo16x8_m2_a_tb
+        in a dedicated run folder (preserving the 2026-11-30 baseline in sim/rtl/).
+STAGE: RTL simulation
+RUN_ID: rtl_selfcheck_20261201
+TOOL_VERSION: Cadence Xcelium 20.09-s012
+RUN_DIR: sim/rtl/rtl_selfcheck_20261201/
+COMMAND: xrun -64bit -access +rwc -timescale 1ns/1ps ../../../rtl/fifo16x8_m2.v ../../../tb/fifo16x8_m2_a_tb.v +dump
+SERVER_LOCATION: sim/rtl/rtl_selfcheck_20261201/
+EVIDENCE:
+- sim/rtl/rtl_selfcheck_20261201/fifo16x8_m2_a.vcd (14445 bytes)
+- sim/rtl/rtl_selfcheck_20261201/xrun.log (3905 bytes)
+- sim/rtl/rtl_selfcheck_20261201/xrun.history (134 bytes)
+- sim/rtl/rtl_selfcheck_20261201/xcelium.d/ (compiled work directory)
+RESULT: Self-checking PASS ("PASS fifo16x8_m2_a_tb: FIFO matched the reference model"),
+        exit code 0, finish at 1880 ns (5 s runtime), Xcelium license checkout OK.
+        Zero errors and zero warnings in both fifo16x8_m2 and fifo16x8_m2_a_tb
+        (1 benign external DLCPTH warning from an unrelated entry in shared cds.lib).
+        Covers reset, full 16-entry fill and overflow, full drain and underflow,
+        interleaved ops, simultaneous read/write, and reset with data queued.
