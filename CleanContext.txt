@@ -31,9 +31,12 @@ Interim report draft
   At each report revision, read the relevant pages of the original PVL395
   interim-report PDF in ReportsFormat/ and compare the rendered Word output
   against those pages. Use pages 1–2 when updating the opening pages.
-- Use A4 pages and Times New Roman. Heading 1 is centered at 14 pt with
-  automatic chapter numbers. Heading 2 is 12 pt bold uppercase, Heading 3
-  is 12 pt title case, and Heading 4 is 12 pt italic.
+- Use A4 portrait (210 x 297 mm) and black Times New Roman text. A Word
+  conversion can help confirm fonts. Measure page geometry in the original
+  PDF since conversion can change pagination.
+- Heading 1 is centered at 14 pt with automatic chapter numbers. Heading 2
+  is 12 pt bold uppercase, Heading 3 is 12 pt title case, and Heading 4 is
+  12 pt italic.
 - Keep the 250-word abstract on one page. Start visible page numbering at
   iii on the abstract and restart with Arabic 1 at Chapter 1.
 - Word builds the contents from Headings 1 and 2. The figure and table
