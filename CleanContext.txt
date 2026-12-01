@@ -25,6 +25,23 @@ populating the server files, prepare config/design.tcl, constraints/fifo16x8.sdc
 and synth/scripts/synth.tcl. Capture the mapped netlist, timing and area reports,
 and the exact constraints used.
 
+Interim report draft
+--------------------
+- The local Word draft is ReportFiles/RTL to GDSII Interim Report.docx.
+  Use the PVL395 interim-report PDF in ReportsFormat/ as the format reference.
+- Use A4 pages and Times New Roman. Heading 1 is centered at 14 pt with
+  automatic chapter numbers. Heading 2 is 12 pt bold uppercase, Heading 3
+  is 12 pt title case, and Heading 4 is 12 pt italic.
+- Keep the 250-word abstract on one page. Start visible page numbering at
+  iii on the abstract and restart with Arabic 1 at Chapter 1.
+- Word builds the contents from Headings 1 and 2. The figure and table
+  lists use numbered Word captions with the chapter prefix from Heading 1.
+  Refresh captions and all three indexes in Word, then verify pagination.
+  Place table captions above tables and figure captions below centered figures.
+- The draft uses the 16x8 FIFO and the recorded Xcelium run. Fill the
+  cover and declaration details once confirmed. Add synthesis, timing,
+  layout, and signoff evidence as results are recorded.
+
 Resume work
 -----------
 Read rules.txt for scope and approvals, directory-structure.md for the latest
