@@ -28,7 +28,9 @@ and the exact constraints used.
 Interim report draft
 --------------------
 - The local Word draft is ReportFiles/RTL to GDSII Interim Report.docx.
-  Use the PVL395 interim-report PDF in ReportsFormat/ as the format reference.
+  At each report revision, read the relevant pages of the original PVL395
+  interim-report PDF in ReportsFormat/ and compare the rendered Word output
+  against those pages. Use pages 1–2 when updating the opening pages.
 - Use A4 pages and Times New Roman. Heading 1 is centered at 14 pt with
   automatic chapter numbers. Heading 2 is 12 pt bold uppercase, Heading 3
   is 12 pt title case, and Heading 4 is 12 pt italic.
@@ -38,9 +40,13 @@ Interim report draft
   lists use numbered Word captions with the chapter prefix from Heading 1.
   Refresh captions and all three indexes in Word, then verify pagination.
   Place table captions above tables and figure captions below centered figures.
-- The draft uses the 16x8 FIFO and the recorded Xcelium run. Fill the
-  cover and declaration details once confirmed. Add synthesis, timing,
-  layout, and signoff evidence as results are recorded.
+- The draft uses the 16x8 FIFO and the recorded Xcelium run. The cover and
+  declaration contain the confirmed student and supervisor details.
+  Add synthesis, timing, layout, and signoff evidence as results are recorded.
+- The local presentation opens with the two supplied template slides in
+  ReportFiles/RTL to GDSII Interim Presentation.pptx. The cover lists the
+  supervisors. Slide 2 lists the evaluation panel and its speaker notes
+  record the session details.
 
 Resume work
 -----------
