@@ -18,6 +18,18 @@ Last recorded simulation
 - The RTL copy matched the original Lab 5 source byte for byte. The testbench
   used the revised parameter settings, reset polarity, and VCD dump.
 
+Local FIFO files and verification
+---------------------------------
+- rtl/fifo16x8_m2.v is a byte-for-byte copy of the original Lab 5 RTL.
+  SHA-256 a21bf27675b7932d51a8d288967ab97fd8af76667fb6fd765c87967204e8286a
+- tb/fifo16x8_m2_a_tb.v matches the new Lab 5 self-checking bench. It uses
+  a reference queue, directed boundary and wrap tests, and seeded traffic.
+  SHA-256 5b3221e57f4e38d3c73df2a425beb8e2589e53a2c41ac10349ac712a1a12c3a1
+- 2026-12-01 local checks passed 646 clock cycles and two asynchronous
+  reset checks in ModelSim 2020.1 and Icarus Verilog 12.0. An injected read
+  data error was detected in a temporary copy. Icarus reported that the
+  original RTL inherits its timescale from the testbench.
+
 Next action
 -----------
 Confirm the clock target and I/O timing assumptions. When Kapil authorizes
