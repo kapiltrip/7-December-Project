@@ -4,10 +4,11 @@ Current Project Context
 Active design       fifo16x8_m2, single-clock 16x8 synchronous FIFO
 Parameters          aw=4, dw=8
 Clock and reset     clk, active-low asynchronous rst_n
-Target libraries    Cadence gsclib045 / gpdk045, 45 nm
-Current milestone   Genus preflight complete. Synthesis file locations are ready for review.
+Target libraries    Cadence gsclib045 / gpdk045 used in preflight
+Recommended kit     Cadence gsclib090 / gpdk090 for the first mapped run
+Current milestone   Synthesis paths, library recommendation, and SDC assumptions are ready for review.
 Last server result  2026-12-02, Genus license and RTL elaboration verified (syn_genus_20261202_01)
-Snapshot basis      FIFO inputs and synthesis paths verified live on 2026-12-02 09:08 IST
+Snapshot basis      FIFO and synthesis paths checked at 09:08 IST, library views audited at 09:19 IST, 2026-12-02
 
 Last recorded simulation
 ------------------------
@@ -42,15 +43,29 @@ Genus preflight
   fifo16x8_m2 without unresolved references. A test clock confirmed that
   Genus interprets a 20 ns SDC period as 20,000 ps.
 - The recorded typical.lib (45 nm, 1.2 V, 25 C) has zero area for all
-  477 cells. Use a matching Liberty view with populated cell areas
-  for the baseline area report.
+  477 cells.
+
+Synthesis recommendation
+------------------------
+- Use the campus 90 nm typical.lib at 1.0 V and 25 C. The kit has 479
+  cells with positive Liberty areas, matching LEF footprints and
+  external pins, corresponding GDS files, and a Verilog cell model.
+- The typical Liberty view uses NLDM timing tables and has no wire-load
+  table. Use the first Genus result as pre-layout timing. Keep the 90 nm
+  slow and fast views for later setup and hold checks with extracted RC.
+- Start with the 20 ns (50 MHz) testbench period. The provisional input
+  delay is 0.20 to 2.00 ns, the output delay is 0.00 to 2.00 ns, the input
+  transition is 0.10 ns, and the output load is 0.010 pF. Time rst_n
+  release relative to clk so reset timing checks stay visible.
+- The matching kit includes Assura DRC, extract, and compare rules.
+  Innovus import and physical verification are pending. This recommendation
+  assumes the practical allows a 90 nm kit and Assura.
 
 Next action
 -----------
-Review the planned server paths in directory-structure.md. The config,
-SDC, and Genus Tcl are local drafts. The 20 ns clock matches the passing
-testbench. The I/O delays, slew, load, and reset release timing are first-run
-assumptions. Server upload and mapping are pending the file-location review.
+The server file plan is in directory-structure.md. The config, SDC, and
+Genus Tcl are local drafts. Once the kit is chosen, populate those paths
+and check the clock and timing coverage before mapping.
 
 Interim report draft
 --------------------

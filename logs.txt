@@ -105,3 +105,25 @@ RESULT: Live FIFO input hashes match the saved simulation. Genus checked out
         cells and produces LBR-43 warnings. Verify a usable 45 nm Liberty
         view. Config, SDC, and Genus Tcl are local drafts pending review
         of their server locations. Mapping is pending.
+
+**********************
+TIMESTAMP: 2026-12-02 09:19 IST
+ACTION: Audited the campus standard-cell libraries and their physical views.
+STAGE: Synthesis planning
+SERVER_LOCATION: rtlKGD project root (read-only library inventory)
+EVIDENCE:
+- 90 nm typical.lib, slow.lib, and fast.lib have the same 479 cell names and
+  positive cell areas. Typical is 1.0 V and 25 C, slow is 0.9 V and 125 C,
+  and fast is 1.1 V and 0 C.
+- 90 nm typical.lib SHA-256: 55d833963eafd0398ec16b4c7a04dd7ad6bc2f51ffc89b70dc10d142150c3442
+- All 479 typical cells match the external pins and areas in
+  gsclib090_macro.lef. Liberty area and LEF footprint agree within 1%.
+  Each cell has a corresponding GDS file and a module in typical.v.
+- 90 nm RC technology, stream maps, and Assura DRC, extract, and compare
+  rules are present. The Assura command is on the Cadence path.
+- The installed Nangate 45 nm typical view has populated areas, LEF,
+  GDS, and a Verilog model. Matching extraction and physical verification
+  decks were not located in the inspected installation.
+RESULT: Recommended the Cadence 90 nm typical view with NLDM for a
+        20 ns Genus baseline, assuming the practical allows 90 nm and
+        Assura. Library selection and mapping are pending.

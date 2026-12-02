@@ -83,7 +83,7 @@ The Genus preflight files are in `synth/runs/syn_genus_20261202_01/work/`. The t
 | `synth/runs/syn_genus_20261202_01/reports/` | Clock, timing intent, timing, area, and mapped design reports |
 | `synth/runs/syn_genus_20261202_01/outputs/` | `fifo16x8_m2_mapped.v` and `fifo16x8_m2_mapped.sdc` |
 
-The recorded `typical.lib` reports zero area for all 477 cells. For the baseline area report, select a matching 45 nm Liberty view with populated cell areas. [CleanContext.txt](CleanContext.txt)
+The proposed first mapped run uses the campus 90 nm `typical.lib`. All 479 cell areas are populated and agree with the matching LEF footprints within 1%. The 45 nm Liberty view used in preflight has zero cell areas. [CleanContext.txt](CleanContext.txt)
 
 ## Local workspace and GitHub
 
