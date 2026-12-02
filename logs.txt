@@ -80,3 +80,28 @@ RESULT: Self-checking PASS ("PASS fifo16x8_m2_a_tb: FIFO matched the reference m
         (1 benign external DLCPTH warning from an unrelated entry in shared cds.lib).
         Covers reset, full 16-entry fill and overflow, full drain and underflow,
         interleaved ops, simultaneous read/write, and reset with data queued.
+
+**********************
+TIMESTAMP: 2026-12-02 09:08 IST
+ACTION: Reconnected over campus internet and ran Genus preflight.
+STAGE: Synthesis preflight
+RUN_ID: syn_genus_20261202_01
+SERVER_LOCATION: synth/runs/syn_genus_20261202_01/work/
+TOOL_VERSION: Cadence Genus 20.11-s111_1
+COMMAND: genus -abort_on_error -batch -no_gui -disable_user_startup -log preflight -files preflight.tcl
+RTL_SHA256: a21bf27675b7932d51a8d288967ab97fd8af76667fb6fd765c87967204e8286a
+TB_SHA256: 42af534e105966e73dd7ed7a5a0c9886b47241cfb3002a6eb3801aa1a5baf9fb
+EVIDENCE:
+- preflight.console.log, preflight.log, preflight.cmd, preflight.tcl, and
+  preflight.sdc in synth/runs/syn_genus_20261202_01/work/.
+- The Genus help probe generated genus.log and genus.cmd at the project root.
+- A local RTL-only Icarus Verilog 12.0 compile and elaboration check completed
+  with exit code 0 and no warnings.
+RESULT: Live FIFO input hashes match the saved simulation. Genus checked out
+        its synthesis license and elaborated the FIFO with no unresolved
+        references. The preflight command exited 0 and the test clock read
+        back as 20,000 ps. An exploratory attribute query logged TUI-182.
+        The recorded typical.lib (1.2 V, 25 C) has zero area for all 477
+        cells and produces LBR-43 warnings. Verify a usable 45 nm Liberty
+        view. Config, SDC, and Genus Tcl are local drafts pending review
+        of their server locations. Mapping is pending.

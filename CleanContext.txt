@@ -5,9 +5,9 @@ Active design       fifo16x8_m2, single-clock 16x8 synchronous FIFO
 Parameters          aw=4, dw=8
 Clock and reset     clk, active-low asynchronous rst_n
 Target libraries    Cadence gsclib045 / gpdk045, 45 nm
-Current milestone   Prepare a repeatable Genus 20.1 synthesis run
-Last server result  2026-12-01 17:05 IST, Xcelium self-checking RTL simulation PASS (rtl_selfcheck_20261201)
-Snapshot basis      Live server verification on 2026-12-01 17:05 IST
+Current milestone   Genus preflight complete. Synthesis file locations are ready for review.
+Last server result  2026-12-02, Genus license and RTL elaboration verified (syn_genus_20261202_01)
+Snapshot basis      FIFO inputs and synthesis paths verified live on 2026-12-02 09:08 IST
 
 Last recorded simulation
 ------------------------
@@ -34,12 +34,23 @@ Local FIFO files and verification
   queued. The checker caught injected read and overflow faults. Icarus
   reported that the original RTL inherits its timescale from the bench.
 
+Genus preflight
+---------------
+- Campus SSH reached the college project directly. Both FIFO source hashes
+  matched the Xcelium simulation record.
+- Genus 20.11-s111_1 checked out a synthesis license and elaborated
+  fifo16x8_m2 without unresolved references. A test clock confirmed that
+  Genus interprets a 20 ns SDC period as 20,000 ps.
+- The recorded typical.lib (45 nm, 1.2 V, 25 C) has zero area for all
+  477 cells. Use a matching Liberty view with populated cell areas
+  for the baseline area report.
+
 Next action
 -----------
-Confirm the clock target and I/O timing assumptions. When Kapil authorizes
-populating the server files, prepare config/design.tcl, constraints/fifo16x8.sdc,
-and synth/scripts/synth.tcl. Capture the mapped netlist, timing and area reports,
-and the exact constraints used.
+Review the planned server paths in directory-structure.md. The config,
+SDC, and Genus Tcl are local drafts. The 20 ns clock matches the passing
+testbench. The I/O delays, slew, load, and reset release timing are first-run
+assumptions. Server upload and mapping are pending the file-location review.
 
 Interim report draft
 --------------------
