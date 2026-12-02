@@ -4,11 +4,10 @@ Current Project Context
 Active design       fifo16x8_m2, single-clock 16x8 synchronous FIFO
 Parameters          aw=4, dw=8
 Clock and reset     clk, active-low asynchronous rst_n
-Target libraries    Cadence gsclib045 / gpdk045 used in preflight
-Recommended kit     Cadence gsclib090 / gpdk090 for the first mapped run
-Current milestone   Synthesis paths, library recommendation, and SDC assumptions are ready for review.
-Last server result  2026-12-02, Genus license and RTL elaboration verified (syn_genus_20261202_01)
-Snapshot basis      FIFO and synthesis paths checked at 09:08 IST, library views audited at 09:19 IST, 2026-12-02
+Target libraries    Cadence gsclib090 / gpdk090, typical at 1.0 V and 25 C
+Current milestone   90 nm synthesis inputs verified. Ready for mapping.
+Last server result  Genus preflight passed at 09:29 IST in syn_genus_20261202_02
+Snapshot basis      Project files and run inputs verified live at 09:31 IST on 2026-12-02
 
 Last recorded simulation
 ------------------------
@@ -39,33 +38,36 @@ Genus preflight
 ---------------
 - Campus SSH reached the college project directly. Both FIFO source hashes
   matched the Xcelium simulation record.
-- Genus 20.11-s111_1 checked out a synthesis license and elaborated
-  fifo16x8_m2 without unresolved references. A test clock confirmed that
-  Genus interprets a 20 ns SDC period as 20,000 ps.
-- The recorded typical.lib (45 nm, 1.2 V, 25 C) has zero area for all
-  477 cells.
+- Genus 20.11-s111_1 checked out a synthesis license, loaded the 90 nm
+  typical.lib, and elaborated fifo16x8_m2 without unresolved references.
+  The expected default aw and dw values produced 146 registers.
+- Genus read the 20 ns clock and reported zero timing-intent findings.
+  The exported SDC confirmed the expected min and max delays, slew and
+  load on all 11 timed input and 10 output bits.
+- The earlier 45 nm preflight is in syn_genus_20261202_01. Its
+  typical.lib (1.2 V, 25 C) has zero area for all 477 cells.
 
-Synthesis recommendation
-------------------------
-- Use the campus 90 nm typical.lib at 1.0 V and 25 C. The kit has 479
-  cells with positive Liberty areas, matching LEF footprints and
-  external pins, corresponding GDS files, and a Verilog cell model.
+90 nm synthesis setup
+---------------------
+- The campus 90 nm typical.lib has 479 cells with positive Liberty areas,
+  matching LEF footprints and external pins, corresponding GDS files,
+  and a Verilog cell model.
 - The typical Liberty view uses NLDM timing tables and has no wire-load
   table. Use the first Genus result as pre-layout timing. Keep the 90 nm
   slow and fast views for later setup and hold checks with extracted RC.
-- Start with the 20 ns (50 MHz) testbench period. The provisional input
+- The 20 ns (50 MHz) clock matches the testbench. The provisional input
   delay is 0.20 to 2.00 ns, the output delay is 0.00 to 2.00 ns, the input
   transition is 0.10 ns, and the output load is 0.010 pF. Time rst_n
   release relative to clk so reset timing checks stay visible.
 - The matching kit includes Assura DRC, extract, and compare rules.
-  Innovus import and physical verification are pending. This recommendation
-  assumes the practical allows a 90 nm kit and Assura.
+  Innovus import and physical verification are pending.
 
 Next action
 -----------
-The server file plan is in directory-structure.md. The config, SDC, and
-Genus Tcl are local drafts. Once the kit is chosen, populate those paths
-and check the clock and timing coverage before mapping.
+Start Genus mapping from synth/runs/syn_genus_20261202_02/work/ using the
+command in directory-structure.md. Its inputs/ snapshot includes the
+verified config, SDC, Genus Tcl, RTL, and selected Liberty link. Compare
+the mapped timing and area reports and save the netlist and exported SDC.
 
 Interim report draft
 --------------------

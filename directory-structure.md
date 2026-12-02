@@ -1,15 +1,17 @@
 # Project directory structure
 
-[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations)
+[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Starting synthesis](#starting-the-90-nm-synthesis-run)
 
 ## College server
 
-**Latest recorded state** · The synthesis paths and FIFO inputs were checked live on 2 December 2026 at 09:08 IST. The rest of the tree follows the 1 December snapshot. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
+**Latest recorded state** · The synthesis paths and FIFO inputs were checked live on 2 December 2026 at 09:31 IST. The other stages follow the 1 December snapshot. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
 
 ```text
 rtlKGD/
 ├── config/
+│   └── design.tcl
 ├── constraints/
+│   └── fifo16x8.sdc
 ├── extraction/
 ├── genus.cmd
 ├── genus.log
@@ -48,15 +50,21 @@ rtlKGD/
 │   │   ├── baseline/
 │   │   │   ├── outputs/
 │   │   │   └── reports/
-│   │   └── syn_genus_20261202_01/
+│   │   ├── syn_genus_20261202_01/
+│   │   │   └── work/                 45 nm preflight
+│   │   └── syn_genus_20261202_02/
+│   │       ├── inputs/
+│   │       │   ├── config/design.tcl
+│   │       │   ├── constraints/fifo16x8.sdc
+│   │       │   ├── lib/typical.lib    Link to campus 90 nm Liberty
+│   │       │   ├── rtl/fifo16x8_m2.v
+│   │       │   ├── synth/scripts/synth.tcl
+│   │       │   └── SHA256SUMS
 │   │       └── work/
-│   │           ├── fv/
-│   │           ├── preflight.cmd
-│   │           ├── preflight.console.log
-│   │           ├── preflight.log
-│   │           ├── preflight.sdc
-│   │           └── preflight.tcl
+│   │           ├── preflight/        Checked SDC, clocks, timing intent, and elaboration
+│   │           └── preflight.console.log
 │   └── scripts/
+│       └── synth.tcl
 └── tb/
     ├── fifo16x8_m2_a_tb.v
     └── fifo16x8_m2_tb.v
@@ -66,24 +74,34 @@ rtlKGD/
 | --- | --- |
 | RTL and testbench | `rtl/fifo16x8_m2.v` unchanged and `tb/fifo16x8_m2_a_tb.v` added; all copies verified by SHA-256 (baseline `tb/fifo16x8_m2_tb.v` preserved) |
 | RTL simulation | Self-checking Xcelium PASS (`rtl_selfcheck_20261201`, 1880 ns, VCD + log in `sim/rtl/rtl_selfcheck_20261201/`); 2026-11-30 baseline preserved in `sim/rtl/` |
-| Synthesis | Genus license and RTL elaboration verified. Config, SDC, and Genus Tcl are local drafts. Mapping is pending |
+| Synthesis | 90 nm setup files present and verified in Genus. Preflight passed with zero timing-intent findings. Mapping is pending |
 | Equivalence, place and route, extraction, timing, physical verification, and release | Stage folders created. Results are pending in the saved record |
 
 ## Synthesis file locations
 
-The Genus preflight files are in `synth/runs/syn_genus_20261202_01/work/`. The tool's help command also generated `genus.cmd` and `genus.log` at the project root.
+The 90 nm Genus preflight used `synth/runs/syn_genus_20261202_02/`. Its staged RTL matches the passing Xcelium run. The earlier 45 nm preflight is in `syn_genus_20261202_01/`. The Genus help probe from that session also generated `genus.cmd` and `genus.log` at the project root.
 
-| Planned server path | Contents |
+| Server path | Contents |
 | --- | --- |
-| `config/design.tcl` | Top module, FIFO width and depth, and the 20 ns clock target |
+| `config/design.tcl` | Top module, FIFO dimensions, 20 ns clock target, and selected 90 nm Liberty checksum |
 | `constraints/fifo16x8.sdc` | Clock and provisional input and output timing, input slew, output load, and reset release assumptions |
 | `synth/scripts/synth.tcl` | Genus elaboration, timing checks, synthesis, mapping, and exports |
-| `synth/runs/syn_genus_20261202_01/inputs/` | Copies of the RTL, config, SDC, and run script used for the run, with checksums |
-| `synth/runs/syn_genus_20261202_01/work/` | Genus logs and tool work files |
-| `synth/runs/syn_genus_20261202_01/reports/` | Clock, timing intent, timing, area, and mapped design reports |
-| `synth/runs/syn_genus_20261202_01/outputs/` | `fifo16x8_m2_mapped.v` and `fifo16x8_m2_mapped.sdc` |
+| `synth/runs/syn_genus_20261202_02/inputs/` | Verified input copies, the 90 nm Liberty link, and checksums |
+| `synth/runs/syn_genus_20261202_02/work/` | Genus logs, checked SDC, and preflight reports |
+| `synth/runs/syn_genus_20261202_02/reports/` | Created when mapping starts. Holds timing, area, and design checks |
+| `synth/runs/syn_genus_20261202_02/outputs/` | Created when mapping starts. Holds `fifo16x8_m2_mapped.v` and `fifo16x8_m2_mapped.sdc` on success |
 
-The proposed first mapped run uses the campus 90 nm `typical.lib`. All 479 cell areas are populated and agree with the matching LEF footprints within 1%. The 45 nm Liberty view used in preflight has zero cell areas. [CleanContext.txt](CleanContext.txt)
+## Starting the 90 nm synthesis run
+
+From the college server project root in Bash, check the staged inputs and start Genus.
+
+```bash
+cd synth/runs/syn_genus_20261202_02/work &&
+    (cd ../inputs && sha256sum -c SHA256SUMS) &&
+    env FIFO_PREFLIGHT=0 /bin/csh -f -c 'source ~/cshrc_cad; genus -abort_on_error -batch -no_gui -disable_user_startup -log genus -files ../inputs/synth/scripts/synth.tcl'
+```
+
+Check for `FIFO_SYNTHESIS_COMPLETE` in the Genus output, then review the mapped design checks, timing intent, timing, and area reports.
 
 ## Local workspace and GitHub
 

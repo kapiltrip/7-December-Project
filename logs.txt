@@ -127,3 +127,30 @@ EVIDENCE:
 RESULT: Recommended the Cadence 90 nm typical view with NLDM for a
         20 ns Genus baseline, assuming the practical allows 90 nm and
         Assura. Library selection and mapping are pending.
+
+**********************
+TIMESTAMP: 2026-12-02 09:31 IST
+ACTION: Rescanned the selected 90 nm kit, validated the setup in Genus, and
+        saved the verified config, SDC, and synthesis Tcl in the project.
+STAGE: Synthesis preflight
+RUN_ID: syn_genus_20261202_02
+UPSTREAM_RUN_ID: rtl_selfcheck_20261201
+SERVER_LOCATION: config/design.tcl, constraints/fifo16x8.sdc,
+                 synth/scripts/synth.tcl, and synth/runs/syn_genus_20261202_02/
+SOURCE: Verified project RTL and local setup files, with a link to the
+        campus GPDK090 typical Liberty view in inputs/lib/typical.lib.
+TOOL_VERSION: Cadence Genus 20.11-s111_1
+COMMAND: FIFO_PREFLIGHT=1 genus -abort_on_error -batch -no_gui -disable_user_startup -log preflight -files ../inputs/synth/scripts/synth.tcl
+RTL_SHA256: a21bf27675b7932d51a8d288967ab97fd8af76667fb6fd765c87967204e8286a
+LIBERTY_SHA256: 55d833963eafd0398ec16b4c7a04dd7ad6bc2f51ffc89b70dc10d142150c3442
+EVIDENCE:
+- inputs/SHA256SUMS covers the setup files, RTL, and Liberty link. All passed.
+- work/preflight.console.log and work/preflight/ store the elaboration,
+  clock, timing-intent, and SDC readback evidence. The project setup files
+  match the copies checked in the run.
+RESULT: All 479 cells in each rescanned 90 nm corner have positive area.
+        Genus exited 0 with no unresolved references and the expected
+        warning about the default aw and dw parameters (CDFG-818). The
+        20 ns clock reaches 146 registers. Timing intent reported 0 findings.
+        The exported SDC confirmed min/max I/O delays, input slew, and
+        output load for all 11 timed input and 10 output bits. Mapping is pending.

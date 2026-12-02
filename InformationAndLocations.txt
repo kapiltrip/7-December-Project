@@ -34,3 +34,14 @@ Environment recorded on 2026-11-30
 - Recheck the executable, library files, and license for the next stage when
   the server session resumes. Record any changed version or location here and
   in the local access reference as applicable.
+
+Synthesis environment verified on 2026-12-02
+-------------------------------------------
+- Genus 20.11-s111_1 checked out a synthesis license and completed
+  elaboration and timing-intent checks with gsclib090 / gpdk090.
+- The selected baseline is the typical NLDM Liberty view at 1.0 V and 25 C.
+  The staged inputs/lib/typical.lib link for syn_genus_20261202_02 points to
+  the campus library. Its SHA-256 is recorded in the run manifest.
+- The matching 90 nm kit provides slow and fast timing views, standard-cell
+  LEF, GDS and Verilog views, extraction technology, and Assura rule decks.
+  The Git-ignored access reference lists these locations.

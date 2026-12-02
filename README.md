@@ -1,6 +1,6 @@
 # 7 December Project
 
-A Cadence RTL-to-GDSII project starting with the synchronous 16×8 FIFO `fifo16x8_m2`. Live server records confirm a self-checking Xcelium RTL simulation pass on 1 December 2026 (`rtl_selfcheck_20261201`). Genus synthesis setup is the next milestone. [CleanContext.txt](CleanContext.txt)
+A Cadence RTL-to-GDSII project starting with the synchronous 16×8 FIFO `fifo16x8_m2`. The self-checking Xcelium simulation passed on 1 December 2026. Genus verified the 90 nm synthesis setup on 2 December. Mapping is next. [CleanContext.txt](CleanContext.txt) · [Synthesis setup and launch command](directory-structure.md#starting-the-90-nm-synthesis-run)
 
 ## Project notes
 
