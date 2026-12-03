@@ -13,6 +13,7 @@ A Cadence RTL-to-GDSII project for the synchronous 16×8 FIFO `fifo16x8_m2`. The
 | [logs.txt](logs.txt) | Append-only history of server changes and runs |
 | [cts-timing-comparison.md](cts-timing-comparison.md) | Clock topology, timing trials, buffer changes and geometry findings |
 | [fifo16x8-signoff.md](reports/fifo16x8-signoff.md) | DRC, LVS, ERC, final timing and verification results, and release paths |
+| [RTL to GDSII Interim Report.docx](ReportFiles/RTL%20to%20GDSII%20Interim%20Report.docx) | PVL395 report with implementation methods, results and figure evidence. See the [report standards](ReportFiles/standards.txt) for formatting. |
 | [suggestion.md](suggestion.md) | Work plan for the FIFO baseline and first experiments |
 | [recommendations.md](recommendations.md) | Further improvements to verification, reproducibility, and reporting |
 

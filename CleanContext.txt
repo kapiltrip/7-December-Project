@@ -9,6 +9,14 @@ Current milestone   Released the verified 20 ns FIFO GDSII and reports.
 Last server result  Zero DRC and ERC findings, LVS match, setup WNS +15.613 ns, hold WNS +0.056 ns.
 Snapshot basis      Release integrity verified live at 10:43 IST on 2026-12-03
 
+Interim report
+--------------
+- ReportFiles/RTL to GDSII Interim Report.docx is the consolidated PVL395
+  Word report through the 3 December 2026 release. It includes the three
+  CTS constraint cases, the capacitance ECO and the stage power comparison.
+- ReportFiles/standards.txt records the college format and the Word checks
+  for future revisions.
+
 Last recorded simulation
 ------------------------
 - Run ID rtl_selfcheck_20261201 (Cadence Xcelium 20.09-s012) in

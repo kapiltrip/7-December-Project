@@ -1,0 +1,121 @@
+PVL395 Interim Report Standards
+===============================
+
+Read this file before each revision of RTL to GDSII Interim Report.docx.
+
+Sources
+-------
+Use ../ReportsFormat/Template_PVL395 – Dissertation (Interim Report) .pdf
+as the college standard. Page numbers below refer to the file's page order.
+The editable conversion at ../.local/report-date-qa/template-word-conversion.docx
+helps confirm typography. Take visible measurements from the original PDF
+because conversion can change line wrapping and pagination. Apply the
+template's written instruction when a sample line uses a different size
+or page number.
+
+Use the project sources, run reports, logs and screenshots for the report's
+technical content. Work within the current interim cutoff. Record completed
+and pending milestones from the evidence.
+
+Use the bibliography for published materials, including relevant NPTEL
+courses and technical literature. Support project results with the report's
+numbered tables and figures, and use the annexure to index that evidence.
+
+Page layout
+-----------
+Use A4 portrait, black Times New Roman text and the template's thin, double
+page border. Match the front matter to PDF pages 1–7, the chapter pages to
+pages 9–10 and the annexure to page 14.
+
+Word page settings in points
+
+Section                 Left      Right     Top       Bottom
+Front matter             72.25     71.75     72.15     58.00
+Chapters and back matter 113.55    56.55     56.70     58.05
+
+The left and right settings reproduce the PDF's printed text edges. Preserve
+the cover and declaration positions with paragraph spacing. The main bottom
+setting comes from the editable conversion. The front-matter bottom is carried
+over from the draft because the PDF front matter leaves that area open.
+Set the footer distance to 28.40 pt so the centered page numbers match the
+PDF's vertical position. Leave the cover, declaration and acknowledgement
+unnumbered on the page. Start the abstract at Roman iii. Restart at Arabic 1
+on Chapter 1.
+
+Typography and front matter
+---------------------------
+- Cover, PDF p. 1. Use the 18 pt bold title, 14 pt bold degree, student and
+  supervisor names, 13 pt programme line and 12 pt supporting lines. Keep
+  the thesis statement italic. Retain the college logo and institutional
+  lines in the template positions.
+- Declaration, PDF p. 2. Use 12 pt body text and a centered 12 pt bold heading.
+  Preserve the template's wording and the confirmed project particulars.
+  Fill the dates from confirmed records. Give each applicable TIET supervisor
+  a separate signature line with space above the printed name.
+- Acknowledgement and abstract, PDF pp. 3–4. Use 12 pt centered, bold
+  headings. Keep the abstract to 250 words on a single page, in the body
+  style.
+- Chapter titles, PDF p. 9. Use 14 pt bold, centered, uppercase type with
+  the automatic chapter number and title on separate lines.
+- Numbered section headings, PDF p. 9. Use 12 pt, bold uppercase for the
+  first level, 12 pt title case for the next level, and 12 pt italic title
+  case for the third level. Keep the heading numbers aligned to the
+  template's stepped indents with a 36 pt interval to the heading text.
+- Body, captions, references and footers. Use 12 pt. Use 1.5 line spacing
+  for justified main text. Keep each reference internally consistent and
+  leave a double-line interval between entries. Use the sample's 11 pt
+  text in data tables.
+- Indexes, PDF pp. 5–7. Keep the template headings, indentation, dot leaders
+  and page-number column. Generate the contents and the figure and table
+  lists from native Word fields.
+
+Figures and tables
+------------------
+- Place a paragraph immediately before or after every figure. Refer to its
+  actual chapter-qualified number using a Word cross-reference and explain
+  what it shows or what result it supports. Keep the paragraph, image and
+  caption together. Give every numbered table a nearby callout as well.
+- Center figures with 12 pt captions below them. Place table captions above
+  their tables. Number each by chapter and use captions that identify the
+  subject. Use TIFF figures at 300 dpi and retain the source locator.
+- Keep each capture that adds distinct evidence, even if it lengthens the
+  report. Choose clean, readable captures with the relevant output visible.
+  Exclude duplicate, incomplete or misleading captures and screenshots
+  with visible cursors or overlays. Crop window chrome only when it leaves
+  the evidence intact.
+- Include units and operating conditions with results. Cite the actual run,
+  file or project record. Keep the sample's simple black table rules.
+
+PVL395 evaluation rubric
+------------------------
+Use the rubric shared on 3 December 2026 when reviewing the report.
+The end-semester evaluation covers the report and presentation together.
+
+20  Technical understanding and depth
+20  Documentation and presentation
+15  Problem identification and motivation
+15  Literature survey and background study
+15  Design methodology
+15  Implementation progress and preliminary results
+
+Make the problem, motivation and cited background easy to find. Explain
+the design choices and show the verified implementation and results.
+Present the FIFO as a practical study of the RTL-to-GDSII flow. Keep the
+literature review focused on choices made in the project. Define terms where
+they first matter and verify examples against the project RTL, Tcl and SDC.
+
+Checks before handing off each revision
+---------------------------------------
+1. Read the complete report word by word, including the cover, declarations,
+   headings, captions, tables, references and annexure. Check spellings,
+   names, dates, units, numbers and reported results against the sources.
+   Replace drafting placeholders with verified content. Keep actual
+   signature spaces available for signing.
+2. Check the margins and font sizes against the relevant original PDF pages.
+   Confirm that each exhibit is clear, purposeful and explained beside it.
+3. Refresh Word's cross-references, contents and both exhibit lists. Check
+   the visible page numbers, chapter prefixes and links after repagination.
+4. Render and inspect every page. Check page breaks, text wrapping, margins,
+   crop edges, table rows and captions. Keep figure labels with their numbers,
+   measurements with their units and citations with their claims. Save the reviewed
+   Word report in ReportFiles.

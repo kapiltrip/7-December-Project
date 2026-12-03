@@ -1,0 +1,38 @@
+set time scale 1.000000 ns ;
+timeplate gen_tp1 =
+  force_pi 0 ;
+  measure_po 20 ;
+  pulse clk 25 15 ;
+  pulse rst_n 25 15 ;
+  period 50 ;
+end ;
+
+procedure shift =
+  scan_group grp1 ;
+  timeplate gen_tp1 ;
+  cycle =
+    force_sci ;
+    measure_sco ;
+    pulse clk ;
+  end ;
+end ;
+
+procedure load_unload =
+  scan_group grp1 ;
+  timeplate gen_tp1 ;
+  cycle =
+    force clk 0 ;
+    force rst_n 1 ;
+    force scan_en 1 ;
+  end ;
+  apply shift 146 ;
+end ;
+
+procedure test_setup =
+  timeplate gen_tp1 ;
+  cycle =
+    force clk 0 ;
+    force rst_n 1 ;
+    force scan_en 0 ;
+  end ;
+end ;

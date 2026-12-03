@@ -45,3 +45,16 @@ Synthesis environment verified on 2026-12-02
 - The matching 90 nm kit provides slow and fast timing views, standard-cell
   LEF, GDS and Verilog views, extraction technology, and Assura rule decks.
   The Git-ignored access reference lists these locations.
+
+ATPG environment verified on 2026-12-02
+---------------------------------------
+- Cadence Modus (MODUS201) is referenced in ~/cshrc_cad but is not installed on
+  the college server.
+- Siemens/Mentor Tessent Shell 2022.4 and LibComp 2022.4 are installed under
+  the Mentor toolchain (source ~/cshrc_mentor). Live checkout succeeded for
+  mtnslogicbist_c (shell) and mtfastscan_c (scan ATPG).
+- The 90 nm gate-level Verilog view (digital/90nm/dig/vlog/typical.v) contains
+  all 479 cells present in typical.lib (plus ANTENNA) and compiles cleanly with
+  LibComp into gsclib090_typical.mdt (483 verified models).
+- Xcelium 20.09-s012 (source ~/cshrc_cad) simulates Tessent's exported parallel
+  and serial Verilog testbenches against typical.v and the scan netlist.
