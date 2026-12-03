@@ -1,10 +1,10 @@
 # Project directory structure
 
-[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Saved synthesis command](#saved-90-nm-synthesis-command) · [Innovus import files](#innovus-import-files) · [Floorplan files](#floorplan-files) · [Chip plan and placement files](#chip-plan-and-placement-files) · [Clock tree and timing trials](#clock-tree-and-timing-trials) · [Routing and extraction](#routing-and-extraction)
+[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Saved synthesis command](#saved-90-nm-synthesis-command) · [Innovus import files](#innovus-import-files) · [Floorplan files](#floorplan-files) · [Chip plan and placement files](#chip-plan-and-placement-files) · [Clock tree and timing trials](#clock-tree-and-timing-trials) · [Routing and extraction](#routing-and-extraction) · [Physical verification and release](#physical-verification-and-release)
 
 ## College server
 
-**Latest recorded state** · The 20 ns routed checkpoint and saved SPEF timing were checked on the server on 3 December 2026 at 10:07 IST. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
+**Latest recorded state** · The 20 ns FIFO release and its checksums were verified on the server on 3 December 2026 at 10:43 IST. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
 
 ```text
 rtlKGD/
@@ -14,6 +14,8 @@ rtlKGD/
 │   └── fifo16x8.sdc
 ├── dft/
 │   ├── runs/
+│   │   ├── atpg_routed_20261203_01/   Original routed stuck-at patterns and simulation
+│   │   ├── atpg_routed_20261203_02/   Final ECO netlist, patterns, STIL, reports and simulations
 │   │   ├── atpg_tessent_20261202_01/   Initial stuck-at ATPG baseline (85 patterns)
 │   │   └── atpg_tessent_20261202_02/   Constrained-capture stuck-at ATPG (82 patterns)
 │   │       ├── inputs/                 Checked scan netlist, typical.v link, scripts, SHA256SUMS
@@ -79,22 +81,36 @@ rtlKGD/
 │   │   │   └── work/                   Placement and fresh restore logs
 │   │   ├── pnr_preflight_20261202_01/
 │   │   │   └── work/
-│   │   └── route_20261203_01/
-│   │       ├── db/                     Routed checkpoint for physical verification
-│   │       ├── inputs/                 Routing Tcl and CTS checkpoint hashes
-│   │       ├── outputs/                Routed DEF and gate netlist
-│   │       ├── reports/                Geometry and connectivity
-│   │       └── work/                   Innovus and NanoRoute logs
+│   │   ├── route_20261203_01/
+│   │   │   ├── db/                     Routed checkpoint for physical verification
+│   │   │   ├── inputs/                 Routing Tcl and CTS checkpoint hashes
+│   │   │   ├── outputs/                Routed DEF and gate netlist
+│   │   │   ├── reports/                Geometry and connectivity
+│   │   │   └── work/                   Innovus and NanoRoute logs
+│   │   └── route_20261203_02/         Seven driver resizes, incremental route and verified checkpoint
 │   └── scripts/
 ├── pv/
 │   ├── drc/
-│   └── lvs/
+│   ├── lvs/
+│   └── runs/
+│       ├── pv_routed_20261203_01/     Initial export and Assura spacing findings
+│       ├── pv_routed_20261203_02/     Filler-only repair, LVS and ERC trial
+│       └── pv_routed_20261203_03/
+│           ├── db/                    Final filled Innovus checkpoint
+│           ├── inputs/                Scripts, upstream database hashes and kit links
+│           ├── outputs/               Final GDS and both gate netlists
+│           ├── reports/               Native geometry and supply and signal connectivity
+│           └── work/                  DRC, CDL conversion, LVS, ERC and extracted timing
 ├── release/
+│   └── fifo16x8_m2_20261203_01/       Checked GDSII, netlists, timing, STIL, reports and SHA256SUMS
 ├── reports/
 ├── rtl/
 │   └── fifo16x8_m2.v
 ├── sim/
 │   ├── gls/
+│   │   ├── gls_postroute_20261203_01/  Routed SDF, reset diagnostic and rerun
+│   │   ├── gls_postfill_20261203_01/   Filler-only nominal SDF regression
+│   │   ├── gls_postfill_20261203_02/   Final nominal SDF regression on the ECO netlist
 │   │   └── gls_syn_20261202_01/
 │   │       ├── inputs/                 Checked netlists, SDFs, typical.v, TB copy, SHA256SUMS
 │   │       ├── reports/                gls_func_summary.rpt and gls_scan_summary.rpt
@@ -180,7 +196,9 @@ rtlKGD/
 | Timing trials | The 3 ns trial had 55 setup violations. The 20 ns hold guardband trial went from 195 hold violations to zero after adding 146 delay cells and buffers |
 | Routing | `route_20261203_01` routed all 468 regular nets, cleared the CTS clock geometry findings, and passed native geometry and connectivity after restore |
 | Extracted timing | `extract_20261203_01` exported SPEFs and reproduced +15.426 ns setup and +0.056 ns hold WNS in a fresh Innovus session |
-| Signoff and release | Serial ATPG retesting, formal DRC and LVS, and GDSII stream-out follow |
+| Final physical verification | `pv_routed_20261203_03` passed Assura DRC, LVS, and seven ERC checks after filling and the seven-driver capacitance repair |
+| Final timing and simulation | Re-extraction verified +15.613 ns setup and +0.056 ns hold WNS with zero timing violations. Final SDF GLS, serial ATPG and parallel ATPG passed |
+| GDSII release | `release/fifo16x8_m2_20261203_01/` contains the verified GDSII, netlists, timing files, STIL and reports |
 
 ## Synthesis file locations
 
@@ -277,6 +295,19 @@ The verified run is `pnr/runs/floorplan_20261203_01/`. It uses the saved Innovus
 | `extraction/runs/extract_20261203_01/outputs/` | `fifo16x8_m2_typical.spef`, `fifo16x8_m2_slow.spef` and `fifo16x8_m2_fast.spef` |
 | `extraction/runs/extract_20261203_01/reports/` | `postroute_verification.txt`, extracted setup and hold, and fresh SPEF restore results |
 | `extraction/runs/extract_20261203_01/db/fifo_extracted.enc.dat/` | Saved post-route views for timing with reloaded SPEFs |
+
+## Physical verification and release
+
+| Server path | Contents |
+| --- | --- |
+| `pnr/runs/route_20261203_02/` | Staged [route_cap_eco.tcl](pnr/scripts/route_cap_eco.tcl), original capacitance violations, final route and native checks |
+| `pv/runs/pv_routed_20261203_03/inputs/pv/scripts/` | Staged [signoff_export.tcl](pv/scripts/signoff_export.tcl), [postfill_timing.tcl](pv/scripts/postfill_timing.tcl), and [erc_checks.rul](pv/scripts/erc_checks.rul) |
+| `pv/runs/pv_routed_20261203_03/work/` | `drc/` geometry report, `cdl/` reference conversion, `lvs_erc/` comparison and electrical rule reports, and `timing/` SPEFs, SDFs, setup, hold and coverage |
+| `dft/runs/atpg_routed_20261203_02/` | Final stuck-at fault statistics, chain order, STIL, and serial and parallel pattern simulations |
+| `sim/gls/gls_postfill_20261203_02/` | Final typical SDF, verification testbench copy, Xcelium logs and waveform |
+| `release/fifo16x8_m2_20261203_01/` | Checked GDSII and package contents with verification summaries in `reports/` |
+
+The [signoff report](reports/fifo16x8-signoff.md) records the closure changes and final measurements.
 
 ## Local workspace and GitHub
 

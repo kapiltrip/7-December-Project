@@ -1,6 +1,6 @@
 # 7 December Project
 
-A Cadence RTL-to-GDSII project for the synchronous 16×8 FIFO `fifo16x8_m2`. The 20 ns implementation has been routed and passed extracted setup and hold timing in the configured views. Physical verification and serial ATPG retesting follow. [CleanContext.txt](CleanContext.txt) · [Routing and extraction](directory-structure.md#routing-and-extraction)
+A Cadence RTL-to-GDSII project for the synchronous 16×8 FIFO `fifo16x8_m2`. The 20 ns implementation passed DRC, LVS, ERC, extracted timing, functional gate-level simulation, and serial and parallel ATPG pattern simulation. The verified GDSII and reports are in the college-server release. [Signoff report](reports/fifo16x8-signoff.md) · [CleanContext.txt](CleanContext.txt)
 
 ## Project notes
 
@@ -12,6 +12,7 @@ A Cadence RTL-to-GDSII project for the synchronous 16×8 FIFO `fifo16x8_m2`. The
 | [InformationAndLocations.txt](InformationAndLocations.txt) | Environment, tool inventory, PDK references, and local access instructions |
 | [logs.txt](logs.txt) | Append-only history of server changes and runs |
 | [cts-timing-comparison.md](cts-timing-comparison.md) | Clock topology, timing trials, buffer changes and geometry findings |
+| [fifo16x8-signoff.md](reports/fifo16x8-signoff.md) | DRC, LVS, ERC, final timing and verification results, and release paths |
 | [suggestion.md](suggestion.md) | Work plan for the FIFO baseline and first experiments |
 | [recommendations.md](recommendations.md) | Further improvements to verification, reproducibility, and reporting |
 

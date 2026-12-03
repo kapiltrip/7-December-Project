@@ -1,0 +1,5 @@
+; Insert these rules inside drcExtractRules on a project copy of the PDK deck.
+; The Assura runset identifies VDD and VSS as the power and ground rails.
+ercCheckFloatingDevices(mosSourceOrDrain mosSourceAndDrain mosGate)
+ercCheckFloatingWell(directOnly)
+ercCheckDevicesSupplyShort(RES DIO MOS)

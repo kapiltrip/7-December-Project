@@ -5,9 +5,9 @@ Active design       fifo16x8_m2, single-clock 16x8 synchronous FIFO
 Parameters          aw=4, dw=8
 Clock and reset     clk, active-low asynchronous rst_n
 Target libraries    Cadence gsclib090 / gpdk090, typical at 1.0 V and 25 C
-Current milestone   Routed the 20 ns FIFO and verified extracted timing.
-Last server result  468 routed regular nets. Worst setup slack +15.426 ns and hold slack +0.056 ns.
-Snapshot basis      Routed geometry and saved SPEF timing checked live at 10:07 IST on 2026-12-03
+Current milestone   Released the verified 20 ns FIFO GDSII and reports.
+Last server result  Zero DRC and ERC findings, LVS match, setup WNS +15.613 ns, hold WNS +0.056 ns.
+Snapshot basis      Release integrity verified live at 10:43 IST on 2026-12-03
 
 Last recorded simulation
 ------------------------
@@ -206,6 +206,37 @@ Signal routing and extracted timing
   checks gave zero TNS and zero failures. A fresh Innovus restore and
   reload of the saved SPEFs reproduced those combined results.
 
+Physical verification, timing closure and release
+-------------------------------------------------
+- The first GDS in pv/runs/pv_routed_20261203_01/ had 240 Assura markers
+  for well and implant spacing. A filler-only run in pv_routed_20261203_02
+  cleared the markers. It reproduced seven pre-existing max-capacitance
+  violations from the original extracted STA report.
+- The engineering change in pnr/runs/route_20261203_02/ resized two
+  BUFX2 drivers to BUFX3 and five NOR2XL gates to NOR2X1. The ECO router
+  repaired the affected wiring. All 454 logic instances, their pin
+  connections, and the 146-flop scan order were verified.
+- The final candidate pv/runs/pv_routed_20261203_03/ has 828 row fillers.
+  Assura DRC has zero markers. Assura LVS matched the 90 nm CDL against
+  the GDS. The ERC net and device reports both list zero findings across
+  seven rules for floating MOS terminals, floating wells and direct
+  device connections between VDD and VSS.
+- Re-extraction on the filled layout gave setup WNS +15.613 ns at slow
+  and +16.951 ns at typical, with hold WNS +0.087 ns at fast and
+  +0.056 ns at typical. There are zero setup, hold, and max-capacitance
+  violations. A fresh timing coverage audit found only scan pins
+  unconstrained in the functional views.
+- Final Tessent run dft/runs/atpg_routed_20261203_02/ reported 100.00%
+  stuck-at fault coverage across 4268 modeled faults in 85 patterns.
+  Both Xcelium pattern simulations passed on the final netlist.
+- Final functional GLS sim/gls/gls_postfill_20261203_02/ passed with
+  the typical post-fill SDF at 1880 ns. The testbench copy samples reset
+  after 20 ns of settling. SDF annotation reported zero errors and 156
+  warnings for negative timing limits rounded to zero on split checks.
+- release/fifo16x8_m2_20261203_01/ holds the GDSII, gate netlists and CDL,
+  SPEFs and SDFs, STIL file, and selected signoff reports. All entries in
+  SHA256SUMS verified. The local summary is reports/fifo16x8-signoff.md.
+
 90 nm synthesis setup
 ---------------------
 - The campus 90 nm typical.lib has 479 cells with positive Liberty areas,
@@ -228,10 +259,8 @@ reports, and logs for later PC and GitHub reconciliation.
 
 Next action
 -----------
-Use pnr/runs/route_20261203_01/db/fifo_routed.enc.dat for physical verification
-and extraction/runs/extract_20261203_01/ for saved parasitics and timing.
-Retest serial ATPG against the verified routed scan order, run formal
-DRC and LVS, then prepare GDSII stream-out and the release evidence.
+Use reports/fifo16x8-signoff.md and the reports in the verified server
+release when assembling the project report.
 
 Interim report draft
 --------------------

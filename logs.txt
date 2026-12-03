@@ -752,3 +752,175 @@ RESULT: The routed checkpoint reopened with zero native geometry
         +0.056 ns at typical. Both combined reports showed 0.000 ns TNS
         and zero failures. Fresh restore and SPEF reload reproduced the
         combined figures. The routed input checkpoint hashes still match.
+
+**********************
+TIMESTAMP: 2026-12-03 10:20 IST
+ACTION: Regenerated and simulated stuck-at patterns on the routed scan chain.
+STAGE: Routed ATPG and pattern simulation
+RUN_ID: atpg_routed_20261203_01
+UPSTREAM_RUN_ID: route_20261203_01
+SERVER_LOCATION: dft/runs/atpg_routed_20261203_01/
+TOOL_VERSION: Tessent 2022.4 and Xcelium 20.09-s012
+SOURCE: Routed Verilog SHA-256
+        c98e7b80b0c0591b51d2259ca23a5baa220cbfd547a079a88cd0fd7c23231be9.
+COMMAND: Run tessent -shell -dofile with the staged atpg_stuck_at.do,
+         then run xrun on its serial and parallel testbenches.
+EVIDENCE: inputs/SHA256SUMS, reports/atpg_statistics.rpt,
+          reports/scan_cells.rpt and work/retest/{serial,parallel}/.
+RESULT: There were 4268 modeled faults, 100.00% stuck-at fault coverage
+        and 85 patterns. The first simulations exited at time zero
+        because the generated vector sidecars were absent from the
+        working directories. The reruns linked the sidecars into their
+        working directories. Both reported zero pattern mismatches.
+
+**********************
+TIMESTAMP: 2026-12-03 10:23 IST
+ACTION: Exported GDSII, gate Verilog with supplies, and post-route SDF.
+STAGE: Initial layout stream-out and formal DRC
+RUN_ID: pv_routed_20261203_01
+UPSTREAM_RUN_ID: extract_20261203_01
+SERVER_LOCATION: pv/runs/pv_routed_20261203_01/
+TOOL_VERSION: Innovus 20.14-s095_1 and Assura 4.1_USR6_HF11
+SOURCE: Staged signoff_export.tcl SHA-256
+        345af626486c0b904b8f5d3c5f4b1164f7b06203376b48527c7af8ca79b01d87.
+COMMAND: Run innovus -no_gui -files ../inputs/pv/scripts/signoff_export.tcl
+         in work/, then assura fifo_drc.rsf in work/drc/.
+EVIDENCE: outputs/fifo16x8_m2.gds, inputs/SHA256SUMS, work/drc/fifo_drc.err
+          and work/drc/assura.console.log.
+RESULT: GDS export succeeded. Assura found 240 markers on the original
+        GDS, including 149 for n-well spacing and 91 for implant spacing.
+
+**********************
+TIMESTAMP: 2026-12-03 10:29 IST
+ACTION: Recomputed the routed SDF and reran the functional FIFO test.
+STAGE: Post-route functional gate-level simulation
+RUN_ID: gls_postroute_20261203_01
+UPSTREAM_RUN_ID: extract_20261203_01
+SERVER_LOCATION: sim/gls/gls_postroute_20261203_01/
+TOOL_VERSION: Innovus 20.14-s095_1 and Xcelium 20.09-s012
+SOURCE: The pre-layout verification bench from gls_syn_20261202_01,
+        the routed gate netlist and a recomputed typical SDF.
+COMMAND: write_sdf -recompute_delay_calc with route_typical for all
+         three views, then xrun -sdf_verbose with timing checks enabled.
+EVIDENCE: work/export/, original simulation outputs and the successful
+          rerun in work/reset_sampling_02/ with stimulus_sha256.txt.
+RESULT: The first simulation sampled reset at 21 ns and saw unknown
+        full and empty flags. The revised verification copy held reset
+        low for the same cycle and checked at its end. That run passed
+        at 1880 ns. The baseline bench was preserved.
+
+**********************
+TIMESTAMP: 2026-12-03 10:34 IST
+ACTION: Filled empty row sites and validated the Assura LVS and ERC setup.
+STAGE: Filler-only physical verification and post-fill extraction
+RUN_ID: pv_routed_20261203_02
+UPSTREAM_RUN_ID: extract_20261203_01
+SERVER_LOCATION: pv/runs/pv_routed_20261203_02/
+TOOL_VERSION: Innovus 20.14-s095_1, Assura 4.1_USR6_HF11 and v2cdl 20.11000-s024
+SOURCE: Staged signoff_export.tcl SHA-256
+        6fdc3919416b3bb759f4534cc50f4e720c58fa133b0169788609a7105571a3e8.
+COMMAND: addFiller followed by streamOut, then Assura DRC and LVS.
+         v2cdl converted the PG netlist with the all_pgpins.spi library.
+EVIDENCE: work/drc/, work/cdl/, work/lvs/, work/{erc,erc_rules,lvs_erc}/,
+          work/timing/reports/ and sim/gls/gls_postfill_20261203_01/.
+RESULT: Inserting 831 fillers cleared all 240 DRC findings. The PG
+        Verilog matched the original apart from its timestamp. The two
+        standalone ERC trials produced extraction reports with no path
+        check results. Running LVS with the three ERC commands inside
+        a copy of the extraction deck produced both net and device
+        reports with zero findings. Post-fill GLS passed. Extracted
+        STA reproduced the seven original max-capacitance violations.
+
+**********************
+TIMESTAMP: 2026-12-03 10:37 IST
+ACTION: Repaired max-capacitance violations on the routed baseline.
+STAGE: Routed driver resizing and incremental routing
+RUN_ID: route_20261203_02
+UPSTREAM_RUN_ID: extract_20261203_01
+SERVER_LOCATION: pnr/runs/route_20261203_02/
+TOOL_VERSION: Innovus 20.14-s095_1
+SOURCE: inputs/routed_setup.cap.rpt and the original extracted checkpoint.
+COMMAND: innovus -no_gui -files ../inputs/pnr/scripts/route_cap_eco.tcl.
+EVIDENCE: inputs/UPSTREAM_DB_SHA256SUMS, work/route_cap_eco.console.log,
+          outputs/fifo16x8_m2_routed.v, reports/ and db/fifo_routed.enc.dat/.
+RESULT: Two BUFX2 drivers changed to BUFX3 and five NOR2XL gates changed
+        to NOR2X1. refinePlace and ecoRoute repaired placement and
+        wiring. Native geometry and regular and special connectivity
+        passed. A structural comparison verified all 454 pin maps and
+        the original 146-flop placed scan chain.
+
+**********************
+TIMESTAMP: 2026-12-03 10:38 IST
+ACTION: Regenerated the final patterns and verified serial and parallel simulation.
+STAGE: Final stuck-at ATPG for the ECO netlist
+RUN_ID: atpg_routed_20261203_02
+UPSTREAM_RUN_ID: route_20261203_02
+SERVER_LOCATION: dft/runs/atpg_routed_20261203_02/
+TOOL_VERSION: Tessent 2022.4 and Xcelium 20.09-s012
+SOURCE: Byte-identical ECO Verilog, the staged ATPG do file and MDT library.
+COMMAND: tessent -shell with the staged atpg_stuck_at.do, then xrun
+         with the generated vector sidecars in each working directory.
+EVIDENCE: inputs/SHA256SUMS, reports/atpg_statistics.rpt,
+          reports/scan_cells.rpt and work/{serial,parallel}/xrun.console.log.
+RESULT: The fault model contained 4268 stuck-at faults. Tessent reported
+        100.00% coverage with 85 patterns. Both simulation modes reported
+        zero mismatches. Tessent lists the chain from scan_out, and
+        reversing the report matched all 146 placed positions.
+
+**********************
+TIMESTAMP: 2026-12-03 10:40 IST
+ACTION: Verified physical and electrical rules and ran final extracted timing.
+STAGE: Final GDSII stream-out, DRC, LVS, ERC and STA
+RUN_ID: pv_routed_20261203_03
+UPSTREAM_RUN_ID: route_20261203_02
+SERVER_LOCATION: pv/runs/pv_routed_20261203_03/
+TOOL_VERSION: Innovus 20.14-s095_1 with TQuantus, Assura 4.1_USR6_HF11,
+              and v2cdl 20.11000-s024
+SOURCE: Staged scripts and kit hashes in inputs/ and work/cdl/ERC_SHA256SUMS.
+COMMAND: Run signoff_export.tcl, Assura DRC, v2cdl, and the Assura LVS
+         runset with ERC enabled in the copied extraction rules. Run
+         postfill_timing.tcl on the final filled Innovus database.
+EVIDENCE: work/drc/assura.console.log, work/lvs_erc/fifo_lvs.{cls,pck,pcd},
+          work/timing/reports/{setup,hold}/ and outputs/fifo16x8_m2.gds.
+RESULT: The final GDS has 828 row fillers and all 27 top-level pin labels.
+        Assura reported zero DRC markers and a schematic/layout match.
+        Assura used its Phys_Ver_Sys_LVS_XL license fallback. Seven
+        floating-device, well and supply checks had zero ERC findings.
+        Extracted 20 ns setup WNS was +15.613 ns slow and +16.951 ns
+        typical. Hold WNS was +0.087 ns fast and +0.056 ns typical.
+        Setup and hold TNS and the reported design-rule violations were
+        zero, including max capacitance.
+
+**********************
+TIMESTAMP: 2026-12-03 10:41 IST
+ACTION: Verified the final timed FIFO simulation and timing coverage.
+STAGE: Final functional GLS and STA coverage review
+RUN_ID: gls_postfill_20261203_02
+UPSTREAM_RUN_ID: pv_routed_20261203_03
+SERVER_LOCATION: sim/gls/gls_postfill_20261203_02/
+TOOL_VERSION: Xcelium 20.09-s012 and Innovus 20.14-s095_1
+SOURCE: Final Verilog and post-fill typical SDF, both checksum-verified.
+        The revised testbench copy SHA-256 is
+        4826b742ff8ff1725407001d7dfe86fb0718552edcd84e75bf5806e0901a3a8c.
+COMMAND: xrun -sdf_verbose at 20 ns with scan_en=0. Run
+         check_timing -verbose after restoring the filled DB and SPEFs.
+EVIDENCE: work/scan/gls.console.log and pv/runs/pv_routed_20261203_03/
+          work/timing/coverage/coverage.rpt.
+RESULT: GLS passed at 1880 ns with all 2482 timing checks annotated.
+        Xcelium reported zero SDF errors and 156 negative-limit
+        warnings on split timing checks. The coverage audit found
+        586 scan endpoint entries across the two functional setup
+        views and zero unconstrained functional endpoint entries.
+
+**********************
+TIMESTAMP: 2026-12-03 10:43 IST
+ACTION: Packaged the verified FIFO GDSII and supporting files.
+STAGE: Project handoff
+RUN_ID: fifo16x8_m2_20261203_01
+UPSTREAM_RUN_ID: pv_routed_20261203_03
+SERVER_LOCATION: release/fifo16x8_m2_20261203_01/
+SOURCE: Checked final GDS, reference netlists, SPEFs, SDFs, STIL and reports.
+EVIDENCE: README.txt, reports/ and SHA256SUMS.
+RESULT: All 30 package files and library references passed checksum
+        verification. The GDSII byte count is 824658 with SHA-256
+        c2e08b370508b39adc5df82a7c4f92e8fd0ddd4fea821c0cd1076240cf5e528e.
