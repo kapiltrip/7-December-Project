@@ -591,3 +591,109 @@ RESULT: Placement and fresh restore exited 0. All 452 cells are placed on
         Scan reorder retained all 146 flops from scan_in to scan_out and changed
         143 positions. The placed Verilog trace, DEF, and saved SCANDEF agree.
         The serial ATPG patterns need the placed chain mapping for retest.
+
+**********************
+TIMESTAMP: 2026-12-03 09:33 IST
+ACTION: Tested the first clock tree setup with automatic driver selection.
+STAGE: Innovus clock tree synthesis
+RUN_ID: cts_20261203_01
+UPSTREAM_RUN_ID: place_20261203_01
+SERVER_LOCATION: pnr/runs/cts_20261203_01/
+TOOL_VERSION: Innovus 20.14-s095_1
+COMMAND: From work/, source ~/cshrc_cad and run innovus -no_gui
+         -files ../inputs/pnr/scripts/cts.tcl -log cts.
+SOURCE: Verified placed checkpoint and first CTS draft.
+        Tcl SHA-256 ffc70ad54393647e732de863728306c586f3f58f382d4817814af995cd7b6de3.
+EVIDENCE: inputs/UPSTREAM_DB_SHA256SUMS, reports/ccopt_spec.tcl,
+          work/innovus.console.log and work/innovus.status.
+RESULT: Innovus identified all 146 clock sinks but automatic selection
+        returned no usable buffers or inverters. The prerequisite check
+        exited 1 with IMPCCOPT-1135 and IMPCCOPT-2196. The loaded Liberty
+        and physical LEF both contain CLKBUFX and CLKINVX clock cells.
+
+**********************
+TIMESTAMP: 2026-12-03 09:37 IST
+ACTION: Retried CTS with explicit clock cells and verified the saved tree.
+STAGE: Innovus clock tree synthesis and post-CTS checks
+RUN_ID: cts_20261203_02
+UPSTREAM_RUN_ID: place_20261203_01
+SERVER_LOCATION: pnr/runs/cts_20261203_02/
+TOOL_VERSION: Innovus 20.14-s095_1
+SOURCE: All 26 placed checkpoint files rechecked against the run's
+        UPSTREAM_DB_SHA256SUMS. The CTS Tcl SHA-256 is
+        625f921b494dcfb9c1429e13836c1af32afad8f7e17cd033e7234e75e4f46894.
+COMMAND: From work/, source ~/cshrc_cad and run innovus -no_gui
+         -files ../inputs/pnr/scripts/cts.tcl -log cts. The separate
+         qualification sessions used work/qualification/verify.tcl.
+EVIDENCE: reports/cts_verification.txt, reports/clock_trees.rpt,
+          reports/skew_groups.rpt, reports/qualification/, reports/timing/,
+          outputs/fifo_cts.def, outputs/fifo16x8_m2_cts.v,
+          and db/fifo_cts.enc.dat/.
+RESULT: CTS and fresh restore exited 0. Two CLKBUFX12 buffers drive 75 and
+        71 sinks respectively. All 454 cells were placed after restore.
+        The placed and restored Verilog traces, DEFs and saved CTS SCANDEF
+        agree on one 146-flop chain in the placed order. At 20 ns, func_typ
+        setup WNS was +16.873 ns and hold WNS was +0.057 ns. Both checks
+        reported 0.000 ns TNS and zero violating paths. Skew was 4 ps,
+        late insertion delay 85 to 90 ps, and maximum leaf slew 72 ps.
+        All three clock nets and VDD/VSS passed connectivity. Special-net
+        DRC was clean. Full geometry checks reported 4491 markers in
+        placement and 4261 after CTS. The focused CTS clock-net geometry
+        check reported 120 short and 28 spacing markers for review.
+
+**********************
+TIMESTAMP: 2026-12-03 09:42 IST
+ACTION: Measured timing sensitivity and ran the post-CTS hold repair trial.
+STAGE: Post-CTS constraint comparison
+RUN_ID: cts_compare_20261203_01
+UPSTREAM_RUN_ID: cts_20261203_02
+SERVER_LOCATION: pnr/runs/cts_compare_20261203_01/
+TOOL_VERSION: Innovus 20.14-s095_1
+COMMAND: From each work/<case>/, source ~/cshrc_cad and run innovus
+         -no_gui -files ../../inputs/pnr/scripts/cts_timing_trial.tcl -log trial.
+         FIFO_CTS_TRIAL selects the case.
+EVIDENCE: inputs/SHA256SUMS, reports/hold_guardband/{before,after}/,
+          outputs/hold_guardband/fifo16x8_m2_hold_trial.v and
+          db/fifo_hold_trial.enc.dat/.
+RESULT: Both sessions exited 0. The 20 ns hold trial applied 250 ps of
+        hold uncertainty. Before repair, WNS was -0.193 ns, TNS was
+        -13.361 ns, and 195 hold paths failed. optDesign -postCTS -hold
+        added 130 CLKBUFX2 buffers and 16 DLY1X1 delay cells. The final
+        600-cell trial had hold WNS 0.000 ns at displayed precision and
+        zero hold failures. Setup WNS was +16.873 ns before and after.
+        The first 3 ns trial reloaded the SDC without preserving
+        source-latency compensation. Its comparison was superseded.
+
+**********************
+TIMESTAMP: 2026-12-03 09:46 IST
+ACTION: Checked whether reloading the clock constraints preserved latency.
+STAGE: Post-CTS constraint comparison diagnostic
+RUN_ID: cts_compare_20261203_02
+UPSTREAM_RUN_ID: cts_20261203_02
+SERVER_LOCATION: pnr/runs/cts_compare_20261203_02/
+TOOL_VERSION: Innovus 20.14-s095_1
+EVIDENCE: inputs/{period_control,tight_clock}.sdc and
+          work/{period_control,tight_clock}/innovus.console.log.
+RESULT: Innovus rejected the clock source pin lookup for clk in the
+        external SDC. The 20 ns control did not reproduce the baseline.
+        The next trial used the top-level clock port for that assertion.
+
+**********************
+TIMESTAMP: 2026-12-03 09:49 IST
+ACTION: Verified the controlled 20 ns and 3 ns period comparison.
+STAGE: Post-CTS constraint comparison
+RUN_ID: cts_compare_20261203_03
+UPSTREAM_RUN_ID: cts_20261203_02
+SERVER_LOCATION: pnr/runs/cts_compare_20261203_03/
+TOOL_VERSION: Innovus 20.14-s095_1
+SOURCE: Verified baseline database hashes and the CCOpt source latency
+        values from the CTS log. The trial Tcl SHA-256 is
+        fe06198de637b63628b72d0ea32d8c9f038244a212717616c7c6800a4881896f.
+EVIDENCE: reports/cts_timing_comparison.txt, matched input SDCs and
+          reports/{period_control,tight_clock}/before/.
+RESULT: The 20 ns reload matched the original +16.873 ns setup and
+        +0.057 ns hold slack with zero violations. Tightening the period
+        to 3 ns preserved I/O delays and source latencies. It gave
+        -0.127 ns setup WNS, -2.000 ns setup TNS and 55 setup failures.
+        Hold WNS was +0.057 ns with zero failures. The 454 cells and two
+        CTS buffers were the same in both timing-only cases.

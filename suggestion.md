@@ -1,6 +1,6 @@
 # Work plan for the FIFO baseline
 
-[Baseline inputs](#baseline-inputs) · [First synthesis run](#first-synthesis-run) · [Layout and signoff](#layout-and-signoff) · [Scaling the project](#scaling-the-project)
+[Baseline inputs](#baseline-inputs) · [First synthesis run](#first-synthesis-run) · [Layout and signoff](#layout-and-signoff) · [Clock tree topology](#clock-tree-topology) · [Scaling the project](#scaling-the-project)
 
 The 16×8 FIFO is the first baseline. Bring `fifo16x8_m2` through the full flow once, with enough evidence to repeat each stage and explain any difference in a later run. The current starting point is the recorded Xcelium pass. [CleanContext.txt](CleanContext.txt)
 
@@ -25,6 +25,12 @@ Choose the initial clock period from the project goal and record its units and r
 1. Check the synthesized netlist against RTL with Conformal. Capture the equivalence result and the exact netlist used.
 2. Take the verified netlist through Innovus floorplanning, placement, clock tree synthesis, and routing. Save the checkpoints, selected layout images, and stage reports under the run ID.
 3. Extract parasitics and run post-route timing with the recorded analysis corners. Run gate-level simulation and physical verification as required for the project. Record DRC and LVS outcomes and assemble the reviewed GDSII release and evidence. [Cadence RTL-to-GDSII Flow](https://www.cadence.com/en_US/home/training/all-courses/86136.html) · [Maven Silicon VLSI PD Curriculum](https://www.maven-silicon.com/physical-design-and-verification-course/)
+
+### Clock tree topology
+
+An H-tree distributes the clock through symmetric horizontal and vertical branches. An X-tree uses diagonal branches. Both use symmetry to balance clock arrival times. [Friedman, *Clock Distribution Networks in Synchronous Digital Integrated Circuits*, Fig. 13](https://hajim.rochester.edu/ece/sites/friedman/papers/ProIEEE.pdf#page=9)
+
+For the 20 ns FIFO baseline, use Innovus CCOpt-CTS to synthesize a buffered tree from the 146 placed clock sinks. Inspect the routed branches and record sink coverage, skew, insertion delay, and clock slew. [Innovus User Guide, p. 497](https://qn1-next.xuetangonline.com/17315629791804.pdf#page=497)
 
 ## Scaling the project
 

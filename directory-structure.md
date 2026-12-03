@@ -1,10 +1,10 @@
 # Project directory structure
 
-[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Saved synthesis command](#saved-90-nm-synthesis-command) · [Innovus import files](#innovus-import-files) · [Floorplan files](#floorplan-files) · [Chip plan and placement files](#chip-plan-and-placement-files)
+[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Saved synthesis command](#saved-90-nm-synthesis-command) · [Innovus import files](#innovus-import-files) · [Floorplan files](#floorplan-files) · [Chip plan and placement files](#chip-plan-and-placement-files) · [Clock tree and timing trials](#clock-tree-and-timing-trials)
 
 ## College server
 
-**Latest recorded state** · Innovus chip planning and the restored placement were verified on the server on 3 December 2026 at 09:08 IST. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
+**Latest recorded state** · The 20 ns CTS checkpoint and its timing trials were checked on the server on 3 December 2026 at 09:49 IST. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
 
 ```text
 rtlKGD/
@@ -42,6 +42,16 @@ rtlKGD/
 │   │   │   ├── outputs/                Pin-only and chip plan DEFs
 │   │   │   ├── reports/                Pin coordinates and power-grid checks
 │   │   │   └── work/                   Pin assignment and power planning logs
+│   │   ├── cts_20261203_01/             Automatic driver selection failed
+│   │   ├── cts_20261203_02/
+│   │   │   ├── db/                     Reopened 20 ns CTS checkpoint
+│   │   │   ├── inputs/                 CTS Tcl and upstream checksums
+│   │   │   ├── outputs/                CTS DEF and gate netlist
+│   │   │   ├── reports/                Clock tree, timing and geometry qualification
+│   │   │   └── work/                   CTS and fresh restore logs
+│   │   ├── cts_compare_20261203_01/     Hold guardband trial and first period test
+│   │   ├── cts_compare_20261203_02/     Source-latency reload diagnostic
+│   │   ├── cts_compare_20261203_03/     Controlled 20 ns reload and 3 ns trial
 │   │   ├── floorplan_20261203_01/
 │   │   │   ├── db/                     fifo_floorplan.enc and fifo_floorplan.enc.dat/
 │   │   │   ├── inputs/                 Import checkpoint link, script, and checksums
@@ -153,7 +163,9 @@ rtlKGD/
 | Floorplan | `floorplan_20261203_01` reopened with a 101.50 × 96.57 µm core, 37 rows, 54.92% row utilization, and all 448 cells unplaced |
 | Chip planning | `chip_plan_20261203_01` has 25 legal signal pins, two supply pins, and 38 `Metal1` rail connections. Power geometry and connectivity passed |
 | Placement | `place_20261203_01` reopened with 452 legal placed cells, zero routing overflow, and +16.868 ns pre-CTS setup slack. One 146-flop scan chain was traced in its new order |
-| CTS through release | Clock tree synthesis and its timing checks are next. Routing, extraction, signoff, and release follow |
+| CTS | `cts_20261203_02` reopened with 454 placed cells and all 146 clock sinks. Setup and hold passed at 20 ns. The clock geometry check reported 148 markers |
+| Timing trials | The 3 ns trial had 55 setup violations. The 20 ns hold guardband trial went from 195 hold violations to zero after adding 146 delay cells and buffers |
+| Routing through release | Resolve the clock geometry findings, route signals, extract parasitics, and complete timing and physical verification |
 
 ## Synthesis file locations
 
@@ -225,6 +237,18 @@ The verified run is `pnr/runs/floorplan_20261203_01/`. It uses the saved Innovus
 | `pnr/runs/place_20261203_01/outputs/` | `fifo_placed.def` and `fifo16x8_m2_placed.v` |
 | `pnr/runs/place_20261203_01/reports/` | Pre-CTS timing reports, power checks, and `placement_verification.txt` with the scan order comparison |
 | `pnr/runs/place_20261203_01/db/fifo_placed.enc.dat/` | Verified checkpoint for CTS |
+
+## Clock tree and timing trials
+
+| Server path | Contents |
+| --- | --- |
+| `pnr/runs/cts_20261203_02/inputs/pnr/scripts/` | Staged [cts.tcl](pnr/scripts/cts.tcl) with explicit 90 nm clock cells |
+| `pnr/runs/cts_20261203_02/db/fifo_cts.enc.dat/` | Verified 20 ns clock-tree checkpoint for further physical work |
+| `pnr/runs/cts_20261203_02/reports/` | `cts_verification.txt`, clock tree and skew reports, post-CTS timing and fresh-restore checks |
+| `pnr/runs/cts_compare_20261203_01/reports/hold_guardband/` | Timing before and after hold repair at 20 ns with 250 ps hold uncertainty |
+| `pnr/runs/cts_compare_20261203_01/db/fifo_hold_trial.enc.dat/` | 600-cell hold repair trial checkpoint |
+| `pnr/runs/cts_compare_20261203_03/inputs/` | Compensated 20 ns and 3 ns SDCs and the staged [cts_timing_trial.tcl](pnr/scripts/cts_timing_trial.tcl) |
+| `pnr/runs/cts_compare_20261203_03/reports/` | `cts_timing_comparison.txt` and controlled period comparison |
 
 ## Local workspace and GitHub
 

@@ -5,9 +5,9 @@ Active design       fifo16x8_m2, single-clock 16x8 synchronous FIFO
 Parameters          aw=4, dw=8
 Clock and reset     clk, active-low asynchronous rst_n
 Target libraries    Cadence gsclib090 / gpdk090, typical at 1.0 V and 25 C
-Current milestone   Verified chip planning and reopened the Innovus placement.
-Last server result  452 placed cells, zero routing overflow, pre-CTS setup slack +16.868 ns.
-Snapshot basis      Placement and scan trace checked live at 09:08 IST on 2026-12-03
+Current milestone   Built and reopened the 20 ns Innovus clock tree.
+Last server result  454 placed cells. Setup slack +16.873 ns and hold slack +0.057 ns.
+Snapshot basis      CTS verification and timing trials checked live at 09:49 IST on 2026-12-03
 
 Last recorded simulation
 ------------------------
@@ -168,6 +168,27 @@ Pre-CTS placement
   reports/placement_verification.txt records both orders and the physical
   checks. Use the placed order when remapping and validating serial patterns.
 
+Clock tree synthesis and timing trials
+--------------------------------------
+- cts_20261203_02 reopened with 454 placed instances. CCOpt-CTS used two
+  CLKBUFX12 buffers from clk to reach 75 and 71 flop clock pins. The
+  146-flop scan order matches placement. Reported skew is 4 ps, late
+  insertion delay is 85 to 90 ps, and maximum leaf slew is 72 ps.
+- At 20 ns in func_typ, setup WNS is +16.873 ns and hold WNS is +0.057 ns.
+  Both summaries give zero violating paths and zero TNS. Native clock and
+  power connectivity passed, and special-net geometry was clean.
+- The focused clock geometry check reported 120 shorts and 28 spacing
+  markers. The full check reported 4,261 markers after CTS and 4,491 in
+  placement. See reports/cts_verification.txt and reports/qualification/.
+- The controlled 3 ns trial in cts_compare_20261203_03 had 55 setup
+  violations at -0.127 ns WNS. Its 20 ns reload control reproduced the
+  baseline. Hold slack stayed +0.057 ns in both cases.
+- The 20 ns hold trial in cts_compare_20261203_01 used 250 ps of hold
+  uncertainty. Before repair there were 195 violations at -0.193 ns hold
+  WNS. Innovus added 130 CLKBUFX2 buffers and 16 DLY1X1 delay cells. The
+  600-cell trial reported 0.000 ns hold WNS and zero violating paths.
+  Both trials use the 454-cell CTS checkpoint as their input.
+
 90 nm synthesis setup
 ---------------------
 - The campus 90 nm typical.lib has 479 cells with positive Liberty areas,
@@ -190,9 +211,10 @@ reports, and logs for later PC and GitHub reconciliation.
 
 Next action
 -----------
-Review the saved placement, then restore pnr/runs/place_20261203_01/db/
-fifo_placed.enc.dat for clock tree synthesis and post-CTS timing checks.
-Preserve the placed scan trace for updating and testing the serial patterns.
+Review and resolve the clock geometry findings using the 20 ns checkpoint
+pnr/runs/cts_20261203_02/db/fifo_cts.enc.dat. Continue with signal routing,
+parasitic extraction and setup and hold checks at the applicable corners.
+Use the final verified scan order for serial ATPG remapping and simulation.
 
 Interim report draft
 --------------------

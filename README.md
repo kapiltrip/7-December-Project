@@ -1,6 +1,6 @@
 # 7 December Project
 
-A Cadence RTL-to-GDSII project starting with the synchronous 16×8 FIFO `fifo16x8_m2`. The self-checking Xcelium simulation passed on 1 December 2026. Genus verified the 90 nm synthesis setup on 2 December. Mapping is next. [CleanContext.txt](CleanContext.txt) · [Synthesis setup and launch command](directory-structure.md#starting-the-90-nm-synthesis-run)
+A Cadence RTL-to-GDSII project for the synchronous 16×8 FIFO `fifo16x8_m2`. The 20 ns implementation has reached clock tree synthesis. The timing baseline and two constraint trials are recorded, and clock geometry review and signal routing follow. [CleanContext.txt](CleanContext.txt) · [Clock tree and timing trials](directory-structure.md#clock-tree-and-timing-trials)
 
 ## Project notes
 
@@ -11,6 +11,7 @@ A Cadence RTL-to-GDSII project starting with the synchronous 16×8 FIFO `fifo16x
 | [directory-structure.md](directory-structure.md) | Latest recorded server paths and the status of each stage |
 | [InformationAndLocations.txt](InformationAndLocations.txt) | Environment, tool inventory, PDK references, and local access instructions |
 | [logs.txt](logs.txt) | Append-only history of server changes and runs |
+| [cts-timing-comparison.md](cts-timing-comparison.md) | Clock topology, timing trials, buffer changes and geometry findings |
 | [suggestion.md](suggestion.md) | Work plan for the FIFO baseline and first experiments |
 | [recommendations.md](recommendations.md) | Further improvements to verification, reproducibility, and reporting |
 
