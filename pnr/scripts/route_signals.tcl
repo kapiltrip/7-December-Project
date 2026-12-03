@@ -18,6 +18,8 @@ if {[file tail [pwd]] ne "work" ||
 file mkdir ../reports ../outputs ../db
 setMultiCpuUsage -localCpu 1
 setLibraryUnit -time 1ns -cap 1pf
+
+# Start from the verified 20 ns CTS checkpoint.
 restoreDesign /home/student/rtlKGD/pnr/runs/cts_20261203_02/db/fifo_cts.enc.dat fifo16x8_m2
 set clock_nets [lsort [get_ccopt_clock_tree_nets *]]
 if {$clock_nets ne {CTS_2 CTS_3 clk} ||
@@ -36,9 +38,13 @@ foreach net [concat $clock_nets {FE_OFN0_rst_n n_106}] {
 close $wire_report
 check_clock_geometry $clock_nets ../reports/clock_drc_before.rpt
 
-# NanoRoute can repair clock wire conflicts during the detailed route.
+# This runs both NanoRoute passes in order.
+# Global routing plans a coarse path through the routing regions for each net.
+# Detailed routing assigns actual metal tracks and places vias between layers.
+# During detailed routing, NanoRoute can also repair clock wire conflicts.
 routeDesign -globalDetail
 
+# Compare clock geometry before and after routing, then check the full layout.
 check_clock_geometry $clock_nets ../reports/clock_drc_after.rpt
 verify_drc -check_only all -limit 0 -report ../reports/routed_drc.rpt
 verifyConnectivity -type regular -report ../reports/routed_connectivity.rpt
@@ -46,6 +52,7 @@ verifyConnectivity -type special -report ../reports/routed_pg_connectivity.rpt
 checkRoute
 report_ccopt_skew_groups -file ../reports/routed_skew_groups.rpt
 
+# Export the routed DEF and gate netlist, then save the checkpoint for extraction.
 defOut -floorplan -routing -scanChain ../outputs/fifo_routed.def
 saveNetlist ../outputs/fifo16x8_m2_routed.v
 saveDesign ../db/fifo_routed.enc
