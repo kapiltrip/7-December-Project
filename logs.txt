@@ -520,3 +520,74 @@ RESULT: Run and fresh restore exited 0. The 101.50 x 96.57 um core has
         counts are zero. The native check also prints FALSE placement/user
         grid setting flags. All 448 cells are unplaced, and the saved
         SCANDEF matches the 146-flop chain from import.
+
+**********************
+TIMESTAMP: 2026-12-03 08:59 IST
+ACTION: Assigned and checked all 25 signal pins on the block boundary.
+STAGE: Innovus pin assignment
+RUN_ID: chip_plan_20261203_01
+UPSTREAM_RUN_ID: floorplan_20261203_01
+SERVER_LOCATION: pnr/runs/chip_plan_20261203_01/
+TOOL_VERSION: Innovus 20.14-s095_1
+SOURCE: Verified floorplan checkpoint. inputs/UPSTREAM_DB_SHA256SUMS
+        records the 24 checkpoint files and inputs/SHA256SUMS records the Tcl.
+COMMAND: From work/, source ~/cshrc_cad and run innovus -no_gui
+         -files ../inputs/pnr/scripts/pin_assignment.tcl -log pins.
+EVIDENCE: outputs/fifo_pins.def, reports/pin_checks.rpt,
+          reports/signal_pins.rpt, and db/fifo_pins.enc.dat/.
+RESULT: Exit 0. Innovus found 25 legal, zero illegal, and zero unplaced
+        signal pins. The exported DEF agrees with the bus order and plan:
+        9 left and 11 right on Metal3, 2 top and 3 bottom on Metal2.
+        The 0.14 x 0.60 um shapes have 2.90 um center-to-center spacing.
+
+**********************
+TIMESTAMP: 2026-12-03 09:02 IST
+ACTION: Built the VDD/VSS rings, supply ports, and row rails.
+STAGE: Innovus power planning
+RUN_ID: chip_plan_20261203_01
+UPSTREAM_RUN_ID: chip_plan_20261203_01 pin assignment
+SERVER_LOCATION: pnr/runs/chip_plan_20261203_01/
+TOOL_VERSION: Innovus 20.14-s095_1
+SOURCE: Pin checkpoint verified against inputs/PIN_DB_SHA256SUMS.
+        Power script and pin script are recorded in inputs/SHA256SUMS.
+COMMAND: From work/, source ~/cshrc_cad and run innovus -no_gui
+         -files ../inputs/pnr/scripts/power_grid.tcl -log power_grid.
+EVIDENCE: outputs/fifo_chip_plan.def, reports/pg_connectivity.rpt,
+          reports/pg_drc.rpt, reports/chip_plan_verification.txt,
+          and db/fifo_chip_plan.enc.dat/.
+RESULT: Exit 0. The two rings use 1.0 um width, 0.50 um spacing, and 1.0 um
+        offset, with Metal4 on the sides and Metal5 along the top and bottom.
+        VDD and VSS ports overlap their top Metal5 segments. Special routing
+        made 38 followpin connections on the 0.36 um Metal1 rails. Both power
+        checks passed. All signal pin records and the scan order match the
+        pin checkpoint. The kit's existing LEF and RC warnings remain logged.
+
+**********************
+TIMESTAMP: 2026-12-03 09:08 IST
+ACTION: Placed the FIFO, checked geometry and pre-CTS timing, and traced scan.
+STAGE: Innovus placement and pre-CTS optimization
+RUN_ID: place_20261203_01
+UPSTREAM_RUN_ID: chip_plan_20261203_01
+SERVER_LOCATION: pnr/runs/place_20261203_01/
+TOOL_VERSION: Innovus 20.14-s095_1
+SOURCE: Verified chip plan checkpoint and 26 file hashes in
+        inputs/UPSTREAM_DB_SHA256SUMS. placement.tcl SHA-256
+        3e914f43b6636233d1a710e5ac29bdbe7c2f100b14ff915ffe23c6537a01ff51.
+COMMAND: From work/, source ~/cshrc_cad and run innovus -no_gui
+         -files ../inputs/pnr/scripts/placement.tcl -log placement.
+         Reopened with restoreDesign ../db/fifo_placed.enc.dat fifo16x8_m2.
+EVIDENCE: reports/placement_verification.txt, reports/placement_checks.rpt,
+          reports/congestion_overflow.rpt, reports/placed_pg_connectivity.rpt,
+          reports/placed_pg_drc.rpt, reports/timing/fifo_placed.summary.gz,
+          outputs/fifo_placed.def, outputs/fifo16x8_m2_placed.v, and
+          db/fifo_placed.enc.dat/.
+RESULT: Placement and fresh restore exited 0. All 452 cells are placed on
+        legal, non-overlapping sites with VDD/VSS rail overlap. The only
+        four additions are BUFX2 cells on rst_n and scan_en. After collapsing
+        those buffers, the functional net connectivity matches the baseline.
+        Power connectivity and special-net DRC passed. At func_typ and 20 ns,
+        pre-CTS setup WNS = +16.868 ns, TNS = 0.000 ns, and violations = 0.
+        Routing overflow is 0.00% horizontal and vertical. Density is 55.10%.
+        Scan reorder retained all 146 flops from scan_in to scan_out and changed
+        143 positions. The placed Verilog trace, DEF, and saved SCANDEF agree.
+        The serial ATPG patterns need the placed chain mapping for retest.

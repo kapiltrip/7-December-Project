@@ -1,10 +1,10 @@
 # Project directory structure
 
-[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Saved synthesis command](#saved-90-nm-synthesis-command) · [Innovus import files](#innovus-import-files) · [Floorplan files](#floorplan-files)
+[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Saved synthesis command](#saved-90-nm-synthesis-command) · [Innovus import files](#innovus-import-files) · [Floorplan files](#floorplan-files) · [Chip plan and placement files](#chip-plan-and-placement-files)
 
 ## College server
 
-**Latest recorded state** · The first Innovus floorplan and checkpoint restore were verified on the server on 3 December 2026 at 08:42 IST. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
+**Latest recorded state** · Innovus chip planning and the restored placement were verified on the server on 3 December 2026 at 09:08 IST. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
 
 ```text
 rtlKGD/
@@ -36,6 +36,12 @@ rtlKGD/
 │   │   │   ├── db/
 │   │   │   ├── outputs/
 │   │   │   └── reports/
+│   │   ├── chip_plan_20261203_01/
+│   │   │   ├── db/                     Pin and power-grid checkpoints
+│   │   │   ├── inputs/                 Floorplan checkpoint link, Tcl, and checksums
+│   │   │   ├── outputs/                Pin-only and chip plan DEFs
+│   │   │   ├── reports/                Pin coordinates and power-grid checks
+│   │   │   └── work/                   Pin assignment and power planning logs
 │   │   ├── floorplan_20261203_01/
 │   │   │   ├── db/                     fifo_floorplan.enc and fifo_floorplan.enc.dat/
 │   │   │   ├── inputs/                 Import checkpoint link, script, and checksums
@@ -48,6 +54,12 @@ rtlKGD/
 │   │   │   ├── inputs/                 ATPG netlist, SDC, SCANDEF, kit links, scripts, and SHA256SUMS
 │   │   │   ├── reports/                Library, timing, scan chain, and import verification
 │   │   │   └── work/                   Import and checkpoint restore logs
+│   │   ├── place_20261203_01/
+│   │   │   ├── db/                     fifo_placed.enc and fifo_placed.enc.dat/
+│   │   │   ├── inputs/                 Chip plan checkpoint link, placement Tcl, and checksums
+│   │   │   ├── outputs/                Placed DEF and Verilog
+│   │   │   ├── reports/                Pre-CTS timing, congestion, power, and scan order
+│   │   │   └── work/                   Placement and fresh restore logs
 │   │   └── pnr_preflight_20261202_01/
 │   │       └── work/
 │   └── scripts/
@@ -139,7 +151,9 @@ rtlKGD/
 | Post-scan handoff | `scan_pnr_handoff_20261202_01` exported the 20 ns functional SDC with `scan_en=0` and a SCANDEF with one chain and 146 floating flops. The regenerated HDL and ordered scan trace match the ATPG input apart from the HDL timestamp comment |
 | Innovus import | `innovus_import_20261202_02` loaded 448 cells, a 20 ns functional view, and one 146-flop scan chain. The saved checkpoint reopened with every cell unplaced |
 | Floorplan | `floorplan_20261203_01` reopened with a 101.50 × 96.57 µm core, 37 rows, 54.92% row utilization, and all 448 cells unplaced |
-| Pin assignment through release | Boundary pin assignment and power planning are next. Placement, routing, extraction, timing signoff, physical verification, and release follow |
+| Chip planning | `chip_plan_20261203_01` has 25 legal signal pins, two supply pins, and 38 `Metal1` rail connections. Power geometry and connectivity passed |
+| Placement | `place_20261203_01` reopened with 452 legal placed cells, zero routing overflow, and +16.868 ns pre-CTS setup slack. One 146-flop scan chain was traced in its new order |
+| CTS through release | Clock tree synthesis and its timing checks are next. Routing, extraction, signoff, and release follow |
 
 ## Synthesis file locations
 
@@ -199,6 +213,18 @@ The verified run is `pnr/runs/floorplan_20261203_01/`. It uses the saved Innovus
 | `outputs/fifo_floorplan.def` | Core and die boxes, rows, and tracks |
 | `reports/floorplan_checks.rpt` and `reports/floorplan_verification.txt` | Native checks, estimated and actual dimensions, and checkpoint comparison |
 | `db/fifo_floorplan.enc.dat/` | Saved floorplan checkpoint for `fifo16x8_m2` |
+
+## Chip plan and placement files
+
+| Server path | Contents |
+| --- | --- |
+| `pnr/runs/chip_plan_20261203_01/inputs/pnr/scripts/` | Staged [pin_assignment.tcl](pnr/scripts/pin_assignment.tcl) and [power_grid.tcl](pnr/scripts/power_grid.tcl) |
+| `pnr/runs/chip_plan_20261203_01/db/` | `fifo_pins.enc.dat/` and `fifo_chip_plan.enc.dat/` |
+| `pnr/runs/chip_plan_20261203_01/reports/` | Signal pin coordinates, power connectivity, DRC, and `chip_plan_verification.txt` |
+| `pnr/runs/place_20261203_01/inputs/pnr/scripts/placement.tcl` | Staged [placement.tcl](pnr/scripts/placement.tcl) |
+| `pnr/runs/place_20261203_01/outputs/` | `fifo_placed.def` and `fifo16x8_m2_placed.v` |
+| `pnr/runs/place_20261203_01/reports/` | Pre-CTS timing reports, power checks, and `placement_verification.txt` with the scan order comparison |
+| `pnr/runs/place_20261203_01/db/fifo_placed.enc.dat/` | Verified checkpoint for CTS |
 
 ## Local workspace and GitHub
 

@@ -5,9 +5,9 @@ Active design       fifo16x8_m2, single-clock 16x8 synchronous FIFO
 Parameters          aw=4, dw=8
 Clock and reset     clk, active-low asynchronous rst_n
 Target libraries    Cadence gsclib090 / gpdk090, typical at 1.0 V and 25 C
-Current milestone   Created and reopened the first Innovus floorplan.
-Last server result  101.50 x 96.57 um core, 37 rows, 54.92% row utilization.
-Snapshot basis      Floorplan results checked live at 08:42 IST on 2026-12-03
+Current milestone   Verified chip planning and reopened the Innovus placement.
+Last server result  452 placed cells, zero routing overflow, pre-CTS setup slack +16.868 ns.
+Snapshot basis      Placement and scan trace checked live at 09:08 IST on 2026-12-03
 
 Last recorded simulation
 ------------------------
@@ -142,6 +142,32 @@ First Innovus floorplan
   matches the import. See reports/floorplan_verification.txt for the grid
   checks and placement/user-grid flags. The local script is pnr/scripts/floorplan.tcl.
 
+Signal pins and power grid
+--------------------------
+- pnr/runs/chip_plan_20261203_01/ saved db/fifo_pins.enc.dat after fixing all
+  25 signal pins on verified tracks. The pin centers are 2.90 um apart.
+  Metal3 carries left inputs/write enable and right outputs/read/status.
+  Metal2 carries clock/reset on top and the three scan controls on bottom.
+- VDD and VSS each have a 1.0 um ring on Metal4/Metal5, with 0.50 um spacing
+  and a 1.0 um core offset. The block supply ports land on the top Metal5
+  segments. There are 38 Metal1 row rails at 0.36 um width, 19 per net.
+- Special-net connectivity and DRC passed. The signal pins and scan chain
+  match the pin checkpoint. Use db/fifo_chip_plan.enc.dat for placement.
+
+Pre-CTS placement
+------------------
+- pnr/runs/place_20261203_01/ reopened as 452 placed cells, with 4 BUFX2
+  additions on rst_n and scan_en. The DEF checks found zero overlaps
+  or off-site cells. All 452 cells meet both Metal1 supply rails.
+- At 20 ns, func_typ pre-CTS setup WNS is +16.868 ns, TNS is 0.000 ns,
+  and there are zero violating paths. Horizontal and vertical routing
+  overflow are both zero. Placement density is 55.10%.
+- Innovus reordered the single 146-flop chain. The placed Verilog, DEF,
+  and saved SCANDEF agree. The order starts at mem_reg[7][5] and ends at
+  wr_ptr_reg[4]. There are 143 positions that differ from the ATPG baseline.
+  reports/placement_verification.txt records both orders and the physical
+  checks. Use the placed order when remapping and validating serial patterns.
+
 90 nm synthesis setup
 ---------------------
 - The campus 90 nm typical.lib has 479 cells with positive Liberty areas,
@@ -164,9 +190,9 @@ reports, and logs for later PC and GitHub reconciliation.
 
 Next action
 -----------
-Review the verified floorplan geometry. The next stage assigns the 25 signal
-pins on the block boundary. Plan the VDD/VSS ring and row rails using the
-measured core-to-die margins before standard-cell placement and scan reordering.
+Review the saved placement, then restore pnr/runs/place_20261203_01/db/
+fifo_placed.enc.dat for clock tree synthesis and post-CTS timing checks.
+Preserve the placed scan trace for updating and testing the serial patterns.
 
 Interim report draft
 --------------------
