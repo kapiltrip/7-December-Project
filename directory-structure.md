@@ -1,10 +1,10 @@
 # Project directory structure
 
-[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Starting synthesis](#starting-the-90-nm-synthesis-run)
+[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Saved synthesis command](#saved-90-nm-synthesis-command) · [Innovus import files](#innovus-import-files) · [Floorplan files](#floorplan-files)
 
 ## College server
 
-**Latest recorded state** · The synthesis paths and FIFO inputs were checked live on 2 December 2026 at 09:31 IST. The other stages follow the 1 December snapshot. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
+**Latest recorded state** · The first Innovus floorplan and checkpoint restore were verified on the server on 3 December 2026 at 08:42 IST. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
 
 ```text
 rtlKGD/
@@ -12,6 +12,18 @@ rtlKGD/
 │   └── design.tcl
 ├── constraints/
 │   └── fifo16x8.sdc
+├── dft/
+│   ├── runs/
+│   │   ├── atpg_tessent_20261202_01/   Initial stuck-at ATPG baseline (85 patterns)
+│   │   └── atpg_tessent_20261202_02/   Constrained-capture stuck-at ATPG (82 patterns)
+│   │       ├── inputs/                 Checked scan netlist, typical.v link, scripts, SHA256SUMS
+│   │       ├── outputs/                Parallel & serial Verilog pattern TBs and STIL
+│   │       ├── reports/                DRC, chain/cells, 100% coverage, AU/UT, Xcelium sim summaries
+│   │       └── work/                   Compiled gsclib090_typical.mdt, Tessent & Xcelium logs
+│   └── scripts/
+│       ├── atpg_stuck_at.do
+│       ├── build_mdt.do
+│       └── fifo_scan.testproc
 ├── extraction/
 ├── genus.cmd
 ├── genus.log
@@ -20,10 +32,24 @@ rtlKGD/
 │   └── syn2pnr/
 ├── pnr/
 │   ├── runs/
-│   │   └── baseline/
-│   │       ├── db/
-│   │       ├── outputs/
-│   │       └── reports/
+│   │   ├── baseline/
+│   │   │   ├── db/
+│   │   │   ├── outputs/
+│   │   │   └── reports/
+│   │   ├── floorplan_20261203_01/
+│   │   │   ├── db/                     fifo_floorplan.enc and fifo_floorplan.enc.dat/
+│   │   │   ├── inputs/                 Import checkpoint link, script, and checksums
+│   │   │   ├── outputs/                fifo_floorplan.def with core, die, and rows
+│   │   │   ├── reports/                Floorplan checks and verified geometry
+│   │   │   └── work/                   Floorplan and fresh restore logs
+│   │   ├── innovus_import_20261202_01/  Split LEF load failure and input archive
+│   │   ├── innovus_import_20261202_02/
+│   │   │   ├── db/                     fifo_import.enc and fifo_import.enc.dat/
+│   │   │   ├── inputs/                 ATPG netlist, SDC, SCANDEF, kit links, scripts, and SHA256SUMS
+│   │   │   ├── reports/                Library, timing, scan chain, and import verification
+│   │   │   └── work/                   Import and checkpoint restore logs
+│   │   └── pnr_preflight_20261202_01/
+│   │       └── work/
 │   └── scripts/
 ├── pv/
 │   ├── drc/
@@ -34,6 +60,10 @@ rtlKGD/
 │   └── fifo16x8_m2.v
 ├── sim/
 │   ├── gls/
+│   │   └── gls_syn_20261202_01/
+│   │       ├── inputs/                 Checked netlists, SDFs, typical.v, TB copy, SHA256SUMS
+│   │       ├── reports/                gls_func_summary.rpt and gls_scan_summary.rpt
+│   │       └── work/                   func/ and scan/ SDF-annotated Xcelium runs + VCDs
 │   └── rtl/
 │       ├── fifo16x8_m2.vcd
 │       ├── rtl_selfcheck_20261201/
@@ -50,6 +80,27 @@ rtlKGD/
 │   │   ├── baseline/
 │   │   │   ├── outputs/
 │   │   │   └── reports/
+│   │   ├── dft_preflight_20261202_01/  Initial DFT rule check
+│   │   ├── dft_preflight_20261202_02/
+│   │   │   ├── inputs/               Checked RTL, SDC, script, and Liberty link
+│   │   │   ├── reports/              DFT rules, scan setup, passing and failing registers
+│   │   │   └── work/                 Genus logs and exit status
+│   │   ├── power_genus_20261202_01/
+│   │   │   ├── inputs/               Checked mapped/scan netlists, SDCs, VCD, Liberty link
+│   │   │   ├── outputs/              fifo16x8_m2_mapped.sdf and fifo16x8_m2_scan.sdf
+│   │   │   ├── reports/              Default and VCD-driven power reports (func & scan)
+│   │   │   └── work/                 Genus/Joules logs
+│   │   ├── scan_insert_20261202_01/  Initial scan insertion
+│   │   ├── scan_insert_20261202_02/
+│   │   │   ├── inputs/               Checked inputs and exact-length Tcl
+│   │   │   ├── outputs/              fifo16x8_m2_scan.v
+│   │   │   ├── reports/              Chain, scan shift, and equivalence results
+│   │   │   └── work/                 Genus, Xcelium, and Conformal evidence
+│   │   ├── scan_pnr_handoff_20261202_01/
+│   │   │   ├── inputs/               Verified inputs, staged Tcl, and SHA256SUMS
+│   │   │   ├── outputs/              Scan Verilog, functional SDC, and SCANDEF
+│   │   │   ├── reports/              Scan-chain and handoff verification reports
+│   │   │   └── work/                 Genus logs and exit status
 │   │   ├── syn_genus_20261202_01/
 │   │   │   └── work/                 45 nm preflight
 │   │   └── syn_genus_20261202_02/
@@ -60,10 +111,15 @@ rtlKGD/
 │   │       │   ├── rtl/fifo16x8_m2.v
 │   │       │   ├── synth/scripts/synth.tcl
 │   │       │   └── SHA256SUMS
+│   │       ├── outputs/              Mapped Verilog and SDC
+│   │       ├── reports/              Mapped checks, timing, and area
 │   │       └── work/
 │   │           ├── preflight/        Checked SDC, clocks, timing intent, and elaboration
 │   │           └── preflight.console.log
 │   └── scripts/
+│       ├── dft_preflight.tcl
+│       ├── power_and_sdf.tcl
+│       ├── scan_insert.tcl
 │       └── synth.tcl
 └── tb/
     ├── fifo16x8_m2_a_tb.v
@@ -74,8 +130,16 @@ rtlKGD/
 | --- | --- |
 | RTL and testbench | `rtl/fifo16x8_m2.v` unchanged and `tb/fifo16x8_m2_a_tb.v` added; all copies verified by SHA-256 (baseline `tb/fifo16x8_m2_tb.v` preserved) |
 | RTL simulation | Self-checking Xcelium PASS (`rtl_selfcheck_20261201`, 1880 ns, VCD + log in `sim/rtl/rtl_selfcheck_20261201/`); 2026-11-30 baseline preserved in `sim/rtl/` |
-| Synthesis | 90 nm setup files present and verified in Genus. Preflight passed with zero timing-intent findings. Mapping is pending |
-| Equivalence, place and route, extraction, timing, physical verification, and release | Stage folders created. Results are pending in the saved record |
+| Synthesis | 90 nm Genus mapping completed in `syn_genus_20261202_02` with 313 cells and zero setup violations |
+| Formal verification | Conformal matched 156 compare points. The FIFO model checker proved its properties |
+| DFT preflight | `dft_preflight_20261202_02` recorded 146 passing registers and zero DFT rule violations |
+| Scan insertion | `scan_insert_20261202_02` connected one 146-flop chain. Xcelium passed 438 shift clocks and Conformal matched all 156 functional compare points |
+| Stuck-at ATPG | `atpg_tessent_20261202_02` (Tessent 2022.4, explicit `scan_en=0` capture) achieved 100.00% test/fault coverage across 4244 faults in 82 patterns; Xcelium passed parallel and serial pattern simulation with 0 errors (`_01` preserved) |
+| Pre-layout power & SDF GLS | `power_genus_20261202_01` measured 177.46 uW (functional VCD) and 180.24 uW (scan-disabled VCD, +1.57%) and exported SDFs. `gls_syn_20261202_01` passed SDF-annotated Xcelium GLS for both mapped (2370 timing checks) and scan-disabled (2482 timing checks) netlists at 1880 ns with 0 violations |
+| Post-scan handoff | `scan_pnr_handoff_20261202_01` exported the 20 ns functional SDC with `scan_en=0` and a SCANDEF with one chain and 146 floating flops. The regenerated HDL and ordered scan trace match the ATPG input apart from the HDL timestamp comment |
+| Innovus import | `innovus_import_20261202_02` loaded 448 cells, a 20 ns functional view, and one 146-flop scan chain. The saved checkpoint reopened with every cell unplaced |
+| Floorplan | `floorplan_20261203_01` reopened with a 101.50 × 96.57 µm core, 37 rows, 54.92% row utilization, and all 448 cells unplaced |
+| Pin assignment through release | Boundary pin assignment and power planning are next. Placement, routing, extraction, timing signoff, physical verification, and release follow |
 
 ## Synthesis file locations
 
@@ -88,12 +152,23 @@ The 90 nm Genus preflight used `synth/runs/syn_genus_20261202_02/`. Its staged R
 | `synth/scripts/synth.tcl` | Genus elaboration, timing checks, synthesis, mapping, and exports |
 | `synth/runs/syn_genus_20261202_02/inputs/` | Verified input copies, the 90 nm Liberty link, and checksums |
 | `synth/runs/syn_genus_20261202_02/work/` | Genus logs, checked SDC, and preflight reports |
-| `synth/runs/syn_genus_20261202_02/reports/` | Created when mapping starts. Holds timing, area, and design checks |
-| `synth/runs/syn_genus_20261202_02/outputs/` | Created when mapping starts. Holds `fifo16x8_m2_mapped.v` and `fifo16x8_m2_mapped.sdc` on success |
+| `synth/runs/syn_genus_20261202_02/reports/` | Mapped timing, area, and design checks |
+| `synth/runs/syn_genus_20261202_02/outputs/` | `fifo16x8_m2_mapped.v` and `fifo16x8_m2_mapped.sdc` |
+| `synth/scripts/dft_preflight.tcl` | FIFO DFT test controls, rule checking, and register reports |
+| `synth/runs/dft_preflight_20261202_02/reports/` | `dft_rules.rpt`, `scan_setup.rpt`, `scan_pass.rpt`, and `scan_fail.rpt` |
+| `synth/scripts/scan_insert.tcl` | Scan mapping, one-chain stitching, and the 146-flop length check |
+| `synth/runs/scan_insert_20261202_02/outputs/` | Scan-inserted FIFO netlist `fifo16x8_m2_scan.v` |
+| `synth/runs/scan_insert_20261202_02/reports/` | `scan_summary.rpt`, `scan_chain.rpt`, `scan_shift.rpt`, and `scan_equivalence.rpt` |
+| `synth/runs/scan_pnr_handoff_20261202_01/inputs/synth/scripts/` | `scan_insert.tcl` with the call to `scan_pnr_handoff.tcl`, the export script |
+| `synth/runs/scan_pnr_handoff_20261202_01/outputs/` | `fifo16x8_m2_scan.v`, `fifo16x8_m2_scan.sdc`, and `fifo16x8_m2_scan.scandef` |
+| `synth/runs/scan_pnr_handoff_20261202_01/reports/` | `handoff_verification.txt`, scan order, and Genus design checks |
+| `dft/scripts/` | `build_mdt.do`, `fifo_scan.testproc`, and `atpg_stuck_at.do` |
+| `dft/runs/atpg_tessent_20261202_02/outputs/` | Parallel and serial Verilog pattern TBs and `fifo16x8_m2_stuck.stil` |
+| `dft/runs/atpg_tessent_20261202_02/reports/` | `drc_summary.rpt`, `scan_chains.rpt`, `scan_cells.rpt`, `atpg_statistics.rpt`, `faults_au.rpt`, `faults_ut.rpt`, `faults_all.rpt`, `atpg_sim_parallel.rpt`, and `atpg_sim_serial.rpt` |
 
-## Starting the 90 nm synthesis run
+## Saved 90 nm synthesis command
 
-From the college server project root in Bash, check the staged inputs and start Genus.
+The mapped baseline used this command from the college server project root in Bash.
 
 ```bash
 cd synth/runs/syn_genus_20261202_02/work &&
@@ -101,7 +176,29 @@ cd synth/runs/syn_genus_20261202_02/work &&
     env FIFO_PREFLIGHT=0 /bin/csh -f -c 'source ~/cshrc_cad; genus -abort_on_error -batch -no_gui -disable_user_startup -log genus -files ../inputs/synth/scripts/synth.tcl'
 ```
 
-Check for `FIFO_SYNTHESIS_COMPLETE` in the Genus output, then review the mapped design checks, timing intent, timing, and area reports.
+The saved Genus output contains `FIFO_SYNTHESIS_COMPLETE`. The mapped reports record the design checks, timing intent, timing, and area.
+
+## Innovus import files
+
+The verified run is `pnr/runs/innovus_import_20261202_02/`. The import uses the exact ATPG netlist and the kit's combined 90 nm LEF. The split LEF failure remains in `pnr/runs/innovus_import_20261202_01/`.
+
+| Run path | Contents |
+| --- | --- |
+| `inputs/pnr/scripts/` | Staged copies of [innovus_import.tcl](pnr/scripts/innovus_import.tcl) and [import_mmmc.tcl](pnr/scripts/import_mmmc.tcl) |
+| `reports/import_verification.txt` | Netlist, timing, scan metadata, checkpoint restore, and warning review |
+| `db/fifo_import.enc.dat/` | Saved checkpoint to restore with top `fifo16x8_m2` |
+| `work/innovus.console.log` and `work/restore.console.log` | Import and fresh restore logs |
+
+## Floorplan files
+
+The verified run is `pnr/runs/floorplan_20261203_01/`. It uses the saved Innovus import and the `gsclib090site` row site. The 6.00 µm trial core-to-die margins became 6.09 µm after Innovus fit the floorplan to the grid.
+
+| Run path | Contents |
+| --- | --- |
+| `inputs/pnr/scripts/floorplan.tcl` | Staged copy of [floorplan.tcl](pnr/scripts/floorplan.tcl) |
+| `outputs/fifo_floorplan.def` | Core and die boxes, rows, and tracks |
+| `reports/floorplan_checks.rpt` and `reports/floorplan_verification.txt` | Native checks, estimated and actual dimensions, and checkpoint comparison |
+| `db/fifo_floorplan.enc.dat/` | Saved floorplan checkpoint for `fifo16x8_m2` |
 
 ## Local workspace and GitHub
 

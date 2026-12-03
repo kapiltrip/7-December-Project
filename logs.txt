@@ -154,3 +154,369 @@ RESULT: All 479 cells in each rescanned 90 nm corner have positive area.
         20 ns clock reaches 146 registers. Timing intent reported 0 findings.
         The exported SDC confirmed min/max I/O delays, input slew, and
         output load for all 11 timed input and 10 output bits. Mapping is pending.
+
+**********************
+TIMESTAMP: 2026-12-02 11:26 IST
+ACTION: Attempted a read-only college-server connection for raw report screenshots.
+SERVER_LOCATION: rtlKGD/ (connection timed out before login)
+RESULT: MobaXterm and direct SSH timed out on TCP port 22. Campus Wi-Fi
+        reconnected and had internet access, but the SSH port still did not answer.
+        Server screenshots are pending.
+
+**********************
+TIMESTAMP: 2026-12-02 15:09 IST
+ACTION: Reconnected using the supplied alternate address, verified the saved CAD
+        hostname and FIFO RTL checksum, and captured saved reports through MobaXterm.
+SERVER_LOCATION: rtlKGD/ simulation, synthesis, equivalence, and model-checking runs.
+RESULT: Eight pointer-free PNGs and 14 original server files are in
+        exports/screenshots/server/. The existing ModelSim screenshot and WLF
+        were retained for the waveform.
+
+**********************
+TIMESTAMP: 2026-12-02 15:19 IST
+ACTION: Read-only DFT readiness inventory of the verified 90 nm Liberty and the
+        functional mapped FIFO netlist.
+STAGE: DFT readiness
+RUN_ID: syn_genus_20261202_02 (functional baseline)
+SERVER_LOCATION: synth/runs/syn_genus_20261202_02/inputs/lib/typical.lib and
+                 outputs/fifo16x8_m2_mapped.v
+RESULT: The library includes scan flops such as SDFFRHQX1 with a rising-edge
+        clock, active-low asynchronous clear, and SE and SI pins. All 146 mapped
+        flops connect directly to clk and rst_n. The baseline uses 132 scan-capable
+        cells for functional data selection, with D or SI fed back on 130 cells.
+        A Genus DFT rule check on the elaborated RTL is pending.
+
+**********************
+TIMESTAMP: 2026-12-02 15:23 IST
+ACTION: Verified installed Genus DFT command syntax in a temporary help session.
+STAGE: DFT readiness
+SERVER_LOCATION: Existing FIFO synthesis inputs verified in rtlKGD/.
+TOOL_VERSION: Cadence Genus 20.11-s111_1
+RESULT: Confirmed define_dft test_clock and shift_enable, check_dft_rules,
+        report_scan_setup, and report_scan_registers -pass_tdrc and -fail_tdrc.
+        The targeted help probe exited 0. The project preflight is planned.
+
+**********************
+TIMESTAMP: 2026-12-02 15:30 IST
+ACTION: Ran and verified the FIFO DFT rule check in Cadence Genus.
+STAGE: DFT readiness
+RUN_ID: dft_preflight_20261202_01 and dft_preflight_20261202_02 (report-order rerun)
+SERVER_LOCATION: synth/scripts/dft_preflight.tcl and synth/runs/dft_preflight_20261202_02/
+SOURCE: RTL, functional SDC, and linked 90 nm Liberty from syn_genus_20261202_02.
+        All staged input checksums passed in both runs.
+TOOL_VERSION: Cadence Genus 20.11-s111_1
+COMMAND: From work/, source ~/cshrc_cad and launch genus -abort_on_error -batch
+         -no_gui -disable_user_startup -log dft_preflight
+         -files ../inputs/synth/scripts/dft_preflight.tcl.
+SCRIPT_SHA256: 2e56847517b7353bcbc7df65fdb55180573fe4b756531be89e025a76e19922c2
+EVIDENCE: reports/dft_rules.rpt, reports/scan_setup.rpt, reports/scan_pass.rpt,
+          reports/scan_fail.rpt, and work/dft_preflight.console.log.
+RESULT: Both runs exited 0. Genus found 60 usable scan cell variants, one test
+        clock domain, zero DFT rule violations, and 146 passing registers
+        (128 memory, 8 outputs, 10 pointer bits). The DFT test clock uses clk
+        at a provisional 50 ns period. The setup declares rst_n high and
+        scan_en active high. The rerun writes scan_setup.rpt after the rule
+        check, so it records a valid DFT rule check status.
+
+**********************
+TIMESTAMP: 2026-12-02 15:41 IST
+ACTION: Inserted and verified a single muxed FIFO scan chain.
+STAGE: DFT scan insertion
+RUN_ID: scan_insert_20261202_01 and scan_insert_20261202_02 (exact-length rerun)
+SERVER_LOCATION: synth/scripts/scan_insert.tcl and synth/runs/scan_insert_20261202_02/
+SOURCE: Checked RTL, SDC, config, and typical 90 nm Liberty link from
+        dft_preflight_20261202_02.
+TOOL_VERSION: Genus 20.11-s111_1, Xcelium 20.09-s012, Conformal 20.20-s200
+COMMAND: Genus batch with ../inputs/synth/scripts/scan_insert.tcl. Xcelium ran
+         work/fifo_scan_shift_tb.sv with the scan netlist and matching 90 nm
+         gate models. Conformal ran work/scan_func.do on RTL and scan netlist.
+SCRIPT_SHA256: 1f8d5c5d7778da47ac1d41e6d123f73c1508b900d4837d0f7cf1907ef27e4f8f
+OUTPUT_SHA256: 2caf6710a40f41c4a409a619ce9d68eaac10111017b59ac866c29253b4d8f2ba
+EVIDENCE: outputs/fifo16x8_m2_scan.v and reports/scan_summary.rpt, scan_chain.rpt,
+          scan_shift.rpt, and scan_equivalence.rpt. Full tool logs are in work/.
+RESULT: Genus connected fifo_scan_chain from scan_in to scan_out on clk/rise,
+        with all 146 expected flops in one chain. The updated Tcl sets a maximum
+        length of 146 and checks the exact reported length. Xcelium matched the
+        scan output on all 438 shift clocks with scan_en high and rst_n high
+        during shift. Conformal matched 10 functional outputs and 146 flops
+        with scan_en and scan_in held low. Genus, Xcelium, and Conformal exited 0.
+
+**********************
+TIMESTAMP: 2026-12-02 16:03 IST
+ACTION: Read saved DFT and scan results over SSH and captured them in a local viewer.
+SERVER_LOCATION: synth/runs/dft_preflight_20261202_02/reports/ and
+                 synth/runs/scan_insert_20261202_02/ (read-only access).
+RESULT: Five cursor-free PNGs saved directly in exports/screenshots. They show the
+        DFT rules, scan chain, scan shift, functional equivalence, and the first
+        two connected scan flops in the verified Verilog netlist.
+
+**********************
+TIMESTAMP: 2026-12-02 16:47 IST
+ACTION: Loaded the existing scan-inserted FIFO netlist in Genus over MobaXterm X11 and captured the viewer.
+RUN_ID: scan_insert_20261202_02
+SERVER_LOCATION: synth/runs/scan_insert_20261202_02/work/
+SOURCE: outputs/fifo16x8_m2_scan.v with inputs/lib/typical.lib.
+SOURCE_SHA256: 2caf6710a40f41c4a409a619ce9d68eaac10111017b59ac866c29253b4d8f2ba
+TOOL_VERSION: Genus 20.11-s111_1
+COMMAND: Genus GUI, read_netlist -top fifo16x8_m2, check_design -unresolved.
+EVIDENCE: exports/screenshots/14-genus-fifo-schematic.png and
+          exports/screenshots/15-genus-scan-flop-schematic.png.
+RESULT: The saved netlist loaded with no unresolved references. The PNGs show the
+        complete 448-cell schematic and the first scan flip-flop, data_out_reg[0]
+        (SDFFRHQX1). Direct X11 image readback failed. Captured the rendered viewer
+        locally and verified both images are cursor-free. Genus exited normally.
+
+
+**********************
+TIMESTAMP: 2026-12-02 16:58 IST
+ACTION: Checked ATPG tool and license availability on the college server and
+        verified the 90 nm Verilog cell view against the synthesis Liberty view.
+STAGE: ATPG readiness
+SERVER_LOCATION: rtlKGD/ (read-only tool and library check)
+TOOL_VERSION: Siemens Tessent Shell 2022.4 and LibComp 2022.4
+RESULT: Confirmed the CAD hostname, project root, RTL SHA-256, and scan netlist
+        SHA-256. Cadence Modus (MODUS201) is not installed on the server.
+        Siemens/Mentor Tessent 2022.4 (via ~/cshrc_mentor) launched cleanly and
+        checked out mtnslogicbist_c (shell) and mtfastscan_c (set_context patterns
+        -scan). Verified digital/90nm/dig/vlog/typical.v contains all 479 cells
+        from typical.lib (plus ANTENNA) with zero missing cells. Updated the
+        private host address in Git-ignored .local/InformationAndLocations.txt.
+
+**********************
+TIMESTAMP: 2026-12-02 17:15 IST
+ACTION: Built the 90 nm Tessent ATPG library, ran stuck-at ATPG on the verified
+        146-flop FIFO scan netlist, and verified both parallel and serial pattern
+        testbenches in Xcelium.
+STAGE: ATPG (stuck-at)
+RUN_ID: atpg_tessent_20261202_01 and atpg_tessent_20261202_02 (constrained-capture rerun)
+UPSTREAM_RUN_ID: scan_insert_20261202_02
+SERVER_LOCATION: dft/scripts/ and dft/runs/atpg_tessent_20261202_02/
+                 (initial unconstrained-capture baseline preserved in
+                  dft/runs/atpg_tessent_20261202_01/)
+SOURCE: Verified outputs/fifo16x8_m2_scan.v from scan_insert_20261202_02
+        (SHA-256 2caf6710a40f41c4a409a619ce9d68eaac10111017b59ac866c29253b4d8f2ba)
+        and linked digital/90nm/dig/vlog/typical.v
+        (SHA-256 b1fa2596faa1bc7714f7f6a4a973ac5eba22b7a2ec0ac6c75f21ffff4055f411).
+        All staged inputs passed inputs/SHA256SUMS.
+TOOL_VERSION: Siemens LibComp 2022.4, Tessent Shell 2022.4, Cadence Xcelium 20.09-s012
+COMMAND: From work/, source ~/cshrc_mentor and run libcomp ../inputs/lib/typical.v
+         -dofile ../inputs/dft/scripts/build_mdt.do, then tessent -shell
+         -logfile tessent_atpg.log -replace -dofile ../inputs/dft/scripts/atpg_stuck_at.do.
+         Then source ~/cshrc_cad and run xrun -64bit on both parallel and serial
+         exported Verilog testbenches with typical.v and fifo16x8_m2_scan.v.
+SCRIPT_SHA256: build_mdt.do 7ac5465c4736d4f6869786f347f65700c458177b6a668989b7cd314af1f6cd68;
+               fifo_scan.testproc 034f667c2ed8e5e9d6d6a83071d656cbe508b56528a6824289ebf576056fc0b8;
+               atpg_stuck_at.do 4c8d4e0ac71518e2fed7b0c149bdfc0dd6f17d3856d8551aef3b4a57acc1476e
+OUTPUT_SHA256: parallel_tb 7f3f00e3d75f189a7d8e42c2daa7a137b65336feeceb8cea289a0d63d97e4828;
+               serial_tb 30fc5da78dc6c9229d1636f4a99d83e5ac51ba77cd3b9d7806ce34c6618566a1;
+               stil 4f15ebe3bb08a382874321fc97576ce808e5684263da8acea7ae2b30822d6f3a
+EVIDENCE: reports/drc_summary.rpt, scan_chains.rpt, scan_cells.rpt,
+          atpg_statistics.rpt, faults_au.rpt, faults_ut.rpt, faults_all.rpt,
+          atpg_sim_parallel.rpt, atpg_sim_serial.rpt; outputs/ parallel TB,
+          serial TB, and STIL; full logs and gsclib090_typical.mdt in work/.
+RESULT: LibComp compiled and verified 483 models from typical.v (all 27 unique FIFO
+        cell types including SDFFRHQX1 resolved with 0 missing). Tessent traced
+        fifo_scan_chain (scan_in to scan_out, 146 SDFFRHQX1 cells) with 0 scan DRC
+        errors (benign flattening warnings FN1 x2 and FN4 x146 from UDP notifiers).
+        Initial run _01 achieved 100.00% coverage in 85 patterns (Xcelium parallel
+        PASS at 13152 ns, serial PASS at 651152 ns). Refined rerun _02 added
+        add_input_constraints scan_en -C0 for explicit functional capture and
+        separate AU/UT fault reports: 4244 total uncollapsed stuck-at faults
+        (3215 DS, 1029 DI, 0 AU, 0 UT), 100.00% test coverage, 100.00% fault
+        coverage, 100.00% ATPG effectiveness in 82 test patterns (including 294/294
+        rst_n and RN reset faults detected by simulation). Xcelium verified both
+        _02 parallel (12702 ns) and serial (628952 ns) testbenches with
+        "No error between simulated and expected patterns" and exit code 0.
+
+**********************
+TIMESTAMP: 2026-12-02 17:23 IST
+ACTION: Exported verified stuck-at ATPG reports, STIL output, and redacted logs
+        to local exports/ and captured three cursor-free report PNGs in a local
+        Tkinter viewer.
+STAGE: ATPG evidence export
+RUN_ID: atpg_tessent_20261202_02
+SERVER_LOCATION: dft/runs/atpg_tessent_20261202_02/ (read-only export)
+EVIDENCE: exports/atpg_tessent_20261202_02/ (15 SHA-256 verified files recorded
+          in exports/export-manifest.txt),
+          exports/screenshots/16-tessent-atpg-scan-drc.png,
+          exports/screenshots/17-tessent-atpg-coverage.png, and
+          exports/screenshots/18-xcelium-atpg-pattern-pass.png.
+RESULT: All 15 exported files passed source SHA-256 verification (11 exact,
+        4 redacted logs). All three PNGs were visually inspected and confirmed
+        sharp, unclipped, and cursor-free.
+
+**********************
+TIMESTAMP: 2026-12-02 17:33 IST
+ACTION: Exported scan_insert_20261202_02/reports/qor.rpt and captured the three
+        missing report screenshots (RTL waveform in GTKWave, pre-layout critical
+        timing path, and post-scan QoR overhead).
+STAGE: Report evidence export
+RUN_ID: rtl_selfcheck_20261201, syn_genus_20261202_02, and scan_insert_20261202_02
+SERVER_LOCATION: synth/runs/scan_insert_20261202_02/reports/qor.rpt (read-only export)
+EVIDENCE: exports/scan_insert_20261202_02/reports/qor.rpt,
+          exports/screenshots/19-rtl-simulation-waveform.png,
+          exports/screenshots/20-genus-critical-timing-path.png, and
+          exports/screenshots/21-genus-scan-qor-overhead.png.
+RESULT: Post-scan qor.rpt passed source SHA-256 verification (448 cells, 146 flops,
+        5383.073 um^2, +17.2023 ns setup slack, 0 violations; +21.84% area overhead
+        vs functional baseline). GTKWave rendered the verified Xcelium VCD
+        (600-880 ns: fill to full at 670 ns, overflow block on data_in=DE, and
+        ordered readback 00/11/22/33). All three PNGs were visually inspected and
+        confirmed clean and cursor-free.
+
+**********************
+TIMESTAMP: 2026-12-02 18:02 IST
+ACTION: Exported four stage-wise Cadence Genus schematic snapshots over MobaXterm
+        X11 using Genus native gui_sv_snapshot (RTL elaborated, full functional
+        mapped, zoomed functional full-flag logic, and zoomed post-scan chain stage).
+STAGE: Schematic evidence export
+RUN_ID: syn_genus_20261202_02 and scan_insert_20261202_02
+SERVER_LOCATION: synth/runs/syn_genus_20261202_02/work/ and
+                 synth/runs/scan_insert_20261202_02/work/
+TOOL_VERSION: Cadence Genus 20.11-s111_1 (via MobaXterm X11 forwarding)
+COMMAND: Genus GUI gui_show, gui_sv_load, gui_sv_highlight -zoomto, and
+         gui_sv_snapshot -overwrite -png (converted locally from GIF to PNG).
+EVIDENCE: exports/screenshots/22-genus-functional-schematic.png,
+          exports/screenshots/23-genus-scan-chain-zoom-schematic.png,
+          exports/screenshots/24-genus-rtl-elaborated-schematic.png, and
+          exports/screenshots/25-genus-flag-logic-zoom-schematic.png.
+RESULT: All four native Genus schematics exported with exit code 0 and were
+        visually verified clean and cursor-free: pre-mapping RTL generic/bmux_2
+        block (24), full 313-cell functional mapped schematic (22), zoomed 90 nm
+        full-flag gate path SDFFRHQX1->NAND2XL->OAI21X1->NOR2XL->NOR2BX1->OA21XL
+        ->DFFRHQX1 (25), and zoomed post-scan stage AOI22XL->NAND4XL->SDFFRHQX1
+        driving data_out[0] and the scan chain branch (23).
+
+**********************
+TIMESTAMP: 2026-12-02 18:06 IST
+ACTION: Ran pre-layout power estimation (default and VCD-driven) and SDF export
+        in Genus for both functional and scan-inserted 90 nm netlists, then ran
+        SDF-annotated functional GLS for both netlists in Xcelium.
+STAGE: Pre-layout power and SDF-annotated GLS
+RUN_ID: power_genus_20261202_01 and gls_syn_20261202_01
+UPSTREAM_RUN_ID: rtl_selfcheck_20261201, syn_genus_20261202_02, scan_insert_20261202_02
+SERVER_LOCATION: synth/scripts/power_and_sdf.tcl,
+                 synth/runs/power_genus_20261202_01/, and
+                 sim/gls/gls_syn_20261202_01/
+SOURCE: Verified fifo16x8_m2_mapped.v, fifo16x8_m2_mapped.sdc, fifo16x8_m2_scan.v,
+        constraints/fifo16x8.sdc, rtl_selfcheck_20261201/fifo16x8_m2_a.vcd,
+        tb/fifo16x8_m2_a_tb.v (preserved read-only; adapted into work/ GLS benches
+        using named ports and $sdf_annotate), and 90 nm typical.lib / typical.v.
+TOOL_VERSION: Cadence Genus 20.11-s111_1 (Joules power engine), Xcelium 20.09-s012
+SCRIPT_SHA256: synth/scripts/power_and_sdf.tcl dac016ebed151f1f549b6f995f6507c5fdda5dc456a1ddccf56fff1cb4205278
+OUTPUT_SHA256: fifo16x8_m2_mapped.sdf 6aeccbc3d07c5af24aa7439e870a79670bcca10b154460ef8853fa7e311ae2de;
+               fifo16x8_m2_scan.sdf 158106ed162b3bd510fb60e1f6a1b325b09aa4cf1d9a8df033619c6c7d32e1d5
+EVIDENCE: exports/power_genus_20261202_01/, exports/gls_syn_20261202_01/,
+          exports/screenshots/26-genus-prelayout-power.png, and
+          exports/screenshots/27-xcelium-gls-sdf-pass.png.
+RESULT: Genus exited 0 with 0 warnings/0 errors. Pre-layout power at 90 nm typical
+        (1.0 V, 25 C, 50 MHz): functional mapped (313 cells) = 177.46 uW VCD-driven
+        (21.63 uW leakage, 137.87 uW internal, 17.95 uW switching) / 203.87 uW
+        default; scan-inserted functional mode (448 cells, scan_en=0) = 180.24 uW
+        VCD-driven (28.06 uW leakage, 133.88 uW internal, 18.30 uW switching;
+        +1.57% total power overhead) / 230.82 uW default. Xcelium SDF-annotated GLS
+        passed both functional mapped (2370 timing checks, 1224 interconnects) and
+        scan-disabled (2482 timing checks, 1649 interconnects) at 1880 ns with
+        0 timing violations, 0 mismatches, and exit code 0.
+
+**********************
+TIMESTAMP: 2026-12-02 20:59 IST
+ACTION: Exported the functional SDC and native SCANDEF for the scan-inserted FIFO.
+STAGE: Genus-to-Innovus handoff
+RUN_ID: scan_pnr_handoff_20261202_01
+UPSTREAM_RUN_ID: scan_insert_20261202_02 and atpg_tessent_20261202_02
+SERVER_LOCATION: synth/runs/scan_pnr_handoff_20261202_01/
+SOURCE: Archived scan insertion RTL, config, SDC and verified 90 nm typical Liberty.
+        ATPG netlist SHA-256 2caf6710a40f41c4a409a619ce9d68eaac10111017b59ac866c29253b4d8f2ba.
+TOOL_VERSION: Genus 20.11-s111_1
+COMMAND: From work/, source ~/cshrc_cad and run genus -abort_on_error -batch -no_gui
+         -disable_user_startup -log scan_pnr_handoff -files ../inputs/synth/scripts/scan_insert.tcl.
+TCL: The run copy of scan_insert.tcl sources scan_pnr_handoff.tcl after writing
+     the Verilog. The export Tcl is mirrored locally in synth/scripts/.
+EXPORT_TCL_SHA256: 33c887494767261477390f6bf8d469b67cb97dfd9bc2c6f77152796c7e6a7b3c
+EVIDENCE: outputs/fifo16x8_m2_scan.scandef, outputs/fifo16x8_m2_scan.sdc,
+          reports/handoff_verification.txt, and work/genus.console.log.
+RESULT: Genus exited 0 with zero unresolved references and the known default
+        parameter warning (CDFG-818). The 448-cell regenerated Verilog differs
+        from the ATPG input only in its generation timestamp comment. The 146
+        flop order matches exactly from scan_in to scan_out. The SCANDEF lists
+        all 146 flops as FLOATING. The SDC adds scan_en=0 to the verified
+        20 ns functional constraints. The PC handoff bundle includes the exact
+        ATPG netlist under exports/scan_pnr_handoff_20261202_01/.
+
+**********************
+TIMESTAMP: 2026-12-02 21:11 IST
+ACTION: Attempted to import the scan-inserted FIFO using the split 90 nm LEF.
+STAGE: Innovus design import
+RUN_ID: innovus_import_20261202_01
+UPSTREAM_RUN_ID: scan_pnr_handoff_20261202_01 and atpg_tessent_20261202_02
+SERVER_LOCATION: pnr/runs/innovus_import_20261202_01/
+TOOL_VERSION: Innovus 20.14-s095_1
+SOURCE: Verified ATPG-tested netlist, Genus SCANDEF and SDC, split
+        gsclib090_tech.lef and gsclib090_macro.lef, and typical Liberty.
+        Input hashes are in inputs/SHA256SUMS.
+COMMAND: From work/, source ~/cshrc_cad and run innovus -no_gui
+         -files ../inputs/pnr/scripts/innovus_import.tcl -log innovus_import.
+EVIDENCE: work/innovus.console.log and work/innovus.status.
+RESULT: Exit 1 during LEF read. gsclib090_tech.lef references Metal1 in VIA1X
+        without supplying the routing layer declaration (IMPLF-111).
+        The input archive and failure log are retained for the retry.
+
+**********************
+TIMESTAMP: 2026-12-02 21:16 IST
+ACTION: Retried the import with the kit's combined LEF and verified the saved DB.
+STAGE: Innovus design import
+RUN_ID: innovus_import_20261202_02
+UPSTREAM_RUN_ID: scan_pnr_handoff_20261202_01 and atpg_tessent_20261202_02
+SERVER_LOCATION: pnr/runs/innovus_import_20261202_02/
+SOURCE: Exact ATPG netlist SHA-256
+        2caf6710a40f41c4a409a619ce9d68eaac10111017b59ac866c29253b4d8f2ba.
+        gsclib090_translated.lef matched all 27 used physical masters.
+        inputs/SHA256SUMS records the kit, handoff files, and script versions.
+TOOL_VERSION: Innovus 20.14-s095_1
+COMMAND: From work/, source ~/cshrc_cad and run innovus -no_gui
+         -files ../inputs/pnr/scripts/innovus_import.tcl -log innovus_import.
+         Reopened in fresh Innovus with restoreDesign ../db/fifo_import.enc.dat
+         fifo16x8_m2.
+TCL: innovus_import.tcl and import_mmmc.tcl in inputs/pnr/scripts/ and local
+     pnr/scripts/. The import sets setLibraryUnit -time 1ns -cap 1pf.
+     The staged SDC omits the two equivalent Genus set_units lines.
+EVIDENCE: reports/import_verification.txt, reports/import_checks.rpt,
+          reports/constraint_checks.rpt, reports/imported_scan.def, and
+          db/fifo_import.enc.dat/.
+RESULT: Import and restore exited 0. Innovus loaded 448 cells, 27 masters,
+        and 25 signal ports with zero missing physical or timing models.
+        The 20 ns func_typ view has scan_en=0. The source, exported, and
+        saved SCANDEF agree on the 146 floating members, order, and endpoints.
+        All 448 cells were unplaced after restore. The 293 unconstrained
+        endpoints are scan-only. The report records the no-drive warnings,
+        legacy LEF warnings, and RC extraction configuration to review later.
+
+**********************
+TIMESTAMP: 2026-12-03 08:42 IST
+ACTION: Created the first floorplan and verified the saved checkpoint.
+STAGE: Innovus floorplanning
+RUN_ID: floorplan_20261203_01
+UPSTREAM_RUN_ID: innovus_import_20261202_02
+SERVER_LOCATION: pnr/runs/floorplan_20261203_01/
+TOOL_VERSION: Innovus 20.14-s095_1
+SOURCE: Verified import checkpoint. inputs/UPSTREAM_DB_SHA256SUMS records 24
+        unchanged checkpoint files. inputs/SHA256SUMS records floorplan.tcl.
+COMMAND: From work/, source ~/cshrc_cad and run innovus -no_gui
+         -files ../inputs/pnr/scripts/floorplan.tcl -log floorplan.
+         Reopened in fresh Innovus with restoreDesign ../db/fifo_floorplan.enc.dat
+         fifo16x8_m2.
+TCL: pnr/scripts/floorplan.tcl locally and inputs/pnr/scripts/floorplan.tcl
+     in the server run. SHA-256 510878ade8d7dbd2791fee541a039aa932e14c4a565f040b6784f59b7c2f95a0.
+ESTIMATE: The 448 cell footprints sum to 5383.0728 um^2 from 27 LEF masters.
+          A 55% first-pass target gives 9787.4051 um^2 and an ideal square
+          side of 98.93 um. The 6.00 um trial margins reserve space for the ring.
+EVIDENCE: outputs/fifo_floorplan.def, reports/floorplan_checks.rpt,
+          reports/floorplan_verification.txt, and db/fifo_floorplan.enc.dat/.
+RESULT: Run and fresh restore exited 0. The 101.50 x 96.57 um core has
+        37 rows of 350 sites at 54.92% utilization. The die is 113.68 x
+        108.75 um with 6.09 um margins. Exported row and box coordinates
+        sit on the 0.005 um manufacturing grid, and native off-grid track
+        counts are zero. The native check also prints FALSE placement/user
+        grid setting flags. All 448 cells are unplaced, and the saved
+        SCANDEF matches the 146-flop chain from import.

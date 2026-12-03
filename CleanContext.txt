@@ -5,9 +5,9 @@ Active design       fifo16x8_m2, single-clock 16x8 synchronous FIFO
 Parameters          aw=4, dw=8
 Clock and reset     clk, active-low asynchronous rst_n
 Target libraries    Cadence gsclib090 / gpdk090, typical at 1.0 V and 25 C
-Current milestone   90 nm synthesis inputs verified. Ready for mapping.
-Last server result  Genus preflight passed at 09:29 IST in syn_genus_20261202_02
-Snapshot basis      Project files and run inputs verified live at 09:31 IST on 2026-12-02
+Current milestone   Created and reopened the first Innovus floorplan.
+Last server result  101.50 x 96.57 um core, 37 rows, 54.92% row utilization.
+Snapshot basis      Floorplan results checked live at 08:42 IST on 2026-12-03
 
 Last recorded simulation
 ------------------------
@@ -47,6 +47,101 @@ Genus preflight
 - The earlier 45 nm preflight is in syn_genus_20261202_01. Its
   typical.lib (1.2 V, 25 C) has zero area for all 477 cells.
 
+Mapped baseline and scan insertion
+----------------------------------
+- syn_genus_20261202_02 produced the 313-cell functional netlist. Conformal
+  verified all 156 compare points. The FIFO model-checking proof passed.
+- dft_preflight_20261202_02 used the same RTL, functional SDC, and 90 nm
+  library. Genus found 60 usable scan cell variants. All 146 registers
+  passed the DFT rules on one rising-edge test clock.
+- The test setup uses clk with a provisional 50 ns period, rst_n high,
+  and an active-high scan_en. The four reports are in the run's reports/.
+- scan_insert_20261202_02 connects scan_in through 146 rising-edge flops
+  to scan_out. The Tcl caps and checks the chain length at 146.
+- Xcelium matched the scan output on all 438 shift clocks. With scan_en
+  and scan_in held low, Conformal matched 10 functional output bits and
+  146 flops. The scan netlist is outputs/fifo16x8_m2_scan.v in the run.
+
+Stuck-at ATPG and pattern verification
+--------------------------------------
+- Cadence Modus is not installed on the server; Siemens/Mentor Tessent 2022.4
+  and LibComp 2022.4 (via ~/cshrc_mentor) checked out mtnslogicbist_c and
+  mtfastscan_c cleanly.
+- LibComp compiled digital/90nm/dig/vlog/typical.v into gsclib090_typical.mdt
+  (483 verified models; all 27 unique FIFO cell types including SDFFRHQX1
+  resolved with 0 missing).
+- atpg_tessent_20261202_02 (constrained-capture rerun with explicit
+  add_input_constraints scan_en -C0; initial 85-pattern _01 preserved) traced
+  all 146 SDFFRHQX1 flops on fifo_scan_chain (scan_in to scan_out) with 0 scan
+  DRC errors.
+- Stuck-at ATPG reached 100.00% test coverage, 100.00% fault coverage, and
+  100.00% ATPG effectiveness across 4244 uncollapsed faults (3215 DS, 1029 DI,
+  0 AU, 0 UT) in 82 test patterns, including 294/294 rst_n/RN reset faults
+  detected by simulation.
+- Xcelium 20.09-s012 verified both parallel (12702 ns) and serial (628952 ns)
+  exported Verilog testbenches against typical.v and fifo16x8_m2_scan.v with
+  zero mismatches ("No error between simulated and expected patterns").
+
+Pre-layout power and SDF-annotated GLS
+--------------------------------------
+- power_genus_20261202_01 ran Genus 20.11 (Joules power engine) at 90 nm
+  typical (1.0 V, 25 C, 50 MHz) with both default activity and the verified
+  RTL VCD (rtl_selfcheck_20261201/fifo16x8_m2_a.vcd) and exported SDFs.
+- Functional mapped (313 cells): 177.46 uW VCD-driven (21.63 uW leakage,
+  137.87 uW internal, 17.95 uW switching) and 203.87 uW default.
+- Scan-inserted functional mode (448 cells, scan_en=0): 180.24 uW VCD-driven
+  (28.06 uW leakage, 133.88 uW internal, 18.30 uW switching; +1.57% total
+  power overhead) and 230.82 uW default.
+- gls_syn_20261202_01 verified both fifo16x8_m2_mapped.v + mapped.sdf (2370
+  timing checks) and fifo16x8_m2_scan.v + scan.sdf with scan_en=0 (2482 timing
+  checks) against the FIFO reference model in Xcelium at 1880 ns with 0 timing
+  violations and 0 mismatches. Local exports now include 27 verified PNGs.
+
+Genus-to-Innovus handoff
+------------------------
+- scan_pnr_handoff_20261202_01 reproduced the 448-cell scan design from the
+  archived scan insertion inputs. The regenerated HDL differs from the ATPG
+  input only in the Genus timestamp comment. Both netlists trace the same
+  chain through 146 flops from scan_in to scan_out.
+- The SCANDEF marks all 146 flops FLOATING. The SDC carries the 20 ns
+  functional timing constraints and sets scan_en to 0.
+- synth/scripts/scan_pnr_handoff.tcl is the local export script. The server
+  staged it alongside the run's copy of scan_insert.tcl in inputs/synth/scripts/.
+- exports/scan_pnr_handoff_20261202_01/ contains the SDC, SCANDEF, exact ATPG
+  netlist, and verification report for review.
+
+Innovus design import
+---------------------
+- pnr/runs/innovus_import_20261202_02/ imported the exact ATPG-tested
+  netlist with the kit's combined gsclib090_translated.lef and typical.lib.
+  Run _01 stopped because the split LEF omitted the Metal1 definition.
+- The func_typ view uses a 20 ns clock and scan_en=0. The import script
+  sets the Genus SDC's equivalent units in Innovus before reading it.
+  The SCANDEF export and checkpoint retain the original 146-flop order.
+- Restore db/fifo_import.enc.dat for fifo16x8_m2. A fresh Innovus session
+  reopened it with all 448 cells unplaced. See reports/import_verification.txt
+  in the run for the library, netlist, and constraint checks.
+- The unconstrained endpoints are the 146 SI pins, 146 SE pins, and scan_out
+  in the functional view. The kit's supply-pin, antenna, and RC modeling
+  warnings are recorded for power planning, extraction, and physical checks.
+- Local import scripts are pnr/scripts/innovus_import.tcl and
+  pnr/scripts/import_mmmc.tcl. The run archives both in inputs/pnr/scripts/.
+
+First Innovus floorplan
+-----------------------
+- pnr/runs/floorplan_20261203_01/ restored the verified import, requested a
+  square core at 55% row utilization, and used trial 6.0 um margins.
+- The 448 cells occupy 5383.0728 um^2 from the LEF footprints of the 27 used
+  cell masters. Dividing by 0.55 gives 9787.4051 um^2, or a square side of
+  98.93 um before Innovus fits the layout to rows.
+- The saved core is 101.50 x 96.57 um, with 37 rows of 350 gsclib090site
+  sites. Actual row utilization is 54.92%. The die is 113.68 x 108.75 um,
+  with 6.09 um margins on each side. All 448 cells remain unplaced.
+- Restore db/fifo_floorplan.enc.dat for fifo16x8_m2. The exported DEF,
+  checkpoint, and restore agree on the geometry. The 146-flop scan chain
+  matches the import. See reports/floorplan_verification.txt for the grid
+  checks and placement/user-grid flags. The local script is pnr/scripts/floorplan.tcl.
+
 90 nm synthesis setup
 ---------------------
 - The campus 90 nm typical.lib has 479 cells with positive Liberty areas,
@@ -59,15 +154,19 @@ Genus preflight
   delay is 0.20 to 2.00 ns, the output delay is 0.00 to 2.00 ns, the input
   transition is 0.10 ns, and the output load is 0.010 pF. Time rst_n
   release relative to clk so reset timing checks stay visible.
-- The matching kit includes Assura DRC, extract, and compare rules.
-  Innovus import and physical verification are pending.
+- The matching kit includes Assura DRC, extract, and compare rules for
+  later physical verification.
+
+Server results priority for 2 December 2026
+-------------------------------------------
+Server results took priority on 2 December. The runs retain their inputs,
+reports, and logs for later PC and GitHub reconciliation.
 
 Next action
 -----------
-Start Genus mapping from synth/runs/syn_genus_20261202_02/work/ using the
-command in directory-structure.md. Its inputs/ snapshot includes the
-verified config, SDC, Genus Tcl, RTL, and selected Liberty link. Compare
-the mapped timing and area reports and save the netlist and exported SDC.
+Review the verified floorplan geometry. The next stage assigns the 25 signal
+pins on the block boundary. Plan the VDD/VSS ring and row rails using the
+measured core-to-die margins before standard-cell placement and scan reordering.
 
 Interim report draft
 --------------------
