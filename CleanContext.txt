@@ -5,9 +5,9 @@ Active design       fifo16x8_m2, single-clock 16x8 synchronous FIFO
 Parameters          aw=4, dw=8
 Clock and reset     clk, active-low asynchronous rst_n
 Target libraries    Cadence gsclib090 / gpdk090, typical at 1.0 V and 25 C
-Current milestone   Built and reopened the 20 ns Innovus clock tree.
-Last server result  454 placed cells. Setup slack +16.873 ns and hold slack +0.057 ns.
-Snapshot basis      CTS verification and timing trials checked live at 09:49 IST on 2026-12-03
+Current milestone   Routed the 20 ns FIFO and verified extracted timing.
+Last server result  468 routed regular nets. Worst setup slack +15.426 ns and hold slack +0.056 ns.
+Snapshot basis      Routed geometry and saved SPEF timing checked live at 10:07 IST on 2026-12-03
 
 Last recorded simulation
 ------------------------
@@ -189,6 +189,23 @@ Clock tree synthesis and timing trials
   600-cell trial reported 0.000 ns hold WNS and zero violating paths.
   Both trials use the 454-cell CTS checkpoint as their input.
 
+Signal routing and extracted timing
+----------------------------------
+- route_20261203_01 started from the 20 ns CTS baseline. NanoRoute removed
+  the 148 clock-related markers. Full native geometry and regular and
+  special net connectivity passed again after a fresh restore.
+- All 468 regular nets have explicit routing in fifo_routed.def. The same
+  454 cells, pin locations, two power nets and 146-flop scan order were
+  verified. Use db/fifo_routed.enc.dat for physical verification.
+- extract_20261203_01 generated three SPEFs through TQuantus. They contain
+  identical RC data for 468 nets from the kit's gpdk090_9l.tch model.
+  Timing uses typical 1.0 V / 25 C, slow 0.9 V / 125 C and fast 1.1 V / 0 C
+  Liberty views with the propagated 20 ns clock and functional scan_en=0.
+- Extracted setup WNS was +15.426 ns at slow and +16.867 ns at typical.
+  Hold WNS was +0.087 ns at fast and +0.056 ns at typical. Both combined
+  checks gave zero TNS and zero failures. A fresh Innovus restore and
+  reload of the saved SPEFs reproduced those combined results.
+
 90 nm synthesis setup
 ---------------------
 - The campus 90 nm typical.lib has 479 cells with positive Liberty areas,
@@ -211,10 +228,10 @@ reports, and logs for later PC and GitHub reconciliation.
 
 Next action
 -----------
-Review and resolve the clock geometry findings using the 20 ns checkpoint
-pnr/runs/cts_20261203_02/db/fifo_cts.enc.dat. Continue with signal routing,
-parasitic extraction and setup and hold checks at the applicable corners.
-Use the final verified scan order for serial ATPG remapping and simulation.
+Use pnr/runs/route_20261203_01/db/fifo_routed.enc.dat for physical verification
+and extraction/runs/extract_20261203_01/ for saved parasitics and timing.
+Retest serial ATPG against the verified routed scan order, run formal
+DRC and LVS, then prepare GDSII stream-out and the release evidence.
 
 Interim report draft
 --------------------

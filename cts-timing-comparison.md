@@ -31,9 +31,9 @@ All three cases start from the verified CTS checkpoint and use the same library 
 
 ## Physical checks
 
-The three clock nets and VDD/VSS passed connectivity, and special-net geometry was clean. The native full-design geometry check reported 4,491 markers at placement and 4,261 after CTS. The focused clock-net check reported 148 markers, comprising 120 shorts and 28 spacing findings. The clock geometry needs review before signal routing and final physical verification. [logs.txt](logs.txt)
+The three clock nets and VDD/VSS passed connectivity, and special-net geometry was clean. The native full-design geometry check reported 4,491 markers at placement and 4,261 after CTS. The focused clock-net check reported 148 markers, comprising 120 shorts and 28 spacing findings. Detailed routing in `route_20261203_01` cleared those markers and passed the full native geometry check. [logs.txt](logs.txt)
 
-Use the 454-cell, 20 ns checkpoint for the next physical stage. After routing, extract parasitics and check timing at the applicable corners. Verify the final scan order and serial ATPG patterns before preparing the DRC, LVS and GDSII release evidence. [CleanContext.txt](CleanContext.txt)
+The 454-cell, 20 ns checkpoint was the input to routing. The routed layout and extracted timing reports are indexed in the project directory. [directory-structure.md](directory-structure.md#routing-and-extraction)
 
 ## Run evidence
 
@@ -41,7 +41,7 @@ Server paths are relative to `rtlKGD/`.
 
 | Evidence | Server path |
 | --- | --- |
-| 20 ns checkpoint for the next stage | `pnr/runs/cts_20261203_02/db/fifo_cts.enc.dat/` |
+| 20 ns checkpoint used for routing | `pnr/runs/cts_20261203_02/db/fifo_cts.enc.dat/` |
 | CTS verification summary | `pnr/runs/cts_20261203_02/reports/cts_verification.txt` |
 | Clock branch structure and geometry | `pnr/runs/cts_20261203_02/reports/qualification/cts/` |
 | Verified period trial and comparison summary | `pnr/runs/cts_compare_20261203_03/reports/` |

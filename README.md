@@ -1,6 +1,6 @@
 # 7 December Project
 
-A Cadence RTL-to-GDSII project for the synchronous 16×8 FIFO `fifo16x8_m2`. The 20 ns implementation has reached clock tree synthesis. The timing baseline and two constraint trials are recorded, and clock geometry review and signal routing follow. [CleanContext.txt](CleanContext.txt) · [Clock tree and timing trials](directory-structure.md#clock-tree-and-timing-trials)
+A Cadence RTL-to-GDSII project for the synchronous 16×8 FIFO `fifo16x8_m2`. The 20 ns implementation has been routed and passed extracted setup and hold timing in the configured views. Physical verification and serial ATPG retesting follow. [CleanContext.txt](CleanContext.txt) · [Routing and extraction](directory-structure.md#routing-and-extraction)
 
 ## Project notes
 

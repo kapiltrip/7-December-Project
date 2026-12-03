@@ -1,10 +1,10 @@
 # Project directory structure
 
-[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Saved synthesis command](#saved-90-nm-synthesis-command) · [Innovus import files](#innovus-import-files) · [Floorplan files](#floorplan-files) · [Chip plan and placement files](#chip-plan-and-placement-files) · [Clock tree and timing trials](#clock-tree-and-timing-trials)
+[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Saved synthesis command](#saved-90-nm-synthesis-command) · [Innovus import files](#innovus-import-files) · [Floorplan files](#floorplan-files) · [Chip plan and placement files](#chip-plan-and-placement-files) · [Clock tree and timing trials](#clock-tree-and-timing-trials) · [Routing and extraction](#routing-and-extraction)
 
 ## College server
 
-**Latest recorded state** · The 20 ns CTS checkpoint and its timing trials were checked on the server on 3 December 2026 at 09:49 IST. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
+**Latest recorded state** · The 20 ns routed checkpoint and saved SPEF timing were checked on the server on 3 December 2026 at 10:07 IST. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
 
 ```text
 rtlKGD/
@@ -25,6 +25,13 @@ rtlKGD/
 │       ├── build_mdt.do
 │       └── fifo_scan.testproc
 ├── extraction/
+│   └── runs/
+│       └── extract_20261203_01/
+│           ├── db/                     Saved post-route timing views
+│           ├── inputs/                 QRC and Liberty links, latency settings, Tcl and hashes
+│           ├── outputs/                Typical, slow and fast SPEFs
+│           ├── reports/                Extracted timing and fresh SPEF restore evidence
+│           └── work/                   Innovus and TQuantus logs
 ├── genus.cmd
 ├── genus.log
 ├── lec/
@@ -70,8 +77,14 @@ rtlKGD/
 │   │   │   ├── outputs/                Placed DEF and Verilog
 │   │   │   ├── reports/                Pre-CTS timing, congestion, power, and scan order
 │   │   │   └── work/                   Placement and fresh restore logs
-│   │   └── pnr_preflight_20261202_01/
-│   │       └── work/
+│   │   ├── pnr_preflight_20261202_01/
+│   │   │   └── work/
+│   │   └── route_20261203_01/
+│   │       ├── db/                     Routed checkpoint for physical verification
+│   │       ├── inputs/                 Routing Tcl and CTS checkpoint hashes
+│   │       ├── outputs/                Routed DEF and gate netlist
+│   │       ├── reports/                Geometry and connectivity
+│   │       └── work/                   Innovus and NanoRoute logs
 │   └── scripts/
 ├── pv/
 │   ├── drc/
@@ -165,7 +178,9 @@ rtlKGD/
 | Placement | `place_20261203_01` reopened with 452 legal placed cells, zero routing overflow, and +16.868 ns pre-CTS setup slack. One 146-flop scan chain was traced in its new order |
 | CTS | `cts_20261203_02` reopened with 454 placed cells and all 146 clock sinks. Setup and hold passed at 20 ns. The clock geometry check reported 148 markers |
 | Timing trials | The 3 ns trial had 55 setup violations. The 20 ns hold guardband trial went from 195 hold violations to zero after adding 146 delay cells and buffers |
-| Routing through release | Resolve the clock geometry findings, route signals, extract parasitics, and complete timing and physical verification |
+| Routing | `route_20261203_01` routed all 468 regular nets, cleared the CTS clock geometry findings, and passed native geometry and connectivity after restore |
+| Extracted timing | `extract_20261203_01` exported SPEFs and reproduced +15.426 ns setup and +0.056 ns hold WNS in a fresh Innovus session |
+| Signoff and release | Serial ATPG retesting, formal DRC and LVS, and GDSII stream-out follow |
 
 ## Synthesis file locations
 
@@ -249,6 +264,19 @@ The verified run is `pnr/runs/floorplan_20261203_01/`. It uses the saved Innovus
 | `pnr/runs/cts_compare_20261203_01/db/fifo_hold_trial.enc.dat/` | 600-cell hold repair trial checkpoint |
 | `pnr/runs/cts_compare_20261203_03/inputs/` | Compensated 20 ns and 3 ns SDCs and the staged [cts_timing_trial.tcl](pnr/scripts/cts_timing_trial.tcl) |
 | `pnr/runs/cts_compare_20261203_03/reports/` | `cts_timing_comparison.txt` and controlled period comparison |
+
+## Routing and extraction
+
+| Server path | Contents |
+| --- | --- |
+| `pnr/runs/route_20261203_01/inputs/pnr/scripts/` | Staged [route_signals.tcl](pnr/scripts/route_signals.tcl) |
+| `pnr/runs/route_20261203_01/reports/` | `routing_verification.txt`, before and after clock geometry, and native geometry and connectivity |
+| `pnr/runs/route_20261203_01/outputs/` | `fifo_routed.def` and `fifo16x8_m2_routed.v` |
+| `pnr/runs/route_20261203_01/db/fifo_routed.enc.dat/` | Verified routed layout |
+| `extraction/runs/extract_20261203_01/inputs/extraction/scripts/` | Staged [postroute_extract.tcl](extraction/scripts/postroute_extract.tcl) |
+| `extraction/runs/extract_20261203_01/outputs/` | `fifo16x8_m2_typical.spef`, `fifo16x8_m2_slow.spef` and `fifo16x8_m2_fast.spef` |
+| `extraction/runs/extract_20261203_01/reports/` | `postroute_verification.txt`, extracted setup and hold, and fresh SPEF restore results |
+| `extraction/runs/extract_20261203_01/db/fifo_extracted.enc.dat/` | Saved post-route views for timing with reloaded SPEFs |
 
 ## Local workspace and GitHub
 

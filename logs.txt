@@ -697,3 +697,58 @@ RESULT: The 20 ns reload matched the original +16.873 ns setup and
         -0.127 ns setup WNS, -2.000 ns setup TNS and 55 setup failures.
         Hold WNS was +0.057 ns with zero failures. The 454 cells and two
         CTS buffers were the same in both timing-only cases.
+
+**********************
+TIMESTAMP: 2026-12-03 10:01 IST
+ACTION: Reviewed the CTS clock geometry and routed the 20 ns FIFO.
+STAGE: Innovus global and detailed routing
+RUN_ID: route_20261203_01
+UPSTREAM_RUN_ID: cts_20261203_02
+SERVER_LOCATION: pnr/runs/route_20261203_01/
+TOOL_VERSION: Innovus 20.14-s095_1
+SOURCE: Verified CTS checkpoint hashes in inputs/UPSTREAM_DB_SHA256SUMS.
+        route_signals.tcl SHA-256
+        66a4b9ee9e1201379674f638d333098f09d6d57479a4bf304c32f325d69cc5d5.
+COMMAND: From work/, source ~/cshrc_cad and run innovus -no_gui
+         -files ../inputs/pnr/scripts/route_signals.tcl -log route.
+EVIDENCE: reports/routing_verification.txt, reports/clock_drc_before.rpt,
+          reports/clock_drc_after.rpt, reports/routed_drc.rpt, connectivity,
+          outputs/fifo_routed.def, outputs/fifo16x8_m2_routed.v and
+          db/fifo_routed.enc.dat/.
+RESULT: The before-route check reproduced 148 clock markers. NanoRoute
+        global and detailed routing cleared all 148. Native full geometry
+        and both regular and special net connectivity checks passed.
+        All 468 regular nets were routed with 14981 um total regular
+        wire and 4191 vias in the final router summary. The DEF and
+        Verilog comparison verified all 454 cells, the CTS gate
+        connectivity, all 27 pins, both special nets, and the placed
+        146-flop scan order. The CTS checkpoint hashes still match.
+
+**********************
+TIMESTAMP: 2026-12-03 10:07 IST
+ACTION: Extracted post-route RC and verified timing after SPEF reload.
+STAGE: Post-route parasitic extraction and timing analysis
+RUN_ID: extract_20261203_01
+UPSTREAM_RUN_ID: route_20261203_01
+SERVER_LOCATION: extraction/runs/extract_20261203_01/
+TOOL_VERSION: Innovus 20.14-s095_1 with TQuantus
+SOURCE: Routed checkpoint hashes and staged library and RC hashes.
+        postroute_extract.tcl SHA-256
+        c5f425764a0965650d37f58a089ee1016ba72667ef7ff4559e807c6011832380.
+        Source latency settings came from the verified 20 ns CTS control.
+COMMAND: From work/, source ~/cshrc_cad and run innovus -no_gui
+         -files ../inputs/extraction/scripts/postroute_extract.tcl -log extract.
+         A fresh Innovus run sourced work/restore/restore_spef_check.tcl
+         and used spefIn and timeDesign -postRoute -reportOnly.
+EVIDENCE: reports/postroute_verification.txt, reports/setup/, reports/hold/,
+          reports/restore/, outputs/*.spef and db/fifo_extracted.enc.dat/.
+RESULT: The routed checkpoint reopened with zero native geometry
+        violations and both connectivity checks passing. TQuantus wrote
+        SPEF for all 468 nets. The three files have identical RC data
+        from gpdk090_9l.tch. The three cell timing views use typical
+        1.0 V / 25 C, slow 0.9 V / 125 C and fast 1.1 V / 0 C.
+        In the 20 ns functional mode, setup WNS was +15.426 ns at slow
+        and +16.867 ns at typical. Hold WNS was +0.087 ns at fast and
+        +0.056 ns at typical. Both combined reports showed 0.000 ns TNS
+        and zero failures. Fresh restore and SPEF reload reproduced the
+        combined figures. The routed input checkpoint hashes still match.
