@@ -943,3 +943,20 @@ RESULT: RTL PASS at 1880 ns. Genus remapped 313 instances at 20 ns.
         layout. Archived RTL and synthesis output hashes matched before
         and after replay. Verified 129 guide paths and all 30 release checksums.
         The guide uses the existing GUI review folder and saved run paths.
+
+**********************
+TIMESTAMP: 2026-12-04 12:11 IST
+ACTION: Verified the repeated launch and loading steps in the FIFO GUI guide.
+STAGE: Interactive tool setup and saved checkpoint walkthrough
+SERVER_LOCATION: pnr/runs/place_20261203_01/work/gui_review_20261203_02/
+TOOL_VERSION: Xcelium 20.09-s012, Genus 20.11-s111_1, Innovus 20.14-s095_1,
+              Calibre DESIGNrev 2021.1
+EVIDENCE: Readable archived simulation, synthesis, scan, floorplan, placement,
+          CTS, routing, extraction, fill and release inputs and reports.
+RESULT: Checked all 174 referenced paths. Genus remapped 313 cells and
+        reopened the 313-cell mapped and 448-cell scan netlists. All 11
+        Innovus loads passed, including the existing view_placed.tcl for
+        452 cells and the filled checkpoint for 1282 cells. The live Tcl
+        checks ran over SSH in command-line mode. Verified executable
+        paths for SimVision and DESIGNrev. The viewer directory structure
+        remained unchanged.
