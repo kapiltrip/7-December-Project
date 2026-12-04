@@ -924,3 +924,22 @@ EVIDENCE: README.txt, reports/ and SHA256SUMS.
 RESULT: All 30 package files and library references passed checksum
         verification. The GDSII byte count is 824658 with SHA-256
         c2e08b370508b39adc5df82a7c4f92e8fd0ddd4fea821c0cd1076240cf5e528e.
+
+**********************
+TIMESTAMP: 2026-12-04 11:46 IST
+ACTION: Rehearsed the existing FIFO demonstration over SSH.
+STAGE: RTL replay, Genus mapping, Innovus viewer, and release verification
+SERVER_LOCATION: sim/rtl/rtl_selfcheck_20261201/,
+                 synth/runs/syn_genus_20261202_02/,
+                 pnr/runs/place_20261203_01/work/gui_review_20261203_02/,
+                 pv/runs/pv_routed_20261203_03/ and release/fifo16x8_m2_20261203_01/.
+TOOL_VERSION: Xcelium 20.09-s012, Genus 20.11-s111_1, Innovus 20.14-s095_1
+COMMAND: Replay worklib.fifo16x8_m2_a_tb:v with xmsim using the existing
+         cds.lib and hdl.var. Replay Genus in memory with
+         write_verification_files=false. Source the saved view_placed.tcl
+         from its original GUI review work directory and restore the filled DB.
+RESULT: RTL PASS at 1880 ns. Genus remapped 313 instances at 20 ns.
+        Innovus reopened the 452-cell placement and the filled 1282-cell
+        layout. Archived RTL and synthesis output hashes matched before
+        and after replay. Verified 129 guide paths and all 30 release checksums.
+        The guide uses the existing GUI review folder and saved run paths.
