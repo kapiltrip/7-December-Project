@@ -4,7 +4,7 @@
 
 ## College server
 
-**Latest recorded state.** The generic FIFO netlist and its Xcelium result were verified over SSH at 18:27 IST on 5 December 2026. The 20 ns FIFO release and its checksums were verified at 10:43 IST on 3 December 2026. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
+**Latest recorded state.** The map-only FIFO netlist and its Conformal and Xcelium results were verified over SSH at 18:37 IST on 5 December 2026. The 20 ns FIFO release and its checksums were verified at 10:43 IST on 3 December 2026. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
 
 ```text
 rtlKGD/
@@ -157,6 +157,11 @@ rtlKGD/
 │   │   │   ├── outputs/              fifo16x8_m2_unmapped.v
 │   │   │   ├── reports/              Generic netlist and simulation verification
 │   │   │   └── work/                 Genus and Xcelium logs and exit statuses
+│   │   ├── syn_map_20261205_01/
+│   │   │   ├── inputs/               Approved Tcl and upstream input checksums
+│   │   │   ├── outputs/              fifo16x8_m2_mapped.v
+│   │   │   ├── reports/              Map-only timing, area, and verification
+│   │   │   └── work/                 Genus, Conformal, and Xcelium evidence
 │   │   ├── syn_genus_20261202_01/
 │   │   │   └── work/                 45 nm preflight
 │   │   └── syn_genus_20261202_02/
@@ -177,6 +182,7 @@ rtlKGD/
 │       ├── power_and_sdf.tcl
 │       ├── scan_insert.tcl
 │       ├── synth.tcl
+│       ├── synth_map_only.tcl
 │       └── synth_unmapped.tcl
 └── tb/
     ├── fifo16x8_m2_a_tb.v
@@ -188,7 +194,8 @@ rtlKGD/
 | RTL and testbench | `rtl/fifo16x8_m2.v` unchanged and `tb/fifo16x8_m2_a_tb.v` added; all copies verified by SHA-256 (baseline `tb/fifo16x8_m2_tb.v` preserved) |
 | RTL simulation | Self-checking Xcelium PASS (`rtl_selfcheck_20261201`, 1880 ns, VCD + log in `sim/rtl/rtl_selfcheck_20261201/`); 2026-11-30 baseline preserved in `sim/rtl/` |
 | Generic synthesis | `syn_generic_20261205_01` exported the unmapped FIFO. Xcelium passed the FIFO reference-model test at 1880 ns. |
-| Synthesis | 90 nm Genus mapping completed in `syn_genus_20261202_02` with 313 cells and zero setup violations |
+| Technology mapping | `syn_map_20261205_01` exported 322 cells after `syn_map`. Conformal matched 156 points and Xcelium passed at 1880 ns. |
+| Optimized synthesis baseline | `syn_genus_20261202_02` completed `syn_opt` with 313 cells and zero setup violations. |
 | Formal verification | Conformal matched 156 compare points. The FIFO model checker proved its properties |
 | DFT preflight | `dft_preflight_20261202_02` recorded 146 passing registers and zero DFT rule violations |
 | Scan insertion | `scan_insert_20261202_02` connected one 146-flop chain. Xcelium passed 438 shift clocks and Conformal matched all 156 functional compare points |
@@ -218,6 +225,8 @@ The 90 nm Genus preflight used `synth/runs/syn_genus_20261202_02/`. Its staged R
 | `synth/scripts/synth.tcl` | Genus elaboration, timing checks, synthesis, mapping, and exports |
 | `synth/scripts/synth_unmapped.tcl` | Approved Genus driver through generic synthesis and Verilog export |
 | `synth/runs/syn_generic_20261205_01/` | `outputs/fifo16x8_m2_unmapped.v`, `reports/generic_verification.txt`, and the Genus and Xcelium run evidence |
+| `synth/scripts/synth_map_only.tcl` | Approved Genus driver through technology mapping and Verilog export |
+| `synth/runs/syn_map_20261205_01/` | `outputs/fifo16x8_m2_mapped.v`, `reports/map_verification.txt`, pre-layout timing and area, and Conformal and Xcelium evidence |
 | `synth/runs/syn_genus_20261202_02/inputs/` | Verified input copies, the 90 nm Liberty link, and checksums |
 | `synth/runs/syn_genus_20261202_02/work/` | Genus logs, checked SDC, and preflight reports |
 | `synth/runs/syn_genus_20261202_02/reports/` | Mapped timing, area, and design checks |

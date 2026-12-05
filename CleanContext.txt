@@ -68,6 +68,20 @@ Generic-only synthesis
   the fixed-width exported module. See reports/generic_verification.txt
   in the run. Results were verified over SSH at 18:27 IST on 2026-12-05.
 
+Technology mapping checkpoint
+-----------------------------
+- syn_map_20261205_01 rebuilt the generic FIFO from the same verified
+  upstream inputs and exported outputs/fifo16x8_m2_mapped.v after syn_map.
+  Genus mapped 322 cells across 26 gsclib090 types, with 146 sequential and
+  176 combinational instances. Standard-cell area was 4426.351 um^2.
+- At 20 ns and the typical corner, setup slack was +17.1596 ns with zero
+  violating setup paths, zero unconstrained paths and zero timing-intent
+  findings. Genus exited 0.
+- Conformal 20.20-s200 matched all 156 compare points. Xcelium 20.09-s012
+  used the existing fixed-width verification bench copy and passed at
+  1880 ns. See reports/map_verification.txt in the run. Results were
+  verified over SSH at 18:37 IST on 2026-12-05.
+
 Mapped baseline and scan insertion
 ----------------------------------
 - syn_genus_20261202_02 produced the 313-cell functional netlist. Conformal

@@ -990,3 +990,32 @@ RESULT: Genus exited 0, with zero unresolved references and zero timing
         Xcelium reported the existing DLCPTH warning from shared cds.lib.
         Generic Verilog SHA-256:
         c12dcb16a7ac519ca4f32df7d571b66ca8ab880861d58fc15206233eb4ae8daf.
+
+**********************
+TIMESTAMP: 2026-12-05 18:37 IST
+ACTION: Mapped the generic FIFO to gsclib090 cells and verified the export.
+STAGE: Technology mapping, formal equivalence, and functional simulation
+RUN_ID: syn_map_20261205_01
+UPSTREAM_RUN_ID: syn_genus_20261202_02 (archived inputs)
+PRECEDING_CHECKPOINT: syn_generic_20261205_01 (generic FIFO and verified bench copy)
+SERVER_LOCATION: synth/runs/syn_map_20261205_01/
+TOOL_VERSION: Genus 20.11-s111_1, Conformal 20.20-s200, Xcelium 20.09-s012
+SOURCE: Verified upstream RTL, 90 nm typical Liberty, design Tcl, and SDC.
+        synth_map_only.tcl SHA-256:
+        82dae03803a2a73203aec76d475a5f9a8abc6dbf1e2cf879b0e4f99f7a01485d
+COMMAND: From work/, run genus -abort_on_error -batch -no_gui
+         -disable_user_startup -log genus -files collect_mapping.tcl
+         after sourcing ~/cshrc_cad in csh. The collector sources the approved
+         map-only Tcl and writes the reports. Run lec -nogui -nolicwait
+         -dofile rtl2syn.do -logfile conformal.log from work/conformal/work/.
+         Xcelium runs the mapped export, typical.v, and the fixed-width bench.
+EVIDENCE: outputs/fifo16x8_m2_mapped.v, reports/{gates,area,qor,timing}.rpt,
+          reports/map_verification.txt, work/genus.console.log,
+          work/conformal/work/conformal.log and work/xcelium_mapped/xrun.console.log.
+RESULT: Genus stopped after syn_map with 322 cells across 26 gsclib090 types.
+        Cell area was 4426.351 um^2. Worst setup slack was +17.1596 ns at 20 ns,
+        with zero setup violations, unconstrained paths or timing-intent
+        findings. Conformal matched all 156 points and Xcelium passed
+        at 1880 ns. Xcelium logged the existing shared cds.lib DLCPTH warning.
+        Mapped Verilog SHA-256:
+        6c6fd7ae33c45f7ae2a06c85fdf91888428cabe06c3344847e45b169fd7c170e.
