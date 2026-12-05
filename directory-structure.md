@@ -1,10 +1,10 @@
 # Project directory structure
 
-[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Saved synthesis command](#saved-90-nm-synthesis-command) · [Pre-layout STA](#pre-layout-sta-and-area-sweep) · [Innovus import files](#innovus-import-files) · [Floorplan files](#floorplan-files) · [Chip plan and placement files](#chip-plan-and-placement-files) · [Clock tree and timing trials](#clock-tree-and-timing-trials) · [Routing and extraction](#routing-and-extraction) · [Physical verification and release](#physical-verification-and-release)
+[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Saved synthesis command](#saved-90-nm-synthesis-command) · [Pre-layout STA](#pre-layout-sta-and-area-sweep) · [Formal equivalence](#formal-equivalence-of-the-mapped-fifo) · [Pre-layout power](#pre-layout-power-files) · [Innovus import files](#innovus-import-files) · [Floorplan files](#floorplan-files) · [Chip plan and placement files](#chip-plan-and-placement-files) · [Clock tree and timing trials](#clock-tree-and-timing-trials) · [Routing and extraction](#routing-and-extraction) · [Physical verification and release](#physical-verification-and-release)
 
 ## College server
 
-**Latest recorded state.** The three-period pre-layout STA and mapped-area sweep was verified over SSH at 19:03 IST on 5 December 2026. The 20 ns FIFO release and its checksums were verified at 10:43 IST on 3 December 2026. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
+**Latest recorded state.** The STA remap equivalence and the 20 ns mapped FIFO power reports were verified over SSH at 19:24 IST on 5 December 2026. The 20 ns FIFO release and its checksums were verified at 10:43 IST on 3 December 2026. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
 
 ```text
 rtlKGD/
@@ -39,6 +39,12 @@ rtlKGD/
 ├── genus.log
 ├── lec/
 │   ├── rtl2syn/
+│   ├── runs/
+│   │   └── lec_remap_20261205_01/
+│   │       ├── cases/                3ns and 2p5ns inputs, .do files, and Conformal logs
+│   │       └── reports/              Compare results and netlist fingerprints
+│   ├── scripts/
+│   │   └── rtl2remap.do
 │   └── syn2pnr/
 ├── pnr/
 │   ├── runs/
@@ -150,6 +156,10 @@ rtlKGD/
 │   │   │   ├── outputs/              fifo16x8_m2_mapped.sdf and fifo16x8_m2_scan.sdf
 │   │   │   ├── reports/              Default and VCD-driven power reports (func & scan)
 │   │   │   └── work/                 Genus/Joules logs
+│   │   ├── power_prelayout_20261205_01/
+│   │   │   ├── inputs/               Step 2 netlist, SDC, typical Liberty, RTL VCD, and Tcl
+│   │   │   ├── reports/              Default and VCD power, design checks, and annotation summary
+│   │   │   └── work/                 Genus/Joules logs and exit status
 │   │   ├── scan_insert_20261202_01/  Initial scan insertion
 │   │   ├── scan_insert_20261202_02/
 │   │   │   ├── inputs/               Checked inputs and exact-length Tcl
@@ -189,6 +199,7 @@ rtlKGD/
 │   └── scripts/
 │       ├── dft_preflight.tcl
 │       ├── power_and_sdf.tcl
+│       ├── power_pre_layout.tcl
 │       ├── scan_insert.tcl
 │       ├── synth.tcl
 │       ├── synth_map_only.tcl
@@ -207,10 +218,11 @@ rtlKGD/
 | Technology mapping | `syn_map_20261205_01` exported 322 cells after `syn_map`. Conformal matched 156 points and Xcelium passed at 1880 ns. |
 | Pre-layout STA and area | At 2.5 ns the fixed netlist missed setup by 0.339 ns. Remapping achieved +0.004 ns and increased cell area by 2.206%. |
 | Optimized synthesis baseline | `syn_genus_20261202_02` completed `syn_opt` with 313 cells and zero setup violations. |
-| Formal verification | Conformal matched 156 compare points. The FIFO model checker proved its properties |
+| Formal verification | Conformal proved all 156 compare points on the 20 ns Step 2 netlist and on the 3 ns and 2.5 ns remaps. The RTL model checker also passed. |
 | DFT preflight | `dft_preflight_20261202_02` recorded 146 passing registers and zero DFT rule violations |
 | Scan insertion | `scan_insert_20261202_02` connected one 146-flop chain. Xcelium passed 438 shift clocks and Conformal matched all 156 functional compare points |
 | Stuck-at ATPG | `atpg_tessent_20261202_02` (Tessent 2022.4, explicit `scan_en=0` capture) achieved 100.00% test/fault coverage across 4244 faults in 82 patterns; Xcelium passed parallel and serial pattern simulation with 0 errors (`_01` preserved) |
+| Step 2 pre-layout power | Joules estimated 204.926 µW with default activity and 178.412 µW with the VCD on the 322-cell netlist at 20 ns. |
 | Pre-layout power & SDF GLS | `power_genus_20261202_01` measured 177.46 uW (functional VCD) and 180.24 uW (scan-disabled VCD, +1.57%) and exported SDFs. `gls_syn_20261202_01` passed SDF-annotated Xcelium GLS for both mapped (2370 timing checks) and scan-disabled (2482 timing checks) netlists at 1880 ns with 0 violations |
 | Post-scan handoff | `scan_pnr_handoff_20261202_01` exported the 20 ns functional SDC with `scan_en=0` and a SCANDEF with one chain and 146 floating flops. The regenerated HDL and ordered scan trace match the ATPG input apart from the HDL timestamp comment |
 | Innovus import | `innovus_import_20261202_02` loaded 448 cells, a 20 ns functional view, and one 146-flop scan chain. The saved checkpoint reopened with every cell unplaced |
@@ -279,6 +291,28 @@ Tempus checked the Step 2 netlist at three periods. Genus remapped the same RTL 
 | `cases/{20ns,3ns,2p5ns}/remap/` | `area.rpt`, `qor.rpt`, mapped Verilog and Genus logs |
 | `cases/{20ns,3ns,2p5ns}/{fixed_sta,remapped_sta}/` | Tempus clocks, timing checks, setup, early paths, and console logs. `hold_details/` holds the register hold and reset removal reports. |
 | `reports/sweep_summary.tsv` and `reports/sweep_verification.txt` | Verified timing, area, and evidence for all cases |
+
+## Formal equivalence of the mapped FIFO
+
+The 20 ns comparison is archived in the Step 2 mapping run. Conformal compared the 3 ns and 2.5 ns remaps with the same golden FIFO RTL and typical Liberty. Each netlist proved all 156 compare points.
+
+| Server path | Contents |
+| --- | --- |
+| `lec/scripts/rtl2remap.do` | Conformal commands for both remaps |
+| `lec/runs/lec_remap_20261205_01/cases/{3ns,2p5ns}/inputs/` | Golden and revised Verilog, typical Liberty link, and SHA-256 manifest |
+| `lec/runs/lec_remap_20261205_01/cases/{3ns,2p5ns}/work/` | Staged .do, Conformal log, and exit status |
+| `lec/runs/lec_remap_20261205_01/reports/lec_verification.txt` | Verified compare counts and netlist fingerprints |
+
+## Pre-layout power files
+
+The power run uses the 322-cell Step 2 netlist with the 20 ns SDC, gsclib090 typical Liberty, and the 1,880 ns RTL simulation VCD.
+
+| Server path | Contents |
+| --- | --- |
+| `synth/scripts/power_pre_layout.tcl` | Genus/Joules driver for default activity and VCD activity |
+| `synth/runs/power_prelayout_20261205_01/inputs/` | Netlist, Liberty link, SDC, VCD, driver, and SHA-256 manifest |
+| `synth/runs/power_prelayout_20261205_01/reports/` | `design_checks.rpt`, `power_default.rpt`, `power_vcd.rpt`, and `power_verification.txt` |
+| `synth/runs/power_prelayout_20261205_01/work/` | Genus/Joules log with VCD annotation counts and exit status |
 
 ## Innovus import files
 

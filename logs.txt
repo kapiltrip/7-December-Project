@@ -1061,3 +1061,56 @@ RESULT: All accepted sessions exited 0. Tempus confirmed the three clock
         assertion for input ports. The SDC specifies input transition.
         Console logs include IMPESI-3468. timing_summary.rpt contains view
         headings only. Slack was verified from the detailed path reports.
+
+**********************
+TIMESTAMP: 2026-12-05 19:24 IST
+ACTION: Formally checked the 3 ns and 2.5 ns mapped FIFO netlists.
+STAGE: RTL-to-gate logic equivalence
+RUN_ID: lec_remap_20261205_01
+UPSTREAM_RUN_ID: sta_sweep_20261205_01 (remaps), syn_genus_20261202_02 (RTL and Liberty)
+SERVER_LOCATION: lec/runs/lec_remap_20261205_01/
+TOOL_VERSION: Cadence Conformal 20.20-s200
+SOURCE: The remapped Verilog for cases/3ns and cases/2p5ns of the STA sweep.
+        Input and dofile fingerprints are in each case's inputs/SHA256SUMS.
+        rtl2remap.do SHA-256:
+        8b1c2e51e89f61ee1b104b64cbff478a1d078a8c3a839ddf960340415bff04dd
+COMMAND: From each work/ directory, source ~/cshrc_cad in csh and run
+         lec -nogui -nolicwait -dofile rtl2remap.do -logfile conformal.log
+         with stdin redirected from /dev/null.
+EVIDENCE: cases/{3ns,2p5ns}/work/{conformal.log,lec.status} and
+          reports/lec_verification.txt.
+RESULT: Both cases exited 0. Each proved all 156 compare points (10
+        primary outputs and 146 flip-flops) with zero non-equivalent,
+        unmapped, aborted, or uncompared points. Conformal found no
+        undefined-cell black boxes. The 20 ns baseline proof is the
+        archived syn_map_20261205_01 result.
+
+**********************
+TIMESTAMP: 2026-12-05 19:24 IST
+ACTION: Measured default and VCD-driven pre-layout power on the Step 2 FIFO.
+STAGE: Mapped-netlist power estimation
+RUN_ID: power_prelayout_20261205_01
+UPSTREAM_RUN_ID: syn_map_20261205_01 (netlist), rtl_selfcheck_20261201 (VCD),
+                 syn_genus_20261202_02 (Liberty and 20 ns SDC)
+SERVER_LOCATION: synth/runs/power_prelayout_20261205_01/
+TOOL_VERSION: Cadence Genus 20.11-s111_1 with the Joules engine
+SOURCE: Verified 322-cell mapped FIFO, 90 nm typical Liberty, 20 ns SDC,
+        and the original 1880 ns RTL VCD. SHA-256 in inputs/SHA256SUMS.
+        power_pre_layout.tcl SHA-256:
+        01b97b56d0ff843bfd88f9f517928165f4633f4a92197261a9f48b3ecef03596
+COMMAND: From work/, source ~/cshrc_cad in csh and run genus -abort_on_error
+         -batch -no_gui -disable_user_startup -log genus -files
+         ../inputs/power_pre_layout.tcl with stdin from /dev/null.
+EVIDENCE: reports/{design_checks,power_default,power_vcd}.rpt,
+          reports/power_verification.txt and work/genus.console.log.
+RESULT: Genus exited 0 with zero unresolved references or empty modules.
+        At 1.0 V, 25 C and 20 ns, the default estimate was 204.926 uW
+        (21.5677 leakage, 161.226 internal, 22.1327 switching).
+        The VCD estimate was 178.412 uW (21.5677 leakage, 138.802
+        internal, 18.0416 switching). The total estimate differed by
+        26.514 uW (12.938%).
+        Joules used the full 0–1880 ns VCD at fifo16x8_m2_a_tb/dut.
+        It annotated 12/12 inputs, 10/10 outputs and 146/146 flops.
+        It reported 160/334 asserted driver nets and ran activity
+        propagation. VCD-4 selected static VCD processing by default.
+        PWRA-0302 and PWRA-0304 record options ignored in vectorless mode.

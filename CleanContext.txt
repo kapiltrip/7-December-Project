@@ -7,7 +7,7 @@ Clock and reset     clk, active-low asynchronous rst_n
 Target libraries    Cadence gsclib090 / gpdk090, typical at 1.0 V and 25 C
 Current milestone   Released the verified 20 ns FIFO GDSII and reports.
 Release result      Zero DRC and ERC findings, LVS match, setup WNS +15.613 ns, hold WNS +0.056 ns.
-Latest server work  Verified the pre-layout timing and area sweep at 19:03 IST on 2026-12-05.
+Latest server work  Verified formal equivalence and pre-layout power at 19:24 IST on 2026-12-05.
 Snapshot basis      Release integrity verified live at 10:43 IST on 2026-12-03
 
 Interim report
@@ -98,6 +98,29 @@ Pre-layout STA and area sweep
   in all six Tempus comparisons.
 - See sta/runs/sta_sweep_20261205_01/reports/{sweep_summary.tsv,
   sweep_verification.txt} and ReportFiles/FIFO 16x8 Synthesis Walkthrough.docx.
+
+Formal equivalence of the STA remaps
+-------------------------------------
+- lec_remap_20261205_01 checked the 3 ns and 2.5 ns netlists from
+  sta_sweep_20261205_01 against the verified FIFO RTL in Conformal
+  20.20-s200. Each run proved all 156 compare points, including 10
+  primary outputs and 146 flip-flops, with zero non-equivalent,
+  unmapped, aborted, or uncompared points.
+- The 20 ns comparison remains documented in syn_map_20261205_01.
+  See lec/runs/lec_remap_20261205_01/reports/lec_verification.txt.
+
+Pre-layout power on the Step 2 netlist
+--------------------------------------
+- power_prelayout_20261205_01 ran the Genus 20.11-s111_1 Joules engine
+  on the same 322-cell netlist used for the 20 ns timing case.
+- At 20 ns, 1.0 V and 25 C, default power was 204.926 uW. The archived
+  0–1880 ns RTL VCD gave 178.412 uW, a 26.514 uW (12.938%) difference.
+  The native VCD report shows 21.5677 uW leakage, 138.802 uW internal,
+  and 18.0416 uW switching.
+- Joules annotated 12 input ports, 10 output ports, and 146 flop
+  outputs. Activity propagation supplied estimates for internal logic.
+  See synth/runs/power_prelayout_20261205_01/reports/power_verification.txt
+  and the synthesis walkthrough for the complete Tcl and run results.
 
 Mapped baseline and scan insertion
 ----------------------------------
