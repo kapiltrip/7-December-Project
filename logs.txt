@@ -960,3 +960,33 @@ RESULT: Checked all 174 referenced paths. Genus remapped 313 cells and
         checks ran over SSH in command-line mode. Verified executable
         paths for SimVision and DESIGNrev. The viewer directory structure
         remained unchanged.
+
+**********************
+TIMESTAMP: 2026-12-05 18:27 IST
+ACTION: Ran the approved generic-only Tcl, exported the FIFO and checked its behavior.
+STAGE: Generic synthesis and functional simulation
+RUN_ID: syn_generic_20261205_01
+UPSTREAM_RUN_ID: syn_genus_20261202_02
+SERVER_LOCATION: synth/runs/syn_generic_20261205_01/
+TOOL_VERSION: Cadence Genus 20.11-s111_1 and Xcelium 20.09-s012
+SOURCE: Checksum-verified upstream RTL, Liberty, design Tcl, and SDC.
+        synth_unmapped.tcl SHA-256:
+        43859aa91de570447bf1aaaa933c501b990de530a15b07d1ca2e43111c67c962
+COMMAND: From work/, source ~/cshrc_cad in csh and run genus -abort_on_error
+         -batch -no_gui -disable_user_startup -log genus
+         -files ../inputs/synth/scripts/synth_unmapped.tcl.
+         From work/xcelium_generic/, run xrun -64bit -timescale 1ns/1ps
+         -top fifo16x8_m2_a_tb on the export and the run-local bench.
+EVIDENCE: inputs/{SHA256SUMS,UPSTREAM_SHA256SUMS}, work/genus.console.log,
+          work/xcelium_generic/{xrun.console.log,bench-interface.diff},
+          reports/generic_verification.txt and outputs/fifo16x8_m2_unmapped.v.
+RESULT: Genus exited 0, with zero unresolved references and zero timing
+        intent findings. It reported 523 internal generic instances. The
+        exported Verilog contains 544 primitives and 146 CDN_flop instances,
+        with zero instances of the 479 checked gsclib090 cell types. The
+        structural check was repeated to count internal and exported
+        instances separately. The Xcelium bench copy removed the parameter
+        override at the fixed-width DUT instance. It passed at 1880 ns.
+        Xcelium reported the existing DLCPTH warning from shared cds.lib.
+        Generic Verilog SHA-256:
+        c12dcb16a7ac519ca4f32df7d571b66ca8ab880861d58fc15206233eb4ae8daf.

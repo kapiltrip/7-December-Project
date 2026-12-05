@@ -55,6 +55,19 @@ Genus preflight
 - The earlier 45 nm preflight is in syn_genus_20261202_01. Its
   typical.lib (1.2 V, 25 C) has zero area for all 477 cells.
 
+Generic-only synthesis
+----------------------
+- syn_generic_20261205_01 ran the approved synth/scripts/synth_unmapped.tcl
+  with the verified inputs from syn_genus_20261202_02. Genus 20.11-s111_1
+  completed syn_generic and exported outputs/fifo16x8_m2_unmapped.v.
+- Genus reported 523 internal generic instances. The Verilog contains
+  690 named instances, comprising 146 CDN_flop instances and 544 Verilog
+  primitives. The exported top has zero gsclib090 cell instances.
+- Xcelium 20.09-s012 passed the self-checking FIFO regression at 1880 ns.
+  The run-local verification bench removes the parameter override to match
+  the fixed-width exported module. See reports/generic_verification.txt
+  in the run. Results were verified over SSH at 18:27 IST on 2026-12-05.
+
 Mapped baseline and scan insertion
 ----------------------------------
 - syn_genus_20261202_02 produced the 313-cell functional netlist. Conformal
