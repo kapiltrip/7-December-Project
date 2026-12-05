@@ -1114,3 +1114,113 @@ RESULT: Genus exited 0 with zero unresolved references or empty modules.
         It reported 160/334 asserted driver nets and ran activity
         propagation. VCD-4 selected static VCD processing by default.
         PWRA-0302 and PWRA-0304 record options ignored in vectorless mode.
+
+**********************
+TIMESTAMP: 2026-12-05 19:41 IST
+ACTION: Checked scan readiness for the 20 ns FIFO.
+STAGE: DFT preflight
+RUN_ID: dft_preflight_20261205_01
+UPSTREAM_RUN_ID: dft_preflight_20261202_02 (verified inputs)
+SERVER_LOCATION: synth/runs/dft_preflight_20261205_01/
+TOOL_VERSION: Genus 20.11-s111_1
+SOURCE: Archived RTL, design Tcl, functional SDC, and typical 90 nm Liberty.
+        dft_preflight.tcl SHA-256 2e56847517b7353bcbc7df65fdb55180573fe4b756531be89e025a76e19922c2.
+COMMAND: From work/, source ~/cshrc_cad in csh and run genus -abort_on_error
+         -batch -no_gui -disable_user_startup -log genus -files
+         ../inputs/synth/scripts/dft_preflight.tcl with stdin from /dev/null.
+EVIDENCE: inputs/SHA256SUMS, reports/{dft_rules,scan_setup,scan_pass,scan_fail}.rpt,
+          reports/dft_preflight_verification.txt and work/genus.console.log.
+RESULT: Genus exited 0. All 146 registers passed the DFT rules with zero
+        failing registers and zero rule violations. The test clock is 50 ns
+        on clk, with rst_n high and active-high scan_en.
+
+**********************
+TIMESTAMP: 2026-12-05 19:42 IST
+ACTION: Inserted and verified the single FIFO scan chain.
+STAGE: DFT scan insertion and verification
+RUN_ID: scan_insert_20261205_01
+UPSTREAM_RUN_ID: dft_preflight_20261205_01 and scan_insert_20261202_02 (verified scripts)
+SERVER_LOCATION: synth/runs/scan_insert_20261205_01/
+TOOL_VERSION: Genus 20.11-s111_1, Xcelium 20.09-s012, Conformal 20.20-s200
+SOURCE: Checked RTL, functional SDC and 90 nm Liberty from DFT preflight.
+        scan_insert.tcl SHA-256 1f8d5c5d7778da47ac1d41e6d123f73c1508b900d4837d0f7cf1907ef27e4f8f.
+COMMAND: Genus batch ran ../inputs/synth/scripts/scan_insert.tcl from work/.
+         Xcelium ran fifo_scan_shift_tb.sv with the scan Verilog and
+         typical.v. Conformal ran scan_func.do from work/ with scan_en
+         and scan_in held low and scan_out excluded from the comparison.
+EVIDENCE: outputs/fifo16x8_m2_scan.v, reports/{scan_summary,scan_chain,qor}.rpt,
+          reports/scan_verification.txt and work/ scan test logs.
+RESULT: Genus, Xcelium and Conformal exited 0. Genus connected one 146-flop
+        chain and produced 448 cells with 5383.073 um^2 of cell area.
+        Xcelium passed 438 shift clocks at 21920 ns. Conformal proved all
+        156 functional compare points with zero aborts and mismatches.
+        Output Verilog SHA-256 b181c2ee2b4b5b23caa6ccb9bc997d87c436938fffea9d9db0b66662a1531ddb.
+
+**********************
+TIMESTAMP: 2026-12-05 19:43 IST
+ACTION: Generated and verified serial and parallel stuck-at patterns.
+STAGE: Tessent stuck-at ATPG
+RUN_ID: atpg_tessent_20261205_01
+UPSTREAM_RUN_ID: scan_insert_20261205_01 (scan netlist), atpg_tessent_20261202_02 (scripts)
+SERVER_LOCATION: dft/runs/atpg_tessent_20261205_01/
+TOOL_VERSION: LibComp and Tessent 2022.4, Xcelium 20.09-s012
+SOURCE: Exact scan Verilog from scan_insert_20261205_01, with typical.v and
+        the reviewed LibComp, test protocol, and Tessent inputs recorded
+        in inputs/SHA256SUMS.
+COMMAND: From work/, source ~/cshrc_mentor and run libcomp ../inputs/lib/typical.v
+         -dofile ../inputs/dft/scripts/build_mdt.do. Run tessent -shell
+         -logfile tessent_atpg.log -replace -dofile ../inputs/dft/scripts/atpg_stuck_at.do.
+         Run xrun -64bit on each generated pattern top with typical.v,
+         the tested Verilog, and its pattern companion files beside it.
+EVIDENCE: reports/atpg_statistics.rpt, scan and DRC reports, atpg_verification.txt,
+          reports/atpg_sim_{parallel,serial}.rpt and outputs/ pattern bundles.
+RESULT: All tools exited 0. LibComp compiled 483 models. Tessent passed scan
+        DRC and achieved 100.00% test and fault coverage across 4244 faults
+        in 82 patterns (3215 DS, 1029 DI, zero AU/UT). Both Xcelium runs
+        passed without mismatches at 12702 ns and 628952 ns. LibComp
+        logged host lookup warnings. Tessent logged FN1 and FN4 warnings.
+
+**********************
+TIMESTAMP: 2026-12-05 19:45 IST
+ACTION: Exported the functional SDC and native SCANDEF.
+STAGE: Genus-to-Innovus handoff
+RUN_ID: scan_pnr_handoff_20261205_01
+UPSTREAM_RUN_ID: scan_insert_20261205_01 and atpg_tessent_20261205_01
+SERVER_LOCATION: synth/runs/scan_pnr_handoff_20261205_01/
+TOOL_VERSION: Genus 20.11-s111_1
+SOURCE: Verified scan inputs and the reviewed scan_insert.tcl with its one
+        handoff source line. Source files are in inputs/SHA256SUMS.
+COMMAND: Run Genus batch from work/ using the staged scan_insert.tcl. It
+         sources scan_pnr_handoff.tcl after writing scan Verilog.
+EVIDENCE: outputs/fifo16x8_m2_scan.v, fifo16x8_m2_scan.sdc, fifo16x8_m2_scan.scandef,
+          and reports/handoff_verification.txt.
+RESULT: Genus exited 0. The regenerated scan Verilog matches the tested
+        netlist apart from its generation timestamp. The SCANDEF has 146
+        FLOATING members from scan_in to scan_out. The SDC sets scan_en=0
+        in the 20 ns functional configuration.
+
+**********************
+TIMESTAMP: 2026-12-05 19:46 IST
+ACTION: Imported the tested scan netlist and reopened the Innovus database.
+STAGE: Innovus import and fresh restore
+RUN_ID: innovus_import_20261205_01
+UPSTREAM_RUN_ID: scan_pnr_handoff_20261205_01 and atpg_tessent_20261205_01
+SERVER_LOCATION: pnr/runs/innovus_import_20261205_01/
+TOOL_VERSION: Innovus 20.14-s095_1
+SOURCE: Exact ATPG-tested Verilog, handoff SDC/SCANDEF, and the combined
+        gsclib090_translated.lef with typical.lib, capacitance table,
+        and Quantus tech link. All are verified in inputs/SHA256SUMS.
+        The imported SDC omits the two Genus unit lines. The import
+        Tcl sets the equivalent time and capacitance units.
+COMMAND: From work/, source ~/cshrc_cad in csh and run innovus -no_gui
+         -files ../inputs/pnr/scripts/innovus_import.tcl -log innovus_import.
+         In a new Innovus session run work/restore_import.tcl.
+EVIDENCE: db/fifo_import.enc.dat/, reports/import_verification.txt, import_checks.rpt,
+          imported_scan.def, restored_scan.def, and restore logs.
+RESULT: Import and fresh restore exited 0. 448 cells, 27 masters, and 25 signal
+        ports loaded with zero missing LEF or timing data. The 20 ns
+        func_typ view has scan_en=0 and 293 unconstrained scan endpoints.
+        One unused wr_ptr[4] output net has no fanout. The scan order
+        matches Tessent, Genus, the imported DEF, and the restored DB.
+        All 448 cells were unplaced after restore. The log preserves the
+        kit's LEF, supply-pin, and RC warnings.

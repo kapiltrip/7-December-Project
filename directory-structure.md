@@ -1,10 +1,10 @@
 # Project directory structure
 
-[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Saved synthesis command](#saved-90-nm-synthesis-command) · [Pre-layout STA](#pre-layout-sta-and-area-sweep) · [Formal equivalence](#formal-equivalence-of-the-mapped-fifo) · [Pre-layout power](#pre-layout-power-files) · [Innovus import files](#innovus-import-files) · [Floorplan files](#floorplan-files) · [Chip plan and placement files](#chip-plan-and-placement-files) · [Clock tree and timing trials](#clock-tree-and-timing-trials) · [Routing and extraction](#routing-and-extraction) · [Physical verification and release](#physical-verification-and-release)
+[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Saved synthesis command](#saved-90-nm-synthesis-command) · [Pre-layout STA](#pre-layout-sta-and-area-sweep) · [Formal equivalence](#formal-equivalence-of-the-mapped-fifo) · [Pre-layout power](#pre-layout-power-files) · [DFT and ATPG rerun](#dft-and-atpg-rerun) · [Innovus import files](#innovus-import-files) · [Floorplan files](#floorplan-files) · [Chip plan and placement files](#chip-plan-and-placement-files) · [Clock tree and timing trials](#clock-tree-and-timing-trials) · [Routing and extraction](#routing-and-extraction) · [Physical verification and release](#physical-verification-and-release)
 
 ## College server
 
-**Latest recorded state.** The STA remap equivalence and the 20 ns mapped FIFO power reports were verified over SSH at 19:24 IST on 5 December 2026. The 20 ns FIFO release and its checksums were verified at 10:43 IST on 3 December 2026. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
+**Latest recorded state.** The DFT, ATPG, and fresh unplaced Innovus restore were verified over SSH at 19:48 IST on 5 December 2026. The 20 ns FIFO release and its checksums were verified at 10:43 IST on 3 December 2026. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
 
 ```text
 rtlKGD/
@@ -18,11 +18,16 @@ rtlKGD/
 │   │   ├── atpg_routed_20261203_01/   Original routed stuck-at patterns and simulation
 │   │   ├── atpg_routed_20261203_02/   Final ECO netlist, patterns, STIL, reports and simulations
 │   │   ├── atpg_tessent_20261202_01/   Initial stuck-at ATPG baseline (85 patterns)
-│   │   └── atpg_tessent_20261202_02/   Constrained-capture stuck-at ATPG (82 patterns)
-│   │       ├── inputs/                 Checked scan netlist, typical.v link, scripts, SHA256SUMS
-│   │       ├── outputs/                Parallel & serial Verilog pattern TBs and STIL
-│   │       ├── reports/                DRC, chain/cells, 100% coverage, AU/UT, Xcelium sim summaries
-│   │       └── work/                   Compiled gsclib090_typical.mdt, Tessent & Xcelium logs
+│   │   ├── atpg_tessent_20261202_02/   Constrained-capture stuck-at ATPG (82 patterns)
+│   │   │   ├── inputs/                 Checked scan netlist, typical.v link, scripts, SHA256SUMS
+│   │   │   ├── outputs/                Parallel & serial Verilog pattern TBs and STIL
+│   │   │   ├── reports/                DRC, chain/cells, 100% coverage, AU/UT, Xcelium sim summaries
+│   │   │   └── work/                   Compiled gsclib090_typical.mdt, Tessent & Xcelium logs
+│   │   └── atpg_tessent_20261205_01/
+│   │       ├── inputs/                 Fresh scan netlist, verified scripts, and model link
+│   │       ├── outputs/                82-pattern serial and parallel bundles and STIL
+│   │       ├── reports/                ATPG coverage and both simulation results
+│   │       └── work/                   LibComp, Tessent, and Xcelium logs and statuses
 │   └── scripts/
 │       ├── atpg_stuck_at.do
 │       ├── build_mdt.do
@@ -80,6 +85,11 @@ rtlKGD/
 │   │   │   ├── inputs/                 ATPG netlist, SDC, SCANDEF, kit links, scripts, and SHA256SUMS
 │   │   │   ├── reports/                Library, timing, scan chain, and import verification
 │   │   │   └── work/                   Import and checkpoint restore logs
+│   │   ├── innovus_import_20261205_01/
+│   │   │   ├── db/                     Unplaced fifo_import.enc.dat checkpoint
+│   │   │   ├── inputs/                 Fresh ATPG netlist, SDC, SCANDEF, kit, and import Tcl
+│   │   │   ├── reports/                Import and fresh-restore checks, scan DEF, and clocks
+│   │   │   └── work/                   Innovus import and restore logs
 │   │   ├── place_20261203_01/
 │   │   │   ├── db/                     fifo_placed.enc and fifo_placed.enc.dat/
 │   │   │   ├── inputs/                 Chip plan checkpoint link, placement Tcl, and checksums
@@ -151,6 +161,10 @@ rtlKGD/
 │   │   │   ├── inputs/               Checked RTL, SDC, script, and Liberty link
 │   │   │   ├── reports/              DFT rules, scan setup, passing and failing registers
 │   │   │   └── work/                 Genus logs and exit status
+│   │   ├── dft_preflight_20261205_01/
+│   │   │   ├── inputs/               Checked RTL, design Tcl, Liberty, and SDC
+│   │   │   ├── reports/              DFT rule and register results
+│   │   │   └── work/                 Genus logs and status
 │   │   ├── power_genus_20261202_01/
 │   │   │   ├── inputs/               Checked mapped/scan netlists, SDCs, VCD, Liberty link
 │   │   │   ├── outputs/              fifo16x8_m2_mapped.sdf and fifo16x8_m2_scan.sdf
@@ -166,11 +180,21 @@ rtlKGD/
 │   │   │   ├── outputs/              fifo16x8_m2_scan.v
 │   │   │   ├── reports/              Chain, scan shift, and equivalence results
 │   │   │   └── work/                 Genus, Xcelium, and Conformal evidence
+│   │   ├── scan_insert_20261205_01/
+│   │   │   ├── inputs/               Verified 20 ns scan-build inputs
+│   │   │   ├── outputs/              Scan netlist passed to ATPG
+│   │   │   ├── reports/              Scan-chain and verification results
+│   │   │   └── work/                 Genus, shift simulation, and Conformal evidence
 │   │   ├── scan_pnr_handoff_20261202_01/
 │   │   │   ├── inputs/               Verified inputs, staged Tcl, and SHA256SUMS
 │   │   │   ├── outputs/              Scan Verilog, functional SDC, and SCANDEF
 │   │   │   ├── reports/              Scan-chain and handoff verification reports
 │   │   │   └── work/                 Genus logs and exit status
+│   │   ├── scan_pnr_handoff_20261205_01/
+│   │   │   ├── inputs/               Verified handoff sources and staged Tcl
+│   │   │   ├── outputs/              Regenerated scan Verilog, functional SDC, and SCANDEF
+│   │   │   ├── reports/              Comparison with the tested netlist and chain
+│   │   │   └── work/                 Genus logs and status
 │   │   ├── syn_generic_20261205_01/
 │   │   │   ├── inputs/               Approved Tcl and upstream input checksums
 │   │   │   ├── outputs/              fifo16x8_m2_unmapped.v
@@ -314,14 +338,26 @@ The power run uses the 322-cell Step 2 netlist with the 20 ns SDC, gsclib090 typ
 | `synth/runs/power_prelayout_20261205_01/reports/` | `design_checks.rpt`, `power_default.rpt`, `power_vcd.rpt`, and `power_verification.txt` |
 | `synth/runs/power_prelayout_20261205_01/work/` | Genus/Joules log with VCD annotation counts and exit status |
 
+## DFT and ATPG rerun
+
+The 5 December walkthrough rerun followed the 20 ns functional flow. All source RTL, scripts, and kit links were checked before execution.
+
+| Server run | Evidence |
+| --- | --- |
+| `synth/runs/dft_preflight_20261205_01/` | `reports/dft_preflight_verification.txt` records 146 passing registers and zero DFT rule violations. |
+| `synth/runs/scan_insert_20261205_01/` | `outputs/fifo16x8_m2_scan.v` and `reports/scan_verification.txt` record the one 146-flop chain, 438 shift clocks, and 156 functional compare points. |
+| `dft/runs/atpg_tessent_20261205_01/` | `reports/atpg_verification.txt` records 100.00% fault coverage for 4244 faults and passing serial and parallel Xcelium simulations. |
+| `synth/runs/scan_pnr_handoff_20261205_01/` | `outputs/` contains the functional SDC and SCANDEF. `reports/handoff_verification.txt` compares the regenerated netlist with the ATPG input. |
+
 ## Innovus import files
 
-The verified run is `pnr/runs/innovus_import_20261202_02/`. The import uses the exact ATPG netlist and the kit's combined 90 nm LEF. The split LEF failure remains in `pnr/runs/innovus_import_20261202_01/`.
+The walkthrough rerun is `pnr/runs/innovus_import_20261205_01/`. Innovus loaded the exact ATPG-tested scan netlist and combined 90 nm LEF. All 448 cells reopened unplaced. The earlier implementation used `pnr/runs/innovus_import_20261202_02/`.
 
 | Run path | Contents |
 | --- | --- |
 | `inputs/pnr/scripts/` | Staged copies of [innovus_import.tcl](pnr/scripts/innovus_import.tcl) and [import_mmmc.tcl](pnr/scripts/import_mmmc.tcl) |
-| `reports/import_verification.txt` | Netlist, timing, scan metadata, checkpoint restore, and warning review |
+| `reports/import_verification.txt` | Netlist, timing, ordered scan-member comparison, and checkpoint restore |
+| `reports/{imported_scan,restored_scan}.def` | Exported and freshly restored scan metadata, checked against Genus and Tessent |
 | `db/fifo_import.enc.dat/` | Saved checkpoint to restore with top `fifo16x8_m2` |
 | `work/innovus.console.log` and `work/restore.console.log` | Import and fresh restore logs |
 

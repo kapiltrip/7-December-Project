@@ -7,7 +7,7 @@ Clock and reset     clk, active-low asynchronous rst_n
 Target libraries    Cadence gsclib090 / gpdk090, typical at 1.0 V and 25 C
 Current milestone   Released the verified 20 ns FIFO GDSII and reports.
 Release result      Zero DRC and ERC findings, LVS match, setup WNS +15.613 ns, hold WNS +0.056 ns.
-Latest server work  Verified formal equivalence and pre-layout power at 19:24 IST on 2026-12-05.
+Latest server work  Verified DFT, ATPG, and the unplaced Innovus restore at 19:48 IST on 2026-12-05.
 Snapshot basis      Release integrity verified live at 10:43 IST on 2026-12-03
 
 Interim report
@@ -121,6 +121,29 @@ Pre-layout power on the Step 2 netlist
   outputs. Activity propagation supplied estimates for internal logic.
   See synth/runs/power_prelayout_20261205_01/reports/power_verification.txt
   and the synthesis walkthrough for the complete Tcl and run results.
+
+20 ns DFT-to-Innovus walkthrough rerun
+---------------------------------------
+- synth/runs/dft_preflight_20261205_01 checked 146 registers with
+  zero DFT violations. synth/runs/scan_insert_20261205_01 stitched
+  one 146-flop chain, with 448 cells and 5383.073 um^2 of cell area.
+  Xcelium passed 438 shift clocks at 21920 ns. Functional Conformal
+  passed all 156 compare points with scan_en and scan_in held low.
+- dft/runs/atpg_tessent_20261205_01 reached 100.00% test and
+  fault coverage for 4244 stuck-at faults in 82 patterns. Xcelium
+  parallel and serial pattern tests passed at 12702 ns and 628952 ns.
+- synth/runs/scan_pnr_handoff_20261205_01 re-exported the 20 ns
+  functional SDC and the 146-member SCANDEF. The regenerated Verilog
+  matches the ATPG input apart from the Genus generation timestamp.
+- pnr/runs/innovus_import_20261205_01 loaded the exact scan
+  netlist used by ATPG. The checkpoint db/fifo_import.enc.dat/ reopened
+  with all 448 cells unplaced, a 20 ns functional view, and scan_en=0.
+  Genus, Tessent, and Innovus show the same chain order after accounting
+  for Tessent's traversal direction. The 293 unconstrained endpoints
+  in func_typ are scan-only. Verified over SSH at 19:48 IST.
+- The new run evidence is indexed in directory-structure.md and the
+  FIFO 16x8 Synthesis Walkthrough.docx. The verified GDSII release is
+  the 3 December implementation recorded below.
 
 Mapped baseline and scan insertion
 ----------------------------------
