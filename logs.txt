@@ -1019,3 +1019,45 @@ RESULT: Genus stopped after syn_map with 322 cells across 26 gsclib090 types.
         at 1880 ns. Xcelium logged the existing shared cds.lib DLCPTH warning.
         Mapped Verilog SHA-256:
         6c6fd7ae33c45f7ae2a06c85fdf91888428cabe06c3344847e45b169fd7c170e.
+
+**********************
+TIMESTAMP: 2026-12-05 19:03 IST
+ACTION: Ran three clock targets through fixed-netlist STA and fresh mapping.
+STAGE: Pre-layout static timing and standard-cell area
+RUN_ID: sta_sweep_20261205_01
+UPSTREAM_RUN_ID: syn_map_20261205_01 (fixed netlist), syn_genus_20261202_02 (inputs)
+SERVER_LOCATION: sta/runs/sta_sweep_20261205_01/
+TOOL_VERSION: Tempus 20.20-p001_1 and Genus 20.11-s111_1
+SOURCE: Verified map-only netlist SHA-256
+        6c6fd7ae33c45f7ae2a06c85fdf91888428cabe06c3344847e45b169fd7c170e.
+        Archived design Tcl, RTL, and gsclib090 typical Liberty (1.0 V, 25 C).
+        See inputs/SHA256SUMS for the exact SDC and three Tcl drivers.
+COMMAND: Set FIFO_CLOCK_NS to 20.0, 3.0, or 2.5. Use the same min/max I/O
+         delays, input slew, output load, and typical corner. Source
+         ~/cshrc_cad in csh. Launch tempus -no_gui -files
+         ../../../inputs/sta_pre_layout.tcl from fixed_sta/ and
+         remapped_sta/ with FIFO_STA_NETLIST set to the selected Verilog.
+         From remap/ run genus -abort_on_error -batch -no_gui
+         -disable_user_startup -log genus -files
+         ../../../inputs/synth_timing_sweep.tcl. Run the additional
+         Tempus driver ../../../../inputs/sta_hold_details.tcl from
+         each hold_details/ subdirectory. Redirect batch stdin from /dev/null.
+EVIDENCE: inputs/{SHA256SUMS,UPSTREAM_SHA256SUMS},
+          cases/{20ns,3ns,2p5ns}/, reports/sweep_summary.tsv,
+          reports/sweep_verification.txt and the synthesis walkthrough.
+RESULT: All accepted sessions exited 0. Tempus confirmed the three clock
+        periods and 50% duty cycle. At 20 / 3 / 2.5 ns, setup slack on the
+        fixed netlist was +17.161 / +0.161 / -0.339 ns. After remapping,
+        setup slack was +17.161 / +0.205 / +0.004 ns. Genus counted
+        322 / 321 / 327 cells at 4426.351 / 4442.246 / 4523.991 um^2.
+        Register hold slack was +0.136 ns in every case except the
+        2.5 ns remap at +0.132 ns. Reset removal was +0.062 ns in all cases.
+        The 20 ns remap Verilog matched the fixed netlist except its
+        generated timestamp. The fixed netlist kept 4426.351 um^2.
+        The first 20 ns Tempus invocation accepted shell stdin after its
+        Tcl finished. Its reports and log are in cases/20ns/fixed_sta_initial/.
+        The replacement run closed stdin and independently reproduced the
+        timing. Tempus check_timing listed the ideal clock and no drive
+        assertion for input ports. The SDC specifies input transition.
+        Console logs include IMPESI-3468. timing_summary.rpt contains view
+        headings only. Slack was verified from the detailed path reports.

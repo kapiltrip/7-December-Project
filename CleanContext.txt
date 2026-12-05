@@ -6,7 +6,8 @@ Parameters          aw=4, dw=8
 Clock and reset     clk, active-low asynchronous rst_n
 Target libraries    Cadence gsclib090 / gpdk090, typical at 1.0 V and 25 C
 Current milestone   Released the verified 20 ns FIFO GDSII and reports.
-Last server result  Zero DRC and ERC findings, LVS match, setup WNS +15.613 ns, hold WNS +0.056 ns.
+Release result      Zero DRC and ERC findings, LVS match, setup WNS +15.613 ns, hold WNS +0.056 ns.
+Latest server work  Verified the pre-layout timing and area sweep at 19:03 IST on 2026-12-05.
 Snapshot basis      Release integrity verified live at 10:43 IST on 2026-12-03
 
 Interim report
@@ -81,6 +82,22 @@ Technology mapping checkpoint
   used the existing fixed-width verification bench copy and passed at
   1880 ns. See reports/map_verification.txt in the run. Results were
   verified over SSH at 18:37 IST on 2026-12-05.
+
+Pre-layout STA and area sweep
+-----------------------------
+- sta_sweep_20261205_01 reused the 322-cell Step 2 netlist and rebuilt
+  it from the same verified inputs at 20, 3, and 2.5 ns. Tempus checked
+  each fixed and remapped netlist at the same target and at the typical
+  corner before layout. Genus collected cell area at syn_map.
+- At 20 / 3 / 2.5 ns, fixed setup slack was +17.161 / +0.161 / -0.339 ns.
+  Remapped setup slack was +17.161 / +0.205 / +0.004 ns. Remapped area
+  was 4426.351 / 4442.246 / 4523.991 um^2 for 322 / 321 / 327 cells.
+- At 2.5 ns, remapping gained 343 ps of setup slack for 97.640 um^2
+  (2.206%) more area. Register hold slack was +0.132 ns on that remap
+  and +0.136 ns on all other cases. Reset removal slack was +0.062 ns
+  in all six Tempus comparisons.
+- See sta/runs/sta_sweep_20261205_01/reports/{sweep_summary.tsv,
+  sweep_verification.txt} and ReportFiles/FIFO 16x8 Synthesis Walkthrough.docx.
 
 Mapped baseline and scan insertion
 ----------------------------------

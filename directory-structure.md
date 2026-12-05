@@ -1,17 +1,18 @@
 # Project directory structure
 
-[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Saved synthesis command](#saved-90-nm-synthesis-command) · [Innovus import files](#innovus-import-files) · [Floorplan files](#floorplan-files) · [Chip plan and placement files](#chip-plan-and-placement-files) · [Clock tree and timing trials](#clock-tree-and-timing-trials) · [Routing and extraction](#routing-and-extraction) · [Physical verification and release](#physical-verification-and-release)
+[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Saved synthesis command](#saved-90-nm-synthesis-command) · [Pre-layout STA](#pre-layout-sta-and-area-sweep) · [Innovus import files](#innovus-import-files) · [Floorplan files](#floorplan-files) · [Chip plan and placement files](#chip-plan-and-placement-files) · [Clock tree and timing trials](#clock-tree-and-timing-trials) · [Routing and extraction](#routing-and-extraction) · [Physical verification and release](#physical-verification-and-release)
 
 ## College server
 
-**Latest recorded state.** The map-only FIFO netlist and its Conformal and Xcelium results were verified over SSH at 18:37 IST on 5 December 2026. The 20 ns FIFO release and its checksums were verified at 10:43 IST on 3 December 2026. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
+**Latest recorded state.** The three-period pre-layout STA and mapped-area sweep was verified over SSH at 19:03 IST on 5 December 2026. The 20 ns FIFO release and its checksums were verified at 10:43 IST on 3 December 2026. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
 
 ```text
 rtlKGD/
 ├── config/
 │   └── design.tcl
 ├── constraints/
-│   └── fifo16x8.sdc
+│   ├── fifo16x8.sdc
+│   └── fifo16x8_sweep.sdc
 ├── dft/
 │   ├── runs/
 │   │   ├── atpg_routed_20261203_01/   Original routed stuck-at patterns and simulation
@@ -126,6 +127,14 @@ rtlKGD/
 │       ├── xrun.history
 │       └── xrun.log
 ├── sta/
+│   ├── runs/
+│   │   └── sta_sweep_20261205_01/
+│   │       ├── inputs/               Sweep Tcl, SDC, and SHA-256 manifests
+│   │       ├── cases/                20ns, 3ns, 2p5ns timing and mapped-area cases
+│   │       └── reports/              Sweep summary and verification
+│   └── scripts/
+│       ├── sta_hold_details.tcl
+│       └── sta_pre_layout.tcl
 ├── synth/
 │   ├── runs/
 │   │   ├── baseline/
@@ -183,6 +192,7 @@ rtlKGD/
 │       ├── scan_insert.tcl
 │       ├── synth.tcl
 │       ├── synth_map_only.tcl
+│       ├── synth_timing_sweep.tcl
 │       └── synth_unmapped.tcl
 └── tb/
     ├── fifo16x8_m2_a_tb.v
@@ -195,6 +205,7 @@ rtlKGD/
 | RTL simulation | Self-checking Xcelium PASS (`rtl_selfcheck_20261201`, 1880 ns, VCD + log in `sim/rtl/rtl_selfcheck_20261201/`); 2026-11-30 baseline preserved in `sim/rtl/` |
 | Generic synthesis | `syn_generic_20261205_01` exported the unmapped FIFO. Xcelium passed the FIFO reference-model test at 1880 ns. |
 | Technology mapping | `syn_map_20261205_01` exported 322 cells after `syn_map`. Conformal matched 156 points and Xcelium passed at 1880 ns. |
+| Pre-layout STA and area | At 2.5 ns the fixed netlist missed setup by 0.339 ns. Remapping achieved +0.004 ns and increased cell area by 2.206%. |
 | Optimized synthesis baseline | `syn_genus_20261202_02` completed `syn_opt` with 313 cells and zero setup violations. |
 | Formal verification | Conformal matched 156 compare points. The FIFO model checker proved its properties |
 | DFT preflight | `dft_preflight_20261202_02` recorded 146 passing registers and zero DFT rule violations |
@@ -254,6 +265,20 @@ cd synth/runs/syn_genus_20261202_02/work &&
 ```
 
 The saved Genus output contains `FIFO_SYNTHESIS_COMPLETE`. The mapped reports record the design checks, timing intent, timing, and area.
+
+## Pre-layout STA and area sweep
+
+Tempus checked the Step 2 netlist at three periods. Genus remapped the same RTL with each period using the same typical Liberty, and Tempus rechecked each remap. Paths in the table are relative to `rtlKGD/` unless prefixed with `cases/` or `reports/`, which are under the sweep run.
+
+| Server path | Contents |
+| --- | --- |
+| `constraints/fifo16x8_sweep.sdc` | Shared clock, I/O delay, input slew, and output load for all three periods |
+| `sta/scripts/sta_pre_layout.tcl` and `sta/scripts/sta_hold_details.tcl` | Tempus pre-layout timing and separate register hold and reset removal checks |
+| `synth/scripts/synth_timing_sweep.tcl` | Genus remap driver through `syn_map` |
+| `sta/runs/sta_sweep_20261205_01/inputs/` | Copies of all four scripts and input SHA-256 manifests |
+| `cases/{20ns,3ns,2p5ns}/remap/` | `area.rpt`, `qor.rpt`, mapped Verilog and Genus logs |
+| `cases/{20ns,3ns,2p5ns}/{fixed_sta,remapped_sta}/` | Tempus clocks, timing checks, setup, early paths, and console logs. `hold_details/` holds the register hold and reset removal reports. |
+| `reports/sweep_summary.tsv` and `reports/sweep_verification.txt` | Verified timing, area, and evidence for all cases |
 
 ## Innovus import files
 
