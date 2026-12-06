@@ -13,13 +13,19 @@ because conversion can change line wrapping and pagination. Apply the
 template's written instruction when a sample line uses a different size
 or page number.
 
-Use the project sources, run reports, logs and screenshots for the report's
-technical content. Work within the current interim cutoff. Record completed
-and pending milestones from the evidence.
+Use the project sources, run reports, logs and screenshots to establish
+completed and pending milestones as of the declared interim cutoff. Keep
+later reruns in the project records until a new reporting period and its
+declaration dates are confirmed. Identify the run behind each comparison,
+especially when a rerun uses the same clock period or a different netlist.
 
-Use the bibliography for published materials, including relevant NPTEL
-courses and technical literature. Support project results with the report's
-numbered tables and figures, and use the annexure to index that evidence.
+Cite published material at the claim it supports. Use the relevant NPTEL
+week or lesson, manual section or paper page when available. Check that
+each bracketed citation leads to the right reference entry and that each
+entry is cited in the report. Support project results with numbered Word
+exhibits and give their run IDs and report or screenshot locators in the
+annexure. Tie any quoted setting or result to the matching design revision,
+mode and operating conditions.
 
 Page layout
 -----------
@@ -69,22 +75,48 @@ Typography and front matter
   and page-number column. Generate the contents and the figure and table
   lists from native Word fields.
 
+Paragraph structure and page flow
+---------------------------------
+- Open each paragraph with the design choice, experiment or result it
+  explains. Introduce any new signal, constraint, mode or test condition
+  before relying on it in a measurement. Use the preceding paragraph to
+  decide what context the reader already has.
+- Keep one main claim in each paragraph. Present the setup, evidence and
+  interpretation in the order the reader needs. Introduce a figure or table
+  by naming what to look for in it. Close with the finding, its limitation,
+  or the verified output that the next stage consumes.
+- After an insertion, read the paragraph before it, the insertion and the
+  paragraph after it in sequence. Check that each opening refers clearly to
+  its subject and that no paragraph ends with an unexplained value, figure
+  number or tool result. Tighten wording that leaves a single word on
+  the final line. Read the last lines before each page break and the
+  first lines on the next page.
+- Use Word's widow/orphan control for prose. Keep headings with their first
+  paragraph and short exhibit lead-ins with their image and caption. Where
+  a group needs more room, move it at a natural paragraph boundary and keep
+  the template's font size, line spacing and margins. Check the resulting
+  page for a stranded caption, isolated line or needless gap.
+
 Figures and tables
 ------------------
-- Place a paragraph immediately before or after every figure. Refer to its
-  actual chapter-qualified number using a Word cross-reference and explain
-  what it shows or what result it supports. Keep the paragraph, image and
-  caption together. Give every numbered table a nearby callout as well.
-- Center figures with 12 pt captions below them. Place table captions above
-  their tables. Number each by chapter and use captions that identify the
-  subject. Use TIFF figures at 300 dpi and retain the source locator.
-- Keep each capture that adds distinct evidence, even if it lengthens the
-  report. Choose clean, readable captures with the relevant output visible.
-  Exclude duplicate, incomplete or misleading captures and screenshots
-  with visible cursors or overlays. Crop window chrome only when it leaves
-  the evidence intact.
-- Include units and operating conditions with results. Cite the actual run,
-  file or project record. Keep the sample's simple black table rules.
+- Compare candidate captures with the current exhibits and their source
+  runs before inserting anything. Add a capture where it proves a distinct
+  result, or replace a weaker capture when the replacement improves the
+  evidence. Verify the run date and stage against the report's cutoff.
+- Retain the original capture and record its file name or path, run ID
+  and the report or log it shows. Use clean captures with the relevant
+  signal names, axes, units, mode, corner and results visible. Keep a
+  cursor or marker when the explanation refers to its position or
+  readout. Inspect the capture at its placed size for legibility. Use
+  TIFF figures at 300 dpi from a source with adequate resolution.
+- Center figures with 12 pt captions below them and table captions above
+  their tables. Keep captions specific to the evidence. Number figures
+  and tables by chapter with Word caption fields. Give each a nearby
+  explanatory paragraph with a live Word cross-reference to its number.
+  Explain multi-panel results in the order the panels are read.
+- Include units and the relevant clock period, mode, corner or workload
+  with quantitative results. Use the sample's simple black table rules
+  and the established 11 pt table text.
 
 PVL395 evaluation rubric
 ------------------------
@@ -111,11 +143,15 @@ Checks before handing off each revision
    names, dates, units, numbers and reported results against the sources.
    Replace drafting placeholders with verified content. Keep actual
    signature spaces available for signing.
-2. Check the margins and font sizes against the relevant original PDF pages.
-   Confirm that each exhibit is clear, purposeful and explained beside it.
-3. Refresh Word's cross-references, contents and both exhibit lists. Check
-   the visible page numbers, chapter prefixes and links after repagination.
-4. Render and inspect every page. Check page breaks, text wrapping, margins,
-   crop edges, table rows and captions. Keep figure labels with their numbers,
-   measurements with their units and citations with their claims. Save the reviewed
-   Word report in ReportFiles.
+2. Check margins, font sizes, paragraph spacing and section breaks against
+   the relevant original PDF pages. Reconcile changed claims, tables and
+   figures with their source runs and annexure entries. Check that edits
+   agree with the abstract and conclusion where they report the same result.
+3. Refresh Word's cross-references, contents and both exhibit lists. After
+   repagination, check that figure and table numbers resolve to their
+   captions and that index links and page numbers lead to the right pages.
+4. Render and inspect every page. Check paragraph openings and endings
+   around page breaks, text wrapping, crop edges, table rows, captions and
+   signature spacing. Keep figure labels with their numbers, measurements
+   with their units and citations with their claims. Save the reviewed Word
+   report in ReportFiles.
