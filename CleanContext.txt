@@ -12,9 +12,9 @@ Snapshot basis      Checked the saved CTS, route, extracted and filled databases
 
 Interim report
 --------------
-- ReportFiles/RTL to GDSII Interim Report.docx is the consolidated PVL395
-  Word report through the 3 December 2026 release. It includes the three
-  CTS constraint cases, the capacitance ECO and the stage power comparison.
+- ReportFiles/RTL to GDSII Interim Report.docx records the 3 December 2026
+  release and includes 6 December rerun evidence in Annexure Figures A.1
+  to A.10. The signature rows leave the day blank in December 2026.
 - ReportFiles/standards.txt records the college format and the Word checks
   for future revisions.
 
