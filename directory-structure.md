@@ -4,7 +4,7 @@
 
 ## College server
 
-**Latest recorded state.** The walkthrough rerun through Step 10 was verified over SSH at 12:16 IST on 6 December 2026. The 20 ns FIFO release and its checksums were verified at 10:43 IST on 3 December 2026. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
+**Latest recorded state.** The walkthrough rerun through Step 17 and its release checksums were verified over SSH at 15:05 IST on 6 December 2026. The 3 December baseline release and its checksums were verified at 10:43 IST. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
 
 ```text
 rtlKGD/
@@ -17,6 +17,7 @@ rtlKGD/
 │   ├── runs/
 │   │   ├── atpg_routed_20261203_01/   Original routed stuck-at patterns and simulation
 │   │   ├── atpg_routed_20261203_02/   Final ECO netlist, patterns, STIL, reports and simulations
+│   │   ├── atpg_routed_20261206_01/   Step 16 final netlist, SDF, ATPG, and Xcelium results
 │   │   ├── atpg_tessent_20261202_01/   Initial stuck-at ATPG baseline (85 patterns)
 │   │   ├── atpg_tessent_20261202_02/   Constrained-capture stuck-at ATPG (82 patterns)
 │   │   │   ├── inputs/                 Checked scan netlist, typical.v link, scripts, SHA256SUMS
@@ -34,12 +35,13 @@ rtlKGD/
 │       └── fifo_scan.testproc
 ├── extraction/
 │   └── runs/
-│       └── extract_20261203_01/
-│           ├── db/                     Saved post-route timing views
-│           ├── inputs/                 QRC and Liberty links, latency settings, Tcl and hashes
-│           ├── outputs/                Typical, slow and fast SPEFs
-│           ├── reports/                Extracted timing and fresh SPEF restore evidence
-│           └── work/                   Innovus and TQuantus logs
+│       ├── extract_20261203_01/
+│       │   ├── db/                     Saved post-route timing views
+│       │   ├── inputs/                 QRC and Liberty links, latency settings, Tcl and hashes
+│       │   ├── outputs/                Typical, slow and fast SPEFs
+│       │   ├── reports/                Extracted timing and fresh SPEF restore evidence
+│       │   └── work/                   Innovus and TQuantus logs
+│       └── extract_20261206_01/         Step 14 checkpoint, three SPEFs, STA, reload, and resize plan
 ├── genus.cmd
 ├── genus.log
 ├── lec/
@@ -76,6 +78,7 @@ rtlKGD/
 │   │   │   ├── outputs/                CTS DEF and gate netlist
 │   │   │   ├── reports/                Clock tree, timing and geometry qualification
 │   │   │   └── work/                   CTS and fresh restore logs
+│   │   ├── cts_20261206_01/             Steps 11 and 12 checkpoint, skew, timing and restore
 │   │   ├── cts_compare_20261203_01/     Hold guardband trial and first period test
 │   │   ├── cts_compare_20261203_02/     Source-latency reload diagnostic
 │   │   ├── cts_compare_20261203_03/     Controlled 20 ns reload and 3 ns trial
@@ -122,7 +125,9 @@ rtlKGD/
 │   │   │   ├── outputs/                Routed DEF and gate netlist
 │   │   │   ├── reports/                Geometry and connectivity
 │   │   │   └── work/                   Innovus and NanoRoute logs
-│   │   └── route_20261203_02/         Seven driver resizes, incremental route and verified checkpoint
+│   │   ├── route_20261203_02/         Seven driver resizes, incremental route and verified checkpoint
+│   │   ├── route_20261206_01/         Step 13 routed checkpoint, DEF, netlist and restore checks
+│   │   └── route_20261206_02/         Step 15 max-capacitance repair and incremental route
 │   └── scripts/
 ├── pv/
 │   ├── drc/
@@ -130,14 +135,16 @@ rtlKGD/
 │   └── runs/
 │       ├── pv_routed_20261203_01/     Initial export and Assura spacing findings
 │       ├── pv_routed_20261203_02/     Filler-only repair, LVS and ERC trial
-│       └── pv_routed_20261203_03/
-│           ├── db/                    Final filled Innovus checkpoint
-│           ├── inputs/                Scripts, upstream database hashes and kit links
-│           ├── outputs/               Final GDS and both gate netlists
-│           ├── reports/               Native geometry and supply and signal connectivity
-│           └── work/                  DRC, CDL conversion, LVS, ERC and extracted timing
+│       ├── pv_routed_20261203_03/
+│       │   ├── db/                    Final filled Innovus checkpoint
+│       │   ├── inputs/                Scripts, upstream database hashes and kit links
+│       │   ├── outputs/               Final GDS and both gate netlists
+│       │   ├── reports/               Native geometry and supply and signal connectivity
+│       │   └── work/                  DRC, CDL conversion, LVS, ERC and extracted timing
+│       └── pv_routed_20261206_01/       Step 15 filled checkpoint, GDS, Assura, and final extracted timing
 ├── release/
-│   └── fifo16x8_m2_20261203_01/       Checked GDSII, netlists, timing, STIL, reports and SHA256SUMS
+│   ├── fifo16x8_m2_20261203_01/       Checked GDSII, netlists, timing, STIL, reports and SHA256SUMS
+│   └── fifo16x8_m2_20261206_01/       Step 17 verified walkthrough release and 21 checksums
 ├── reports/
 ├── rtl/
 │   └── fifo16x8_m2.v
@@ -443,6 +450,7 @@ cells placed and passed 26 checkpoint hashes.
 | `pnr/runs/cts_compare_20261203_01/db/fifo_hold_trial.enc.dat/` | 600-cell hold repair trial checkpoint |
 | `pnr/runs/cts_compare_20261203_03/inputs/` | Compensated 20 ns and 3 ns SDCs and the staged [cts_timing_trial.tcl](pnr/scripts/cts_timing_trial.tcl) |
 | `pnr/runs/cts_compare_20261203_03/reports/` | `cts_timing_comparison.txt` and controlled period comparison |
+| `pnr/runs/cts_20261206_01/` | Steps 11 and 12. Staged `cts_11_12.tcl`, `db/fifo_cts.enc.dat/`, and `reports/cts_verification.txt` with the restored timing and clock checks |
 
 ## Routing and extraction
 
@@ -456,6 +464,8 @@ cells placed and passed 26 checkpoint hashes.
 | `extraction/runs/extract_20261203_01/outputs/` | `fifo16x8_m2_typical.spef`, `fifo16x8_m2_slow.spef` and `fifo16x8_m2_fast.spef` |
 | `extraction/runs/extract_20261203_01/reports/` | `postroute_verification.txt`, extracted setup and hold, and fresh SPEF restore results |
 | `extraction/runs/extract_20261203_01/db/fifo_extracted.enc.dat/` | Saved post-route views for timing with reloaded SPEFs |
+| `pnr/runs/route_20261206_01/` | Step 13. `route_13.tcl`, `fifo_routed.enc.dat/`, routed DEF and Verilog, and `reports/routing_verification.txt` |
+| `extraction/runs/extract_20261206_01/` | Step 14. `extract_sta_14.tcl`, three SPEFs, `reports/postroute_verification.txt` and `reports/resize_plan.txt` |
 
 ## Physical verification and release
 
@@ -468,7 +478,14 @@ cells placed and passed 26 checkpoint hashes.
 | `sim/gls/gls_postfill_20261203_02/` | Final typical SDF, verification testbench copy, Xcelium logs and waveform |
 | `release/fifo16x8_m2_20261203_01/` | Checked GDSII and package contents with verification summaries in `reports/` |
 
-The [signoff report](reports/fifo16x8-signoff.md) records the closure changes and final measurements.
+The [3 December signoff report](reports/fifo16x8-signoff.md) records the baseline closure changes and final measurements.
+
+| 6 December walkthrough path | Contents |
+| --- | --- |
+| `pnr/runs/route_20261206_02/` | `resize_15.tcl`, the new driver-capacitance report, `fifo_eco.enc.dat/` and `reports/eco_verification.txt` |
+| `pv/runs/pv_routed_20261206_01/` | `fill_stream_15.tcl`, `assura_15.tcl`, `postfill_sta_15.tcl`, GDSII and Verilog, `reports/physical_verification.txt`, and final SPEFs and SDFs in `work/timing/outputs/` |
+| `dft/runs/atpg_routed_20261206_01/` | `atpg_16.do`, `xcelium_16.tcl` with escaped-net normalization, pattern sidecars, STIL, and `reports/simulation_verification.txt` |
+| `release/fifo16x8_m2_20261206_01/` | Final `fifo16x8_m2.gds`, Verilog and CDL, SPEFs and SDFs, STIL, reports and `SHA256SUMS` |
 
 ## Local workspace and GitHub
 

@@ -1344,3 +1344,184 @@ RESULT: Placement and fresh restore exited 0. At 12:16:12 IST, all
         missing antenna data in the ANTENNA macro and an unset
         extraction process node. All 26 checkpoint hashes passed.
         The checkpoint is ready for Step 11 CTS.
+
+**********************
+TIMESTAMP: 2026-12-06 14:52 IST
+ACTION: Built the clock tree and checked post-CTS timing.
+STAGE: Steps 11 and 12, Innovus CTS and fresh restore
+RUN_ID: cts_20261206_01
+UPSTREAM_RUN_ID: place_20261206_01
+SERVER_LOCATION: pnr/runs/cts_20261206_01/
+TOOL_VERSION: Innovus 20.14-s095_1
+SOURCE: All 26 staged placement checkpoint files passed the input
+        manifest. The reviewed cts_11_12.tcl SHA-256 is
+        6dd6c2f5b4f39c9dd7ab634a82253a92b0f0d6405f382656561b3d15e6d2212b.
+COMMAND: From work/, run Innovus with
+         ../inputs/pnr/scripts/cts_11_12.tcl and reopen with restore_cts.tcl.
+EVIDENCE: reports/cts_verification.txt, reports/skew_groups.rpt,
+          reports/{setup,hold,restore}/, outputs/fifo_cts.def,
+          db/fifo_cts.enc.dat/ and reports/OUTPUT_DB_SHA256SUMS.
+RESULT: At 14:55:20 IST, all 454 cells were placed. Two CLKBUFX12
+        additions drove 146 sinks with 4 ps skew and 85 to 90 ps
+        late insertion delay. Original and restored 20 ns setup
+        WNS was +16.873 ns and hold WNS was +0.057 ns. Both TNS
+        and violation counts were zero. Power and clock connectivity
+        passed. The 146 scan positions matched placement. Before
+        routing, there were 148 clock geometry and 4261 full geometry
+        markers. All 34 CTS checkpoint hashes passed.
+
+**********************
+TIMESTAMP: 2026-12-06 14:55 IST
+ACTION: Reran global and detailed routing from the verified CTS checkpoint.
+STAGE: Step 13, Innovus NanoRoute and fresh restore
+RUN_ID: route_20261206_01
+UPSTREAM_RUN_ID: cts_20261206_01
+SERVER_LOCATION: pnr/runs/route_20261206_01/
+TOOL_VERSION: Innovus 20.14-s095_1
+SOURCE: All 34 staged CTS database hashes passed. The reviewed
+        route_13.tcl SHA-256 is
+        208e651c2c7a7f881d7a12f998c4cbbc0edb13c6fceb265d87c95bbd5138ad91.
+COMMAND: From work/, run Innovus with
+         ../inputs/pnr/scripts/route_13.tcl and reopen with restore_route.tcl.
+EVIDENCE: reports/routing_verification.txt, clock DRC before and after
+          routing, reports/restore/, outputs/fifo_routed.def,
+          outputs/fifo16x8_m2_routed.v, and db/fifo_routed.enc.dat/.
+RESULT: At 14:56:47 IST, all 468 regular nets were detailed-routed.
+        Routing removed all 148 clock geometry markers. Full DRC
+        and signal and power connectivity passed after restore.
+        All 454 logic cells, 27 pins, 146 scan positions and the
+        functional timing mode matched. All 34 routed checkpoint
+        file hashes passed.
+
+**********************
+TIMESTAMP: 2026-12-06 14:56 IST
+ACTION: Extracted the routed interconnect and verified STA with a SPEF reload.
+STAGE: Step 14, Quantus extraction and post-route timing
+RUN_ID: extract_20261206_01
+UPSTREAM_RUN_ID: route_20261206_01
+SERVER_LOCATION: extraction/runs/extract_20261206_01/
+TOOL_VERSION: Innovus 20.14-s095_1 with TQuantus
+SOURCE: Verified routed checkpoint, GPDK090 QRC technology, typical,
+        slow and fast Liberty files, and the routed checkpoint latency
+        SDC. The reviewed extract_sta_14.tcl SHA-256 is
+        dc6b1d5bb7f42120ba63d308e3f0039ff5fde613ce3b45e4b62ac45e95088dbf.
+COMMAND: From work/, run Innovus with
+         ../inputs/extraction/scripts/extract_sta_14.tcl. Reopen and
+         reload with restore_spef.tcl.
+EVIDENCE: outputs/*.spef, reports/postroute_verification.txt, timing
+          summaries, reports/resize_plan.txt and db/fifo_extracted.enc.dat/.
+RESULT: At 14:59:03 IST, each SPEF covered 468 nets. Original and
+        restored worst setup and hold WNS were +15.426 ns and
+        +0.056 ns, with zero timing violations and TNS. Seven
+        real maximum-capacitance violations supplied the ECO plan.
+        Transition, fanout and length violation counts were zero.
+        All 42 extracted checkpoint file hashes passed.
+
+**********************
+TIMESTAMP: 2026-12-06 14:59 IST
+ACTION: Resized the seven drivers named in the new maximum-capacitance report.
+STAGE: Step 15, driver-sizing ECO and incremental routing
+RUN_ID: route_20261206_02
+UPSTREAM_RUN_ID: extract_20261206_01
+SERVER_LOCATION: pnr/runs/route_20261206_02/
+TOOL_VERSION: Innovus 20.14-s095_1
+SOURCE: Input manifest covers all 42 extracted checkpoint files,
+        the fresh capacitor-load report and resize plan. The
+        reviewed resize_15.tcl SHA-256 is
+        ea43d3a8482981cf466984eae2c43695b6a5e24656002ceeb133917db986cc64.
+COMMAND: Run ../inputs/pnr/scripts/resize_15.tcl in Innovus with
+         FIFO_RESIZE_PLAN from inputs/resize_plan.txt.
+EVIDENCE: reports/eco_verification.txt, outputs/fifo_eco.def,
+          outputs/fifo16x8_m2_eco.v, db/fifo_eco.enc.dat/ and manifests.
+RESULT: At 14:59:24 IST, two BUFX2 drivers had been replaced by
+        BUFX3 and five NOR2XL cells by NOR2X1. All 454 instance
+        pin connections and 146 scan positions were preserved.
+        Native DRC and signal and power connectivity passed.
+        All 34 ECO checkpoint file hashes passed.
+
+**********************
+TIMESTAMP: 2026-12-06 15:00 IST
+ACTION: Checked the filled GDSII and replayed final timing on the saved layout.
+STAGE: Step 15, filler placement, stream-out, Assura DRC/LVS/ERC and final STA
+RUN_ID: pv_routed_20261206_01
+UPSTREAM_RUN_ID: route_20261206_02
+SERVER_LOCATION: pv/runs/pv_routed_20261206_01/
+TOOL_VERSION: Innovus 20.14-s095_1 with TQuantus, Assura 4.1_USR6_HF11,
+              and v2cdl 20.11000-s024
+SOURCE: All 34 ECO checkpoint files and the GDS map, standard-cell
+        layout links, Assura decks and Tcl are staged under inputs/.
+        SHA-256 (fill_stream_15.tcl):
+        6d8badce61ee6ec4cf2c05f9d4ce563166ca9b144ebb85ea5e1105b8c5b6f7ba.
+        SHA-256 (assura_15.tcl):
+        63d5bd6239560debe7eabb1adecf5062b78ba062ad0cbbbc806c2c2056035855.
+        SHA-256 (postfill_sta_15.tcl):
+        1541ae7d37e605653e8124eedee15f7b110b0739f6af88eb9b0097306b2130a2.
+COMMAND: Run fill_stream_15.tcl in Innovus, assura_15.tcl with
+         tclsh, and postfill_sta_15.tcl in Innovus from work/timing/.
+         Reopen the filled database with work/restore_filled.tcl.
+EVIDENCE: outputs/fifo16x8_m2.gds, work/drc/, work/cdl/, work/lvs_erc/,
+          work/timing/outputs/, reports/physical_verification.txt,
+          reports/restore/ and db/fifo_filled.enc.dat/.
+RESULT: At 15:04:02 IST, the saved layout matched the GDSII's 454
+        logic references, 828 row fillers and 27 pin labels. The
+        independent audit handled Tcl quoting of instance names and
+        counted the streamed via references separately. Assura DRC
+        had zero findings, LVS matched and all seven ERC checks
+        passed on nets and devices. Setup WNS was +15.613 ns slow
+        and +16.951 ns typical. Hold WNS was +0.087 ns fast and
+        +0.056 ns typical. All timing and electrical violation
+        counts were zero and SPEF reload reproduced the values.
+        The 586 unconstrained endpoint entries across the two
+        functional setup views were scan pins. All 41 filled
+        checkpoint hashes passed.
+
+**********************
+TIMESTAMP: 2026-12-06 15:04 IST
+ACTION: Generated final stuck-at patterns and simulated the final FIFO.
+STAGE: Step 16, Tessent ATPG and Xcelium functional and scan verification
+RUN_ID: atpg_routed_20261206_01
+UPSTREAM_RUN_ID: pv_routed_20261206_01
+SERVER_LOCATION: dft/runs/atpg_routed_20261206_01/
+TOOL_VERSION: Tessent 2022.4 and Xcelium 20.09-s012
+SOURCE: Byte-matched final netlist and typical post-fill SDF,
+        verified MDT and test procedure, and the archived functional
+        verification testbench copy. Inputs are in inputs/SHA256SUMS.
+        SHA-256 (atpg_16.do):
+        07bdee124a4ba882174edf0239f0dd2495dcdd6dbc5c06a48a65ce0b83c6c0aa.
+        SHA-256 (corrected xcelium_16.tcl):
+        d790793209367aa22a25eac2318289fd8e1a80dbb9f3c35645775119cf8cf218.
+COMMAND: From work/, run the do-file in Tessent Shell. Then run
+         xcelium_16.tcl with tclsh in the Cadence environment.
+EVIDENCE: reports/atpg_statistics.rpt, reports/scan_cells.rpt,
+          reports/simulation_verification.txt, outputs/*.stil,
+          and Xcelium logs in work/{scan,serial,parallel}/.
+RESULT: Tessent exited 0 and reported 100.00% test and fault coverage
+        over 4268 stuck-at faults and 85 test patterns. The first
+        simulation precheck stopped before Xcelium on whitespace
+        in an escaped Verilog net. The corrected staged Tcl normalized
+        that whitespace and traced all 146 scan positions. The
+        original Tcl, manifest and precheck log are archived in work/.
+        At 15:05:42 IST, both pattern simulations passed with zero
+        mismatches. Functional GLS passed at 1880 ns with all 1352
+        path delays and 2482 timing checks annotated. There were
+        zero SDF errors and 156 negative-limit split-check warnings.
+
+**********************
+TIMESTAMP: 2026-12-06 15:05 IST
+ACTION: Created and independently reread the verified GDSII package.
+STAGE: Step 17, walkthrough release
+RUN_ID: fifo16x8_m2_20261206_01
+UPSTREAM_RUN_ID: pv_routed_20261206_01, atpg_routed_20261206_01
+SERVER_LOCATION: release/fifo16x8_m2_20261206_01/
+TOOL_VERSION: Tcl 8.5.13 and GNU sha256sum
+SOURCE: The checked GDSII, final Verilog and CDL, post-fill SPEFs
+        and SDFs, STIL and verification reports. The reviewed
+        release_17.tcl SHA-256 is
+        946b757cfb29fdf3919e7c6c8490bf4239ed12da350c8242357c792f820fe645.
+COMMAND: Run release_17.tcl with the physical verification run, final
+         ATPG run, and new release directory. Verify SHA256SUMS again
+         from the completed package.
+EVIDENCE: fifo16x8_m2.gds, netlists/, timing/, atpg/, reports/, SHA256SUMS.
+RESULT: All 21 package file hashes matched. The release was verified
+        at 15:05:42 IST. GDSII byte count 824658 and SHA-256
+        5aaf3f845f950ca4464060d9924a305cabe0a236bd5cbff85ec6905c8a8181d5.

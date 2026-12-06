@@ -5,10 +5,10 @@ Active design       fifo16x8_m2, single-clock 16x8 synchronous FIFO
 Parameters          aw=4, dw=8
 Clock and reset     clk, active-low asynchronous rst_n
 Target libraries    Cadence gsclib090 / gpdk090, typical at 1.0 V and 25 C
-Current milestone   Released the verified 20 ns FIFO GDSII and reports.
+Current milestone   Released the verified 6 December 20 ns FIFO GDSII and reports.
 Release result      Zero DRC and ERC findings, LVS match, setup WNS +15.613 ns, hold WNS +0.056 ns.
-Latest server work  Verified the walkthrough rerun through Step 10 at 12:16 IST on 2026-12-06.
-Snapshot basis      Checked the signal pins, power grid, placed DEF and Verilog, timing, and saved databases over SSH.
+Latest server work  Verified the walkthrough rerun through Step 17 at 15:05 IST on 2026-12-06.
+Snapshot basis      Checked the saved CTS, route, extracted and filled databases, final timing and simulations, and release hashes over SSH.
 
 Interim report
 --------------
@@ -298,6 +298,34 @@ Steps 9 and 10 walkthrough rerun
   See reports/placement_verification.txt and reports/OUTPUT_DB_SHA256SUMS
   in the placement run. All 26 saved checkpoint hashes passed.
 
+Steps 11 to 17 walkthrough rerun
+--------------------------------
+- CTS in pnr/runs/cts_20261206_01/ added two CLKBUFX12 buffers. The
+  restored tree reaches 146 sinks with 4 ps skew and 85 to 90 ps late
+  insertion delay. At 20 ns, post-CTS setup WNS was +16.873 ns and
+  hold WNS was +0.057 ns, with zero timing violations.
+- pnr/runs/route_20261206_01/ routed all 468 regular nets and cleared
+  148 clock geometry markers. Extraction in extract_20261206_01
+  reproduced +15.426 ns setup and +0.056 ns hold in a fresh SPEF reload.
+  The extracted load report identified seven max-capacitance violations.
+- pnr/runs/route_20261206_02/ resized those seven drivers. The 454 logic
+  connections and the 146-flop scan order matched the routed baseline.
+- pv/runs/pv_routed_20261206_01/ reopened with 454 logic instances and
+  828 row fillers. The GDSII has all 27 top-level pin labels. Assura
+  DRC and ERC had zero findings and LVS matched. Fresh SPEF reload
+  verified +15.613 ns setup and +0.056 ns hold WNS with zero timing
+  and electrical violations. Only scan pins were unconstrained
+  in the two functional setup views.
+- dft/runs/atpg_routed_20261206_01/ achieved 100.00% modeled stuck-at
+  fault coverage over 4268 faults and 85 patterns. The final 146-flop
+  trace matches Tessent. Serial and parallel playback passed. Functional
+  GLS passed at 1880 ns with full SDF annotation, zero annotation
+  errors, and 156 negative-limit warnings on split timing checks.
+- release/fifo16x8_m2_20261206_01/ contains the verified GDSII, netlists,
+  three SPEFs, two SDFs, STIL and signoff evidence. All 21 package
+  checksums passed at 15:05:42 IST. The 824658-byte GDSII SHA-256 is
+  5aaf3f845f950ca4464060d9924a305cabe0a236bd5cbff85ec6905c8a8181d5.
+
 Clock tree synthesis and timing trials
 --------------------------------------
 - cts_20261203_02 reopened with 454 placed instances. CCOpt-CTS used two
@@ -389,11 +417,11 @@ reports, and logs for later PC and GitHub reconciliation.
 
 Next action
 -----------
-Step 11 CTS starts from db/fifo_placed.enc.dat in
-pnr/runs/place_20261206_01/.
+The 6 December walkthrough is complete through Step 17. Its package and
+reports are in release/fifo16x8_m2_20261206_01/.
 
-Use reports/fifo16x8-signoff.md and the reports in the verified server
-release when assembling the project report.
+Use the run entries in logs.txt to trace the current release evidence.
+reports/fifo16x8-signoff.md records the 3 December baseline.
 
 Interim report draft
 --------------------
