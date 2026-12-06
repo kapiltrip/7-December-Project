@@ -450,7 +450,7 @@ cells placed and passed 26 checkpoint hashes.
 | `pnr/runs/cts_compare_20261203_01/db/fifo_hold_trial.enc.dat/` | 600-cell hold repair trial checkpoint |
 | `pnr/runs/cts_compare_20261203_03/inputs/` | Compensated 20 ns and 3 ns SDCs and the staged [cts_timing_trial.tcl](pnr/scripts/cts_timing_trial.tcl) |
 | `pnr/runs/cts_compare_20261203_03/reports/` | `cts_timing_comparison.txt` and controlled period comparison |
-| `pnr/runs/cts_20261206_01/` | Steps 11 and 12. Staged `cts_11_12.tcl`, `db/fifo_cts.enc.dat/`, and `reports/cts_verification.txt` with the restored timing and clock checks |
+| `pnr/runs/cts_20261206_01/` | Steps 11 and 12. Staged [cts_11_12.tcl](pnr/scripts/cts_11_12.tcl), `db/fifo_cts.enc.dat/`, and `reports/cts_verification.txt` with the restored timing and clock checks |
 
 ## Routing and extraction
 
@@ -464,8 +464,8 @@ cells placed and passed 26 checkpoint hashes.
 | `extraction/runs/extract_20261203_01/outputs/` | `fifo16x8_m2_typical.spef`, `fifo16x8_m2_slow.spef` and `fifo16x8_m2_fast.spef` |
 | `extraction/runs/extract_20261203_01/reports/` | `postroute_verification.txt`, extracted setup and hold, and fresh SPEF restore results |
 | `extraction/runs/extract_20261203_01/db/fifo_extracted.enc.dat/` | Saved post-route views for timing with reloaded SPEFs |
-| `pnr/runs/route_20261206_01/` | Step 13. `route_13.tcl`, `fifo_routed.enc.dat/`, routed DEF and Verilog, and `reports/routing_verification.txt` |
-| `extraction/runs/extract_20261206_01/` | Step 14. `extract_sta_14.tcl`, three SPEFs, `reports/postroute_verification.txt` and `reports/resize_plan.txt` |
+| `pnr/runs/route_20261206_01/` | Step 13. Staged [route_13.tcl](pnr/scripts/route_13.tcl), `fifo_routed.enc.dat/`, routed DEF and Verilog, and `reports/routing_verification.txt` |
+| `extraction/runs/extract_20261206_01/` | Step 14. Staged [extract_sta_14.tcl](extraction/scripts/extract_sta_14.tcl), three SPEFs, `reports/postroute_verification.txt` and `reports/resize_plan.txt` |
 
 ## Physical verification and release
 
@@ -482,10 +482,10 @@ The [3 December signoff report](reports/fifo16x8-signoff.md) records the baselin
 
 | 6 December walkthrough path | Contents |
 | --- | --- |
-| `pnr/runs/route_20261206_02/` | `resize_15.tcl`, the new driver-capacitance report, `fifo_eco.enc.dat/` and `reports/eco_verification.txt` |
-| `pv/runs/pv_routed_20261206_01/` | `fill_stream_15.tcl`, `assura_15.tcl`, `postfill_sta_15.tcl`, GDSII and Verilog, `reports/physical_verification.txt`, and final SPEFs and SDFs in `work/timing/outputs/` |
-| `dft/runs/atpg_routed_20261206_01/` | `atpg_16.do`, `xcelium_16.tcl` with escaped-net normalization, pattern sidecars, STIL, and `reports/simulation_verification.txt` |
-| `release/fifo16x8_m2_20261206_01/` | Final `fifo16x8_m2.gds`, Verilog and CDL, SPEFs and SDFs, STIL, reports and `SHA256SUMS` |
+| `pnr/runs/route_20261206_02/` | Staged [resize_15.tcl](pnr/scripts/resize_15.tcl), the new driver-capacitance report, `fifo_eco.enc.dat/` and `reports/eco_verification.txt` |
+| `pv/runs/pv_routed_20261206_01/` | Staged [fill_stream_15.tcl](pv/scripts/fill_stream_15.tcl), [assura_15.tcl](pv/scripts/assura_15.tcl), [postfill_sta_15.tcl](pv/scripts/postfill_sta_15.tcl), GDSII and Verilog, `reports/physical_verification.txt`, and final SPEFs and SDFs in `work/timing/outputs/` |
+| `dft/runs/atpg_routed_20261206_01/` | Staged [atpg_16.do](dft/scripts/atpg_16.do), [xcelium_16.tcl](sim/scripts/xcelium_16.tcl) with escaped-net normalization, pattern sidecars, STIL, and `reports/simulation_verification.txt` |
+| `release/fifo16x8_m2_20261206_01/` | Built with [release_17.tcl](release/scripts/release_17.tcl); final `fifo16x8_m2.gds`, Verilog and CDL, SPEFs and SDFs, STIL, reports and `SHA256SUMS` |
 
 ## Local workspace and GitHub
 
