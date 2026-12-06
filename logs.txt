@@ -1255,3 +1255,92 @@ RESULT: Floorplan and fresh restore exited 0. At 11:58:35 IST, the verified
         All 448 cells restored unplaced. The 20 ns func_typ view, scan_en=0
         and 146-member scan order match Step 7. All 23 checkpoint file
         hashes passed. The checkpoint is ready for Step 9 pin assignment.
+
+**********************
+TIMESTAMP: 2026-12-06 12:05 IST
+ACTION: Reran signal pin assignment from the verified Step 8 floorplan.
+STAGE: Step 9a Innovus pin assignment and fresh restore
+RUN_ID: chip_plan_20261206_01
+UPSTREAM_RUN_ID: floorplan_20261206_01
+SERVER_LOCATION: pnr/runs/chip_plan_20261206_01/
+TOOL_VERSION: Innovus 20.14-s095_1
+SOURCE: All 23 floorplan checkpoint hashes passed. The staged
+        pnr/scripts/pin_assignment.tcl matches the archived 3 December
+        run and the reviewed local Tcl.
+        SHA-256: 4b9c54a21e959cf56860563ddd55d8062b3f8c107b36aa61300dbbb2083fe70c.
+COMMAND: From work/, source ~/cshrc_cad in csh and run innovus -no_gui
+         -files ../inputs/pnr/scripts/pin_assignment.tcl -log pins.
+         Reopen the pin checkpoint with work/restore_pins.tcl.
+EVIDENCE: outputs/fifo_pins.def, reports/pin_checks.rpt,
+          reports/restored_pin_checks.rpt, reports/pin_verification.txt,
+          inputs/PIN_DB_SHA256SUMS, and db/fifo_pins.enc.dat/.
+RESULT: Pin assignment and fresh restore exited 0. At 12:09:11 IST
+        the 25 fixed pins passed all checks. Metal3 carries 9 left
+        and 11 right pins. Metal2 carries 2 top and 3 bottom pins.
+        The 0.14 x 0.60 um pins follow the track grid at 2.90 um
+        spacing. The restore kept all 448 cells unplaced and preserved
+        the 146-flop scan order. All 23 pin checkpoint hashes passed.
+
+**********************
+TIMESTAMP: 2026-12-06 12:09 IST
+ACTION: Reran power planning from the verified pin checkpoint.
+STAGE: Step 9b Innovus power grid and fresh restore
+RUN_ID: chip_plan_20261206_01
+UPSTREAM_RUN_ID: chip_plan_20261206_01 (pin checkpoint), floorplan_20261206_01
+SERVER_LOCATION: pnr/runs/chip_plan_20261206_01/
+TOOL_VERSION: Innovus 20.14-s095_1
+SOURCE: The pin checkpoint passed all 23 hashes. The staged
+        pnr/scripts/power_grid.tcl matches the archived 3 December
+        run and the reviewed local Tcl.
+        SHA-256: 24078c60f43c00e4f2b6d9778cad2f61a4ab14146d98850338120a0944422678.
+COMMAND: From work/, source ~/cshrc_cad in csh and run innovus -no_gui
+         -files ../inputs/pnr/scripts/power_grid.tcl -log power_grid.
+         Reopen the chip plan with work/restore_chip_plan.tcl.
+EVIDENCE: outputs/fifo_chip_plan.def, reports/chip_plan_verification.txt,
+          initial and restored pg_connectivity.rpt and pg_drc.rpt,
+          reports/OUTPUT_DB_SHA256SUMS, and db/fifo_chip_plan.enc.dat/.
+RESULT: Power planning and fresh restore exited 0. At 12:10:54 IST,
+        VDD and VSS each had a 1.0 um ring on Metal4 and Metal5, with a
+        supply pin on the top Metal5 segment. The 38 Metal1 followpin
+        rails are 0.36 um wide, 19 per net. Special-net connectivity
+        and DRC passed before and after restore. All 25 signal pins,
+        146 scan members, 448 unplaced cells, and 20 ns func_typ with
+        scan_en=0 were preserved. All 25 chip plan hashes passed.
+
+**********************
+TIMESTAMP: 2026-12-06 12:10 IST
+ACTION: Reran pre-CTS placement from the verified chip plan.
+STAGE: Step 10 Innovus placement, pre-CTS setup, scan trace, and fresh restore
+RUN_ID: place_20261206_01
+UPSTREAM_RUN_ID: chip_plan_20261206_01
+SERVER_LOCATION: pnr/runs/place_20261206_01/
+TOOL_VERSION: Innovus 20.14-s095_1
+SOURCE: All 25 hashes for the staged chip plan copy passed. The
+        pnr/scripts/placement.tcl copy matches the archived 3 December
+        run and the reviewed local Tcl. The Step 7 ATPG-tested netlist
+        and translated LEF passed the import input manifest check.
+        SHA-256 (Tcl): 3e914f43b6636233d1a710e5ac29bdbe7c2f100b14ff915ffe23c6537a01ff51.
+COMMAND: From work/, source ~/cshrc_cad in csh and run innovus -no_gui
+         -files ../inputs/pnr/scripts/placement.tcl -log placement.
+         Reopen the placed checkpoint with work/restore_placement.tcl.
+EVIDENCE: outputs/fifo_placed.def, outputs/fifo16x8_m2_placed.v,
+          reports/placement_verification.txt, reports/placement_checks.rpt,
+          reports/timing/fifo_placed.summary.gz, reports/congestion_overflow.rpt,
+          reports/restored_placed.def, restored clocks and power checks,
+          reports/OUTPUT_DB_SHA256SUMS, and db/fifo_placed.enc.dat/.
+RESULT: Placement and fresh restore exited 0. At 12:16:12 IST, all
+        452 cells were legal across 37 rows with no overlaps. Placement
+        added two BUFX2 buffers each on rst_n and scan_en. The 25 signal
+        and two supply pins and the VDD/VSS rings and rails matched the
+        chip plan. Special-net connectivity and DRC passed both checks.
+        At 20 ns func_typ and scan_en=0, estimated pre-CTS setup WNS
+        was +16.868 ns and TNS 0.000 ns across 302 timed setup paths,
+        with zero violations and zero reported DRVs. The density was
+        55.104% and routing overflow 0.00% in both directions.
+        The placed Verilog, exported DEF, and restored DEF traced the
+        same 146 scan flops, from mem_reg[7][5] to wr_ptr_reg[4].
+        The order differs from the ATPG netlist at 143 positions.
+        Native logs retain LEF/Liberty and RC warnings, including
+        missing antenna data in the ANTENNA macro and an unset
+        extraction process node. All 26 checkpoint hashes passed.
+        The checkpoint is ready for Step 11 CTS.

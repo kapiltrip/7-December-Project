@@ -7,8 +7,8 @@ Clock and reset     clk, active-low asynchronous rst_n
 Target libraries    Cadence gsclib090 / gpdk090, typical at 1.0 V and 25 C
 Current milestone   Released the verified 20 ns FIFO GDSII and reports.
 Release result      Zero DRC and ERC findings, LVS match, setup WNS +15.613 ns, hold WNS +0.056 ns.
-Latest server work  Verified the Step 8 floorplan rerun and fresh restore at 11:58 IST on 2026-12-06.
-Snapshot basis      Checked the new DEF, scan order and saved floorplan on the college server.
+Latest server work  Verified the walkthrough rerun through Step 10 at 12:16 IST on 2026-12-06.
+Snapshot basis      Checked the signal pins, power grid, placed DEF and Verilog, timing, and saved databases over SSH.
 
 Interim report
 --------------
@@ -251,8 +251,8 @@ Step 8 floorplan rerun
   grid check. The native report retains three placement/user-grid flags.
 - The restore preserved the 20 ns func_typ view with scan_en=0 and
   all 146 ordered scan members. See reports/floorplan_verification.txt
-  and reports/OUTPUT_DB_SHA256SUMS. The new db/fifo_floorplan.enc.dat/
-  is ready for Step 9 pin assignment.
+  and reports/OUTPUT_DB_SHA256SUMS. Step 9 used the new
+  db/fifo_floorplan.enc.dat/ for signal pin assignment.
 
 Signal pins and power grid
 --------------------------
@@ -279,6 +279,24 @@ Pre-CTS placement
   wr_ptr_reg[4]. There are 143 positions that differ from the ATPG baseline.
   reports/placement_verification.txt records both orders and the physical
   checks. Use the placed order when remapping and validating serial patterns.
+
+Steps 9 and 10 walkthrough rerun
+--------------------------------
+- pnr/runs/chip_plan_20261206_01/ restored the Step 8 floorplan and fixed
+  25 signal pins. The 20 pins on the left/right use Metal3 and the five
+  on the top/bottom use Metal2. The VDD and VSS rings use Metal4/Metal5,
+  with two Metal5 supply pins and 38 Metal1 followpin rails. Native
+  special-net connectivity and geometry checks passed after fresh restore.
+- pnr/runs/place_20261206_01/ restored the chip plan. All 452 cells were
+  legally placed, with two BUFX2 additions on each of rst_n and scan_en.
+  The 20 ns func_typ pre-CTS result is +16.868 ns setup WNS, 0.000 ns TNS,
+  zero setup violations, 55.104% density, and zero routing overflow.
+- The placed Verilog and both DEF exports agree on the single 146-flop
+  chain. It starts at mem_reg[7][5] and ends at wr_ptr_reg[4], with 143
+  positions changed from the ATPG order. The fresh restore preserved
+  cell placement, pins, power geometry, and the functional timing view.
+  See reports/placement_verification.txt and reports/OUTPUT_DB_SHA256SUMS
+  in the placement run. All 26 saved checkpoint hashes passed.
 
 Clock tree synthesis and timing trials
 --------------------------------------
@@ -371,8 +389,8 @@ reports, and logs for later PC and GitHub reconciliation.
 
 Next action
 -----------
-Step 9 pin assignment starts from db/fifo_floorplan.enc.dat in
-pnr/runs/floorplan_20261206_01/.
+Step 11 CTS starts from db/fifo_placed.enc.dat in
+pnr/runs/place_20261206_01/.
 
 Use reports/fifo16x8-signoff.md and the reports in the verified server
 release when assembling the project report.

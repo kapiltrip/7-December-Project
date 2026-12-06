@@ -4,7 +4,7 @@
 
 ## College server
 
-**Latest recorded state.** The Step 8 floorplan rerun and fresh restore were verified over SSH at 11:58 IST on 6 December 2026. The 20 ns FIFO release and its checksums were verified at 10:43 IST on 3 December 2026. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
+**Latest recorded state.** The walkthrough rerun through Step 10 was verified over SSH at 12:16 IST on 6 December 2026. The 20 ns FIFO release and its checksums were verified at 10:43 IST on 3 December 2026. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
 
 ```text
 rtlKGD/
@@ -63,6 +63,12 @@ rtlKGD/
 │   │   │   ├── outputs/                Pin-only and chip plan DEFs
 │   │   │   ├── reports/                Pin coordinates and power-grid checks
 │   │   │   └── work/                   Pin assignment and power planning logs
+│   │   ├── chip_plan_20261206_01/
+│   │   │   ├── db/                     Verified pin and chip plan checkpoints
+│   │   │   ├── inputs/                 Step 8 checkpoint copy, Tcl and checksums
+│   │   │   ├── outputs/                Pin and power-grid DEFs
+│   │   │   ├── reports/                Pin legality, power checks and checkpoint hashes
+│   │   │   └── work/                   Innovus and fresh restore logs
 │   │   ├── cts_20261203_01/             Automatic driver selection failed
 │   │   ├── cts_20261203_02/
 │   │   │   ├── db/                     Reopened 20 ns CTS checkpoint
@@ -102,6 +108,12 @@ rtlKGD/
 │   │   │   ├── outputs/                Placed DEF and Verilog
 │   │   │   ├── reports/                Pre-CTS timing, congestion, power, and scan order
 │   │   │   └── work/                   Placement and fresh restore logs
+│   │   ├── place_20261206_01/
+│   │   │   ├── db/                     Verified Step 10 checkpoint for CTS
+│   │   │   ├── inputs/                 Chip plan checkpoint copy, Tcl and checksums
+│   │   │   ├── outputs/                Placed DEF and Verilog with reordered scan chain
+│   │   │   ├── reports/                Pre-CTS timing, placement, scan and power checks
+│   │   │   └── work/                   Innovus logs and fresh restore checks
 │   │   ├── pnr_preflight_20261202_01/
 │   │   │   └── work/
 │   │   ├── route_20261203_01/
@@ -260,6 +272,8 @@ rtlKGD/
 | Walkthrough Step 8 | `floorplan_20261206_01` restored the 5 December import and reproduced the core dimensions and row utilization. Fresh restore preserved the 20 ns functional view and the 146-member scan order. |
 | Chip planning | `chip_plan_20261203_01` has 25 legal signal pins, two supply pins, and 38 `Metal1` rail connections. Power geometry and connectivity passed |
 | Placement | `place_20261203_01` reopened with 452 legal placed cells, zero routing overflow, and +16.868 ns pre-CTS setup slack. One 146-flop scan chain was traced in its new order |
+| Walkthrough Step 9 | `chip_plan_20261206_01` restored all 25 fixed signal pins. Both supply rings and all 38 row rails passed native special-net connectivity and DRC. |
+| Walkthrough Step 10 | `place_20261206_01` reopened with all 452 cells placed. Pre-CTS setup at 20 ns reported +16.868 ns WNS and zero violations. The placed netlist and DEF agree on the reordered 146-flop chain. |
 | CTS | `cts_20261203_02` reopened with 454 placed cells and all 146 clock sinks. Setup and hold passed at 20 ns. The clock geometry check reported 148 markers |
 | Timing trials | The 3 ns trial had 55 setup violations. The 20 ns hold guardband trial went from 195 hold violations to zero after adding 146 delay cells and buffers |
 | Routing | `route_20261203_01` routed all 468 regular nets, cleared the CTS clock geometry findings, and passed native geometry and connectivity after restore |
@@ -381,8 +395,8 @@ The verified run is `pnr/runs/floorplan_20261203_01/`. It uses the saved Innovus
 
 The Step 8 rerun `pnr/runs/floorplan_20261206_01/` uses the verified
 5 December import. The 6 December fresh restore reported a 101.50 × 96.57 µm
-core, 54.9189% utilization and all 448 cells unplaced. The new floorplan is
-ready for signal pin assignment. [logs.txt](logs.txt)
+core, 54.9189% utilization and all 448 cells unplaced. Step 9 used this
+checkpoint for signal pin assignment. [logs.txt](logs.txt)
 
 | Run path | Contents |
 | --- | --- |
@@ -403,6 +417,20 @@ ready for signal pin assignment. [logs.txt](logs.txt)
 | `pnr/runs/place_20261203_01/outputs/` | `fifo_placed.def` and `fifo16x8_m2_placed.v` |
 | `pnr/runs/place_20261203_01/reports/` | Pre-CTS timing reports, power checks, and `placement_verification.txt` with the scan order comparison |
 | `pnr/runs/place_20261203_01/db/fifo_placed.enc.dat/` | Verified checkpoint for CTS |
+
+The 6 December runs use the verified Step 8 floorplan and rerun the
+reviewed Tcl scripts. The saved pre-CTS database reopened with all 452
+cells placed and passed 26 checkpoint hashes.
+
+| Server path | Contents |
+| --- | --- |
+| `pnr/runs/chip_plan_20261206_01/inputs/pnr/scripts/` | Staged [pin_assignment.tcl](pnr/scripts/pin_assignment.tcl) and [power_grid.tcl](pnr/scripts/power_grid.tcl) |
+| `pnr/runs/chip_plan_20261206_01/db/` | Step 9a `fifo_pins.enc.dat/` and Step 9b `fifo_chip_plan.enc.dat/` |
+| `pnr/runs/chip_plan_20261206_01/reports/` | `pin_verification.txt`, `chip_plan_verification.txt`, and checkpoint hashes |
+| `pnr/runs/place_20261206_01/inputs/pnr/scripts/placement.tcl` | Staged [placement.tcl](pnr/scripts/placement.tcl) |
+| `pnr/runs/place_20261206_01/outputs/` | `fifo_placed.def` and `fifo16x8_m2_placed.v` |
+| `pnr/runs/place_20261206_01/reports/` | `placement_verification.txt`, `restored_placed.def`, pre-CTS timing, congestion, power, and checkpoint checks |
+| `pnr/runs/place_20261206_01/db/fifo_placed.enc.dat/` | Verified Step 10 checkpoint for CTS |
 
 ## Clock tree and timing trials
 
