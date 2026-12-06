@@ -1224,3 +1224,34 @@ RESULT: Import and fresh restore exited 0. 448 cells, 27 masters, and 25 signal
         matches Tessent, Genus, the imported DEF, and the restored DB.
         All 448 cells were unplaced after restore. The log preserves the
         kit's LEF, supply-pin, and RC warnings.
+
+**********************
+TIMESTAMP: 2026-12-06 11:54 IST
+ACTION: Reran floorplanning from the verified 5 December import.
+STAGE: Step 8 Innovus floorplanning and fresh restore
+RUN_ID: floorplan_20261206_01
+UPSTREAM_RUN_ID: innovus_import_20261205_01
+SERVER_LOCATION: pnr/runs/floorplan_20261206_01/
+TOOL_VERSION: Innovus 20.14-s095_1
+SOURCE: The Step 7 input manifest passed. The copied import database
+        matched all 23 hashes in inputs/UPSTREAM_DB_SHA256SUMS.
+        The staged Tcl matches the archived 3 December copy and the
+        reviewed local pnr/scripts/floorplan.tcl.
+        SHA-256: 510878ade8d7dbd2791fee541a039aa932e14c4a565f040b6784f59b7c2f95a0.
+COMMAND: From work/, source ~/cshrc_cad in csh and run innovus -no_gui
+         -files ../inputs/pnr/scripts/floorplan.tcl -log floorplan.
+         Reopen in a fresh Innovus session with work/restore_floorplan.tcl.
+EVIDENCE: outputs/fifo_floorplan.def, reports/floorplan_checks.rpt,
+          reports/floorplan_verification.txt, restored DEF and timing reports,
+          reports/OUTPUT_DB_SHA256SUMS and db/fifo_floorplan.enc.dat/.
+RESULT: Floorplan and fresh restore exited 0. At 11:58:35 IST, the verified
+        core measured 101.50 x 96.57 um and the die 113.68 x 108.75 um.
+        All four margins measured 6.09 um. The 37 rows of 350 sites give
+        54.9189% utilization for 5383.0728 um^2 of cell footprints.
+        The physical rows and tracks align to the 0.005 um manufacturing grid.
+        The restore regenerated the DEF row names and record order while
+        preserving site, position, orientation and pitch. The native report
+        has zero off-grid tracks and retains three FALSE grid-setting flags.
+        All 448 cells restored unplaced. The 20 ns func_typ view, scan_en=0
+        and 146-member scan order match Step 7. All 23 checkpoint file
+        hashes passed. The checkpoint is ready for Step 9 pin assignment.

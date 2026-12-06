@@ -7,8 +7,8 @@ Clock and reset     clk, active-low asynchronous rst_n
 Target libraries    Cadence gsclib090 / gpdk090, typical at 1.0 V and 25 C
 Current milestone   Released the verified 20 ns FIFO GDSII and reports.
 Release result      Zero DRC and ERC findings, LVS match, setup WNS +15.613 ns, hold WNS +0.056 ns.
-Latest server work  Verified DFT, ATPG, and the unplaced Innovus restore at 19:48 IST on 2026-12-05.
-Snapshot basis      Release integrity verified live at 10:43 IST on 2026-12-03
+Latest server work  Verified the Step 8 floorplan rerun and fresh restore at 11:58 IST on 2026-12-06.
+Snapshot basis      Checked the new DEF, scan order and saved floorplan on the college server.
 
 Interim report
 --------------
@@ -240,6 +240,20 @@ First Innovus floorplan
   matches the import. See reports/floorplan_verification.txt for the grid
   checks and placement/user-grid flags. The local script is pnr/scripts/floorplan.tcl.
 
+Step 8 floorplan rerun
+----------------------
+- pnr/runs/floorplan_20261206_01/ used the verified 5 December Step 7
+  checkpoint and the archived floorplan Tcl. Both the floorplan and its
+  fresh restore exited 0. All 448 cells remained unplaced.
+- The core is 101.50 x 96.57 um and the die is 113.68 x 108.75 um.
+  Each margin measures 6.09 um. The 37 rows of 350 gsclib090site sites
+  give 54.9189% utilization. The exported rows and tracks passed the
+  grid check. The native report retains three placement/user-grid flags.
+- The restore preserved the 20 ns func_typ view with scan_en=0 and
+  all 146 ordered scan members. See reports/floorplan_verification.txt
+  and reports/OUTPUT_DB_SHA256SUMS. The new db/fifo_floorplan.enc.dat/
+  is ready for Step 9 pin assignment.
+
 Signal pins and power grid
 --------------------------
 - pnr/runs/chip_plan_20261203_01/ saved db/fifo_pins.enc.dat after fixing all
@@ -357,6 +371,9 @@ reports, and logs for later PC and GitHub reconciliation.
 
 Next action
 -----------
+Step 9 pin assignment starts from db/fifo_floorplan.enc.dat in
+pnr/runs/floorplan_20261206_01/.
+
 Use reports/fifo16x8-signoff.md and the reports in the verified server
 release when assembling the project report.
 

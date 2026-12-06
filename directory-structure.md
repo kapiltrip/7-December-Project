@@ -4,7 +4,7 @@
 
 ## College server
 
-**Latest recorded state.** The DFT, ATPG, and fresh unplaced Innovus restore were verified over SSH at 19:48 IST on 5 December 2026. The 20 ns FIFO release and its checksums were verified at 10:43 IST on 3 December 2026. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
+**Latest recorded state.** The Step 8 floorplan rerun and fresh restore were verified over SSH at 11:58 IST on 6 December 2026. The 20 ns FIFO release and its checksums were verified at 10:43 IST on 3 December 2026. Paths are relative to `rtlKGD/`. [logs.txt](logs.txt)
 
 ```text
 rtlKGD/
@@ -79,6 +79,12 @@ rtlKGD/
 │   │   │   ├── outputs/                fifo_floorplan.def with core, die, and rows
 │   │   │   ├── reports/                Floorplan checks and verified geometry
 │   │   │   └── work/                   Floorplan and fresh restore logs
+│   │   ├── floorplan_20261206_01/
+│   │   │   ├── db/                     Verified Step 8 floorplan checkpoint
+│   │   │   ├── inputs/                 5 December import copy, Tcl and checksums
+│   │   │   ├── outputs/                Exported floorplan DEF
+│   │   │   ├── reports/                Geometry, scan order, restored timing view and checkpoint hashes
+│   │   │   └── work/                   Innovus and fresh restore logs, verification scripts
 │   │   ├── innovus_import_20261202_01/  Split LEF load failure and input archive
 │   │   ├── innovus_import_20261202_02/
 │   │   │   ├── db/                     fifo_import.enc and fifo_import.enc.dat/
@@ -251,6 +257,7 @@ rtlKGD/
 | Post-scan handoff | `scan_pnr_handoff_20261202_01` exported the 20 ns functional SDC with `scan_en=0` and a SCANDEF with one chain and 146 floating flops. The regenerated HDL and ordered scan trace match the ATPG input apart from the HDL timestamp comment |
 | Innovus import | `innovus_import_20261202_02` loaded 448 cells, a 20 ns functional view, and one 146-flop scan chain. The saved checkpoint reopened with every cell unplaced |
 | Floorplan | `floorplan_20261203_01` reopened with a 101.50 × 96.57 µm core, 37 rows, 54.92% row utilization, and all 448 cells unplaced |
+| Walkthrough Step 8 | `floorplan_20261206_01` restored the 5 December import and reproduced the core dimensions and row utilization. Fresh restore preserved the 20 ns functional view and the 146-member scan order. |
 | Chip planning | `chip_plan_20261203_01` has 25 legal signal pins, two supply pins, and 38 `Metal1` rail connections. Power geometry and connectivity passed |
 | Placement | `place_20261203_01` reopened with 452 legal placed cells, zero routing overflow, and +16.868 ns pre-CTS setup slack. One 146-flop scan chain was traced in its new order |
 | CTS | `cts_20261203_02` reopened with 454 placed cells and all 146 clock sinks. Setup and hold passed at 20 ns. The clock geometry check reported 148 markers |
@@ -371,6 +378,19 @@ The verified run is `pnr/runs/floorplan_20261203_01/`. It uses the saved Innovus
 | `outputs/fifo_floorplan.def` | Core and die boxes, rows, and tracks |
 | `reports/floorplan_checks.rpt` and `reports/floorplan_verification.txt` | Native checks, estimated and actual dimensions, and checkpoint comparison |
 | `db/fifo_floorplan.enc.dat/` | Saved floorplan checkpoint for `fifo16x8_m2` |
+
+The Step 8 rerun `pnr/runs/floorplan_20261206_01/` uses the verified
+5 December import. The 6 December fresh restore reported a 101.50 × 96.57 µm
+core, 54.9189% utilization and all 448 cells unplaced. The new floorplan is
+ready for signal pin assignment. [logs.txt](logs.txt)
+
+| Run path | Contents |
+| --- | --- |
+| `inputs/UPSTREAM_DB_SHA256SUMS` and `inputs/SHA256SUMS` | Verified import checkpoint copy and the reviewed [floorplan Tcl](pnr/scripts/floorplan.tcl) |
+| `outputs/fifo_floorplan.def` | Core, die, row sites and tracks |
+| `reports/floorplan_verification.txt` | Measured geometry, manufacturing-grid checks, clock and scan order |
+| `reports/OUTPUT_DB_SHA256SUMS` | Verified hashes for the 23 saved checkpoint files |
+| `db/fifo_floorplan.enc.dat/` | Saved Step 8 checkpoint for the Step 9 pin assignment |
 
 ## Chip plan and placement files
 
