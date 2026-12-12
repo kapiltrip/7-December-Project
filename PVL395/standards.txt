@@ -1,11 +1,12 @@
 PVL395 Interim Report Standards
 ===============================
 
-Read this file before each revision of RTL to GDSII Interim Report.docx.
+Read this file before each revision of interim/report.docx.
+All paths here are relative to PVL395/.
 
 Sources
 -------
-Use ../ReportsFormat/Template_PVL395 – Dissertation (Interim Report) .pdf
+Use templates/interim-report.pdf
 as the college standard. Page numbers below refer to the file's page order.
 The editable conversion at ../.local/report-date-qa/template-word-conversion.docx
 helps confirm typography. Take visible measurements from the original PDF
@@ -154,4 +155,4 @@ Checks before handing off each revision
    around page breaks, text wrapping, crop edges, table rows, captions and
    signature spacing. Keep figure labels with their numbers, measurements
    with their units and citations with their claims. Save the reviewed Word
-   report in ReportFiles.
+   report in interim/report.docx.

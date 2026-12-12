@@ -1,6 +1,6 @@
 # FIFO clock tree and timing comparison
 
-Innovus 20.14 built and reopened the clock tree for `fifo16x8_m2`. The functional timing view uses the 90 nm typical corner at 1.0 V and 25 °C, with `scan_en=0`. At 20 ns, the restored checkpoint had 454 placed cells and passed setup and hold. The placed design had 452 cells and +16.868 ns setup slack at the same target. [logs.txt](logs.txt)
+Innovus 20.14 built and reopened the clock tree for `fifo16x8_m2`. The functional timing view uses the 90 nm typical corner at 1.0 V and 25 °C, with `scan_en=0`. At 20 ns, the restored checkpoint had 454 placed cells and passed setup and hold. The placed design had 452 cells and +16.868 ns setup slack at the same target. [logs.txt](../docs/records/logs.txt)
 
 [Clock tree](#clock-tree) · [Timing comparisons](#timing-comparisons) · [Physical checks](#physical-checks) · [Run evidence](#run-evidence)
 
@@ -14,11 +14,11 @@ clk
 └─ CTS_ccl_a_buf_00006 (CLKBUFX12) → CTS_3 → 71 flop clock pins
 ```
 
-The clock tree reached all 146 flop clock pins. Skew was 4 ps, late insertion delay ranged from 85 to 90 ps, and maximum leaf slew was 72 ps against the 98 ps target reported by CCOpt. The exported netlist and the restored checkpoint both kept the placed order of the single 146-flop scan chain. [directory-structure.md](directory-structure.md#clock-tree-and-timing-trials)
+The clock tree reached all 146 flop clock pins. Skew was 4 ps, late insertion delay ranged from 85 to 90 ps, and maximum leaf slew was 72 ps against the 98 ps target reported by CCOpt. The exported netlist and the restored checkpoint both kept the placed order of the single 146-flop scan chain. [directory-structure.md](../docs/records/directory-structure.md#clock-tree-and-timing-trials)
 
 ## Timing comparisons
 
-All three cases start from the verified CTS checkpoint and use the same library and I/O budgets. The 20 ns reload control reproduced the baseline timing after restoring CCOpt's source latencies. The period trial kept those latencies and scaled the waveform to a 50% duty cycle at 3 ns. [logs.txt](logs.txt)
+All three cases start from the verified CTS checkpoint and use the same library and I/O budgets. The 20 ns reload control reproduced the baseline timing after restoring CCOpt's source latencies. The period trial kept those latencies and scaled the waveform to a 50% duty cycle at 3 ns. [logs.txt](../docs/records/logs.txt)
 
 | Case | Setup WNS | Hold WNS | Failing setup / hold paths | Cell additions |
 | --- | ---: | ---: | ---: | --- |
@@ -31,9 +31,9 @@ All three cases start from the verified CTS checkpoint and use the same library 
 
 ## Physical checks
 
-The three clock nets and VDD/VSS passed connectivity, and special-net geometry was clean. The native full-design geometry check reported 4,491 markers at placement and 4,261 after CTS. The focused clock-net check reported 148 markers, comprising 120 shorts and 28 spacing findings. Detailed routing in `route_20261203_01` cleared those markers and passed the full native geometry check. [logs.txt](logs.txt)
+The three clock nets and VDD/VSS passed connectivity, and special-net geometry was clean. The native full-design geometry check reported 4,491 markers at placement and 4,261 after CTS. The focused clock-net check reported 148 markers, comprising 120 shorts and 28 spacing findings. Detailed routing in `route_20261203_01` cleared those markers and passed the full native geometry check. [logs.txt](../docs/records/logs.txt)
 
-The 454-cell, 20 ns checkpoint was the input to routing. The routed layout and extracted timing reports are indexed in the project directory. [directory-structure.md](directory-structure.md#routing-and-extraction)
+The 454-cell, 20 ns checkpoint was the input to routing. The routed layout and extracted timing reports are indexed in the project directory. [directory-structure.md](../docs/records/directory-structure.md#routing-and-extraction)
 
 ## Run evidence
 
@@ -48,4 +48,4 @@ Server paths are relative to `rtlKGD/`.
 | Hold timing before and after repair | `pnr/runs/cts_compare_20261203_01/reports/hold_guardband/` |
 | Netlist showing the hold-repair cells | `pnr/runs/cts_compare_20261203_01/outputs/hold_guardband/fifo16x8_m2_hold_trial.v` |
 
-[cts.tcl](pnr/scripts/cts.tcl) · [cts_timing_trial.tcl](pnr/scripts/cts_timing_trial.tcl)
+[cts.tcl](../rtlKGD/pnr/scripts/cts.tcl) · [cts_timing_trial.tcl](../rtlKGD/pnr/scripts/cts_timing_trial.tcl)

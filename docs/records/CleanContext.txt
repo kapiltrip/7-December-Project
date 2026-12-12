@@ -10,12 +10,21 @@ Release result      Zero DRC and ERC findings, LVS match, setup WNS +15.613 ns, 
 Latest server work  Verified the walkthrough rerun through Step 17 at 15:05 IST on 2026-12-06.
 Snapshot basis      Checked the saved CTS, route, extracted and filled databases, final timing and simulations, and release hashes over SSH.
 
+Local workspace
+---------------
+- Start at README.md in the repository root. The local engineering files
+  are under rtlKGD/. Server paths below start at the server's rtlKGD/ root.
+- Guides live in docs/guides/. This file, the directory map, the environment
+  notes and the append-only server log live in docs/records/.
+- Selected server exports are in exports/runs/<stage>/<run_id>/, with the
+  original run IDs. Use exports/export-manifest.txt to find individual files.
+
 Interim report
 --------------
-- ReportFiles/RTL to GDSII Interim Report.docx is the PVL395 Word report
+- PVL395/interim/report.docx is the PVL395 Word report
   through the 3 December 2026 release. Chapter 4 contains the implementation
   and signoff figures. The declaration date lines leave the day blank.
-- ReportFiles/standards.txt records the college format and the Word checks
+- PVL395/standards.txt records the college format and the Word checks
   for future revisions.
 
 Last recorded simulation
@@ -32,9 +41,9 @@ Last recorded simulation
 
 Local FIFO files and verification
 ---------------------------------
-- rtl/fifo16x8_m2.v is a byte-for-byte copy of the original Lab 5 RTL.
+- rtlKGD/rtl/fifo16x8_m2.v is a byte-for-byte copy of the original Lab 5 RTL.
   SHA-256 a21bf27675b7932d51a8d288967ab97fd8af76667fb6fd765c87967204e8286a
-- tb/fifo16x8_m2_a_tb.v matches the Lab 5 self-checking bench. An array
+- rtlKGD/tb/fifo16x8_m2_a_tb.v matches the Lab 5 self-checking bench. An array
   and entry count model the FIFO and supply expected data and flags.
   SHA-256 42af534e105966e73dd7ed7a5a0c9886b47241cfb3002a6eb3801aa1a5baf9fb
 - 2026-12-01 local runs in ModelSim 2020.1 and Icarus Verilog 12.0 passed
@@ -97,7 +106,7 @@ Pre-layout STA and area sweep
   and +0.136 ns on all other cases. Reset removal slack was +0.062 ns
   in all six Tempus comparisons.
 - See sta/runs/sta_sweep_20261205_01/reports/{sweep_summary.tsv,
-  sweep_verification.txt} and ReportFiles/FIFO 16x8 Synthesis Walkthrough.docx.
+  sweep_verification.txt} and Step 3 in docs/guides/handy-runbook.md.
 
 Formal equivalence of the STA remaps
 -------------------------------------
@@ -141,9 +150,9 @@ Pre-layout power on the Step 2 netlist
   Genus, Tessent, and Innovus show the same chain order after accounting
   for Tessent's traversal direction. The 293 unconstrained endpoints
   in func_typ are scan-only. Verified over SSH at 19:48 IST.
-- The new run evidence is indexed in directory-structure.md and the
-  FIFO 16x8 Synthesis Walkthrough.docx. The verified GDSII release is
-  the 3 December implementation recorded below.
+- See directory-structure.md for the run evidence and Steps 1–7 of
+  docs/guides/handy-runbook.md for the commands. The 3 December release
+  is the baseline for comparison with the 6 December rerun.
 
 Mapped baseline and scan insertion
 ----------------------------------
@@ -203,10 +212,10 @@ Genus-to-Innovus handoff
   chain through 146 flops from scan_in to scan_out.
 - The SCANDEF marks all 146 flops FLOATING. The SDC carries the 20 ns
   functional timing constraints and sets scan_en to 0.
-- synth/scripts/scan_pnr_handoff.tcl is the local export script. The server
+- rtlKGD/synth/scripts/scan_pnr_handoff.tcl is the local export script. The server
   staged it alongside the run's copy of scan_insert.tcl in inputs/synth/scripts/.
-- exports/scan_pnr_handoff_20261202_01/ contains the SDC, SCANDEF, exact ATPG
-  netlist, and verification report for review.
+- exports/runs/synth/scan_pnr_handoff_20261202_01/ contains the SDC,
+  SCANDEF, exact ATPG netlist and verification report for review.
 
 Innovus design import
 ---------------------
@@ -222,8 +231,8 @@ Innovus design import
 - The unconstrained endpoints are the 146 SI pins, 146 SE pins, and scan_out
   in the functional view. The kit's supply-pin, antenna, and RC modeling
   warnings are recorded for power planning, extraction, and physical checks.
-- Local import scripts are pnr/scripts/innovus_import.tcl and
-  pnr/scripts/import_mmmc.tcl. The run archives both in inputs/pnr/scripts/.
+- Local import scripts are rtlKGD/pnr/scripts/innovus_import.tcl and
+  rtlKGD/pnr/scripts/import_mmmc.tcl. The run archives both in inputs/pnr/scripts/.
 
 First Innovus floorplan
 -----------------------
@@ -238,7 +247,8 @@ First Innovus floorplan
 - Restore db/fifo_floorplan.enc.dat for fifo16x8_m2. The exported DEF,
   checkpoint, and restore agree on the geometry. The 146-flop scan chain
   matches the import. See reports/floorplan_verification.txt for the grid
-  checks and placement/user-grid flags. The local script is pnr/scripts/floorplan.tcl.
+  checks and placement/user-grid flags. The local script is
+  rtlKGD/pnr/scripts/floorplan.tcl.
 
 Step 8 floorplan rerun
 ----------------------
@@ -423,12 +433,12 @@ reports are in release/fifo16x8_m2_20261206_01/.
 Use the run entries in logs.txt to trace the current release evidence.
 reports/fifo16x8-signoff.md records the 3 December baseline.
 
-Interim report draft
---------------------
-- The local Word draft is ReportFiles/RTL to GDSII Interim Report.docx.
-  At each report revision, read the relevant pages of the original PVL395
-  interim-report PDF in ReportsFormat/ and compare the rendered Word output
-  against those pages. Use pages 1–2 when updating the opening pages.
+Interim report revisions
+------------------------
+- Use PVL395/interim/report.docx and its PDF export in the same folder.
+  At each revision, compare the rendered Word output with the relevant
+  pages of PVL395/templates/interim-report.pdf. Use pages 1–2 when
+  updating the opening pages.
 - Use A4 portrait (210 x 297 mm) and black Times New Roman text. A Word
   conversion can help confirm fonts. Measure page geometry in the original
   PDF since conversion can change pagination.
@@ -444,13 +454,12 @@ Interim report draft
 - The draft uses the 16x8 FIFO and the recorded Xcelium run. The cover and
   declaration contain the confirmed student and supervisor details.
   Add synthesis, timing, layout, and signoff evidence as results are recorded.
-- The local presentation opens with the two supplied template slides in
-  ReportFiles/RTL to GDSII Interim Presentation.pptx. The cover lists the
-  supervisors. Slide 2 lists the evaluation panel and its speaker notes
-  record the session details.
+- The interim slides are in PVL395/interim/presentation.pptx. Keep the
+  original template in PVL395/templates/interim-presentation.pptx.
 
 Resume work
 -----------
-Read rules.txt for scope and approvals, directory-structure.md for the latest
-recorded layout, InformationAndLocations.txt for the environment, and logs.txt
-for the evidence. Refresh the layout and tool checks on the next server visit.
+Read rules.txt at the repository root for scope and approvals. In
+docs/records/, use directory-structure.md for the recorded layout,
+InformationAndLocations.txt for the environment and logs.txt for the
+evidence. Refresh the layout and tool checks on the next server visit.

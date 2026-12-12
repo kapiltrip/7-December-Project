@@ -1,27 +1,81 @@
-# 7 December Project
+# 16×8 synchronous FIFO · RTL to GDSII
 
-A Cadence RTL-to-GDSII project for the synchronous 16×8 FIFO `fifo16x8_m2`. The 20 ns implementation passed DRC, LVS, ERC, extracted timing, functional gate-level simulation, and serial and parallel ATPG pattern simulation. The verified GDSII and reports are in the college-server release. [Signoff report](reports/fifo16x8-signoff.md) · [CleanContext.txt](CleanContext.txt)
+[Run the flow](docs/guides/handy-runbook.md#master-step-table) · [Design files](#design-files) · [Verified results](#verified-results) · [PVL395 submissions](#pvl395-submissions) · [Project records](#project-records)
 
-## Project notes
+`fifo16x8_m2` stores 16 words of 8 bits each. It uses one 20 ns clock and an active-low asynchronous reset. The implementation targets the Cadence 90 nm `gsclib090` standard cells with `gpdk090`.
 
-| File | Use |
+## Guides
+
+| Guide | Use it to |
 | --- | --- |
-| [rules.txt](rules.txt) | Shared-server boundaries, approvals, run evidence, and the server-to-GitHub update procedure |
-| [CleanContext.txt](CleanContext.txt) | Current milestone, last recorded result, blockers, and next action |
-| [directory-structure.md](directory-structure.md) | Latest recorded server paths and the status of each stage |
-| [InformationAndLocations.txt](InformationAndLocations.txt) | Environment, tool inventory, PDK references, and local access instructions |
-| [logs.txt](logs.txt) | Append-only history of server changes and runs |
-| [cts-timing-comparison.md](cts-timing-comparison.md) | Clock topology, timing trials, buffer changes and geometry findings |
-| [fifo16x8-signoff.md](reports/fifo16x8-signoff.md) | DRC, LVS, ERC, final timing and verification results, and release paths |
-| [FIFO 16x8 Synthesis Walkthrough.docx](ReportFiles/FIFO%2016x8%20Synthesis%20Walkthrough.docx) | Generic synthesis through the unplaced Innovus checkpoint. Includes the timing and area sweep, formal equivalence, pre-layout power, DFT, ATPG, handoff, complete scripts, and run evidence. |
-| [RTL to GDSII Interim Report.docx](ReportFiles/RTL%20to%20GDSII%20Interim%20Report.docx) | PVL395 report with implementation methods, results and figure evidence. See the [report standards](ReportFiles/standards.txt) for formatting. |
-| [suggestion.md](suggestion.md) | Work plan for the FIFO baseline and first experiments |
-| [recommendations.md](recommendations.md) | Further improvements to verification, reproducibility, and reporting |
+| [Command runbook](docs/guides/handy-runbook.md) | Find the working directory, command, script and expected result for each step. |
+| [Simulation to GDSII](docs/guides/simulation-to-gdsii-guide.docx) | Follow the implementation from the RTL testbench through the physical checks. |
+| [Live server demo](docs/guides/live-server-demo-guide.docx) | Prepare a walkthrough on the college server. |
 
-## Updating the project
+The [GitHub archive](https://github.com/kapiltrip/7-December-Project/tree/main/docs/guides/archive) holds the earlier Word runbook and synthesis walkthrough.
 
-After an authorized server change, check the affected paths and results, update the local notes, and push the corresponding commit to GitHub in the same work session. The initial directory snapshot comes from the saved 30 November server log. Refresh it against the live server on the next connection. [rules.txt](rules.txt) · [directory-structure.md](directory-structure.md)
+## Design files
 
-The initial checkout keeps the original access notes and raw server history in the Git-ignored `.local/` directory. The local `ReportsFormat/` folder is available for report templates.
+The [engineering tree](rtlKGD/) follows the college server's project layout. For example, the server path `pnr/scripts/placement.tcl` corresponds to [rtlKGD/pnr/scripts/placement.tcl](rtlKGD/pnr/scripts/placement.tcl) here. Run directories and tool databases stay on the server.
 
-The working folder is named `3decProj`. [GitHub repository](https://github.com/kapiltrip/7-December-Project)
+```text
+RTL ──┬──► Simulation with the self-checking testbench
+      ├──► Synthesis ──► Timing, equivalence and power checks
+      └──► Scan insertion and ATPG
+                  ↓
+           Floorplan and placement
+                  ↓
+           Clock tree and routing
+                  ↓
+           Extraction and timing
+                  ↓
+           Physical verification
+                  ↓
+           Final ATPG and gate-level simulation
+                  ↓
+           GDSII release
+```
+
+| Stage | Source files and scripts |
+| --- | --- |
+| Inputs | [FIFO RTL](rtlKGD/rtl/fifo16x8_m2.v) · [Self-checking testbench](rtlKGD/tb/fifo16x8_m2_a_tb.v) · [Design settings](rtlKGD/config/design.tcl) · [Timing constraints](rtlKGD/constraints/) |
+| Simulation and synthesis | [Simulation](rtlKGD/sim/scripts/) · [Synthesis and scan insertion](rtlKGD/synth/scripts/) · [Static timing](rtlKGD/sta/scripts/) · [Equivalence](rtlKGD/lec/scripts/) |
+| Test and layout | [ATPG](rtlKGD/dft/scripts/) · [Place and route](rtlKGD/pnr/scripts/) · [Parasitic extraction](rtlKGD/extraction/scripts/) |
+| Signoff and handoff | [Physical verification](rtlKGD/pv/scripts/) · [Release packaging](rtlKGD/release/scripts/release_17.tcl) |
+
+## Verified results
+
+The [3 December 2026 signoff report](reports/fifo16x8-signoff.md) covers the baseline used for the interim submission. The [6 December rerun](docs/records/directory-structure.md#physical-verification-and-release) produced a separate release, `release/fifo16x8_m2_20261206_01/`, on the college server.
+
+| 6 December check | Recorded result |
+| --- | --- |
+| Physical verification | Zero DRC and ERC findings. LVS matched. |
+| Worst setup and hold slack | +15.613 ns setup at the slow corner and +0.056 ns hold at the typical corner |
+| Stuck-at ATPG | 100% coverage across 4,268 faults with 85 patterns. Both serial and parallel simulations passed. |
+| Gate-level simulation | Passed at 1,880 ns with zero SDF errors |
+| Release integrity | All 21 file hashes matched |
+
+The [run log](docs/records/logs.txt) records the tools, inputs and checks for steps 15–17. The [clock tree comparison](reports/cts-timing-comparison.md) explains how the timing trials changed the layout.
+
+## PVL395 submissions
+
+| Material | Files |
+| --- | --- |
+| Interim report | [PDF](PVL395/interim/report.pdf) · [Editable Word report](PVL395/interim/report.docx) |
+| Interim presentation | [PowerPoint slides](PVL395/interim/presentation.pptx) |
+| College format | [Report standards](PVL395/standards.txt) · [Report template](PVL395/templates/interim-report.pdf) · [Presentation template](PVL395/templates/interim-presentation.pptx) |
+
+[PVL395/final/](PVL395/final/) is reserved for the final submission.
+
+## Project records
+
+| Record | Purpose |
+| --- | --- |
+| [Current status](docs/records/CleanContext.txt) | Latest milestone, evidence and next action |
+| [Directory map](docs/records/directory-structure.md) | Local folders, server paths, run IDs and checkpoints |
+| [Environment](docs/records/InformationAndLocations.txt) | Tool versions, libraries and location references |
+| [Server log](docs/records/logs.txt) | Chronological run history and release checksums |
+| [Baseline plan](docs/planning/suggestion.md) and [recommendations](docs/planning/recommendations.md) | Original plan and follow-up experiments |
+| [Project rules](rules.txt) and [working instructions](AGENTS.md) | Source protection, server scope and record updates |
+
+Local evidence stays in `exports/runs/<stage>/<run_id>/` and `exports/screenshots/`. Private access notes stay in `.local/`. Both folders are excluded from Git.

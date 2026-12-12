@@ -1,5 +1,6 @@
-# Private access notes and original server records
+# Private access notes, original server records and local evidence
 /.local/
+/exports/
 
 # Generated run data
 xcelium.d/
@@ -7,5 +8,10 @@ xcelium.d/
 *.vcd
 xrun.log
 xrun.history
-/synth/runs/
-/pnr/runs/
+/rtlKGD/*/runs/
+/rtlKGD/sim/rtl/
+/rtlKGD/sim/gls/
+/rtlKGD/release/fifo16x8_m2_*/
+
+# Temporary Office lock files
+~$*

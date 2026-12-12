@@ -8,10 +8,15 @@ The project uses SSH on the shared college EDA server. On this checkout,
 absolute installation paths, and the approved server project root. Follow the
 college's access procedure and the boundaries in rules.txt.
 
-Project paths in tracked notes are relative to rtlKGD/. The server tree and
-stage folders are indexed in directory-structure.md. The original FIFO source
-and testbench came from Verilog Lab 5. The local ReportsFormat/ folder is
-reserved for report templates.
+Server paths start at the verified rtlKGD/ root. The local rtlKGD/ folder
+contains the engineering sources and scripts in the same relative layout.
+The original FIFO source and testbench came from Verilog Lab 5.
+
+Use README.md at the repository root for navigation. The server tree and
+local folder map are in docs/records/directory-structure.md. The guides
+are in docs/guides/, engineering summaries in reports/ and college files
+in PVL395/. The original templates are in PVL395/templates/. Local exports
+are under exports/runs/<stage>/<run_id>/ and exports/screenshots/.
 
 Environment recorded on 2026-11-30
 ----------------------------------

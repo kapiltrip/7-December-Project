@@ -1,6 +1,6 @@
 # Project directory structure
 
-[Project index](README.md) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Saved synthesis command](#saved-90-nm-synthesis-command) · [Pre-layout STA](#pre-layout-sta-and-area-sweep) · [Formal equivalence](#formal-equivalence-of-the-mapped-fifo) · [Pre-layout power](#pre-layout-power-files) · [DFT and ATPG rerun](#dft-and-atpg-rerun) · [Innovus import files](#innovus-import-files) · [Floorplan files](#floorplan-files) · [Chip plan and placement files](#chip-plan-and-placement-files) · [Clock tree and timing trials](#clock-tree-and-timing-trials) · [Routing and extraction](#routing-and-extraction) · [Physical verification and release](#physical-verification-and-release)
+[Project index](../../README.md) · [Local workspace](#local-workspace-and-github) · [College server](#college-server) · [Server log](logs.txt) · [Synthesis file locations](#synthesis-file-locations) · [Saved synthesis command](#saved-90-nm-synthesis-command) · [Pre-layout STA](#pre-layout-sta-and-area-sweep) · [Formal equivalence](#formal-equivalence-of-the-mapped-fifo) · [Pre-layout power](#pre-layout-power-files) · [DFT and ATPG rerun](#dft-and-atpg-rerun) · [Innovus import files](#innovus-import-files) · [Floorplan files](#floorplan-files) · [Chip plan and placement files](#chip-plan-and-placement-files) · [Clock tree and timing trials](#clock-tree-and-timing-trials) · [Routing and extraction](#routing-and-extraction) · [Physical verification and release](#physical-verification-and-release)
 
 ## College server
 
@@ -383,7 +383,7 @@ The walkthrough rerun is `pnr/runs/innovus_import_20261205_01/`. Innovus loaded 
 
 | Run path | Contents |
 | --- | --- |
-| `inputs/pnr/scripts/` | Staged copies of [innovus_import.tcl](pnr/scripts/innovus_import.tcl) and [import_mmmc.tcl](pnr/scripts/import_mmmc.tcl) |
+| `inputs/pnr/scripts/` | Staged copies of [innovus_import.tcl](../../rtlKGD/pnr/scripts/innovus_import.tcl) and [import_mmmc.tcl](../../rtlKGD/pnr/scripts/import_mmmc.tcl) |
 | `reports/import_verification.txt` | Netlist, timing, ordered scan-member comparison, and checkpoint restore |
 | `reports/{imported_scan,restored_scan}.def` | Exported and freshly restored scan metadata, checked against Genus and Tessent |
 | `db/fifo_import.enc.dat/` | Saved checkpoint to restore with top `fifo16x8_m2` |
@@ -395,7 +395,7 @@ The verified run is `pnr/runs/floorplan_20261203_01/`. It uses the saved Innovus
 
 | Run path | Contents |
 | --- | --- |
-| `inputs/pnr/scripts/floorplan.tcl` | Staged copy of [floorplan.tcl](pnr/scripts/floorplan.tcl) |
+| `inputs/pnr/scripts/floorplan.tcl` | Staged copy of [floorplan.tcl](../../rtlKGD/pnr/scripts/floorplan.tcl) |
 | `outputs/fifo_floorplan.def` | Core and die boxes, rows, and tracks |
 | `reports/floorplan_checks.rpt` and `reports/floorplan_verification.txt` | Native checks, estimated and actual dimensions, and checkpoint comparison |
 | `db/fifo_floorplan.enc.dat/` | Saved floorplan checkpoint for `fifo16x8_m2` |
@@ -407,7 +407,7 @@ checkpoint for signal pin assignment. [logs.txt](logs.txt)
 
 | Run path | Contents |
 | --- | --- |
-| `inputs/UPSTREAM_DB_SHA256SUMS` and `inputs/SHA256SUMS` | Verified import checkpoint copy and the reviewed [floorplan Tcl](pnr/scripts/floorplan.tcl) |
+| `inputs/UPSTREAM_DB_SHA256SUMS` and `inputs/SHA256SUMS` | Verified import checkpoint copy and the reviewed [floorplan Tcl](../../rtlKGD/pnr/scripts/floorplan.tcl) |
 | `outputs/fifo_floorplan.def` | Core, die, row sites and tracks |
 | `reports/floorplan_verification.txt` | Measured geometry, manufacturing-grid checks, clock and scan order |
 | `reports/OUTPUT_DB_SHA256SUMS` | Verified hashes for the 23 saved checkpoint files |
@@ -417,10 +417,10 @@ checkpoint for signal pin assignment. [logs.txt](logs.txt)
 
 | Server path | Contents |
 | --- | --- |
-| `pnr/runs/chip_plan_20261203_01/inputs/pnr/scripts/` | Staged [pin_assignment.tcl](pnr/scripts/pin_assignment.tcl) and [power_grid.tcl](pnr/scripts/power_grid.tcl) |
+| `pnr/runs/chip_plan_20261203_01/inputs/pnr/scripts/` | Staged [pin_assignment.tcl](../../rtlKGD/pnr/scripts/pin_assignment.tcl) and [power_grid.tcl](../../rtlKGD/pnr/scripts/power_grid.tcl) |
 | `pnr/runs/chip_plan_20261203_01/db/` | `fifo_pins.enc.dat/` and `fifo_chip_plan.enc.dat/` |
 | `pnr/runs/chip_plan_20261203_01/reports/` | Signal pin coordinates, power connectivity, DRC, and `chip_plan_verification.txt` |
-| `pnr/runs/place_20261203_01/inputs/pnr/scripts/placement.tcl` | Staged [placement.tcl](pnr/scripts/placement.tcl) |
+| `pnr/runs/place_20261203_01/inputs/pnr/scripts/placement.tcl` | Staged [placement.tcl](../../rtlKGD/pnr/scripts/placement.tcl) |
 | `pnr/runs/place_20261203_01/outputs/` | `fifo_placed.def` and `fifo16x8_m2_placed.v` |
 | `pnr/runs/place_20261203_01/reports/` | Pre-CTS timing reports, power checks, and `placement_verification.txt` with the scan order comparison |
 | `pnr/runs/place_20261203_01/db/fifo_placed.enc.dat/` | Verified checkpoint for CTS |
@@ -431,10 +431,10 @@ cells placed and passed 26 checkpoint hashes.
 
 | Server path | Contents |
 | --- | --- |
-| `pnr/runs/chip_plan_20261206_01/inputs/pnr/scripts/` | Staged [pin_assignment.tcl](pnr/scripts/pin_assignment.tcl) and [power_grid.tcl](pnr/scripts/power_grid.tcl) |
+| `pnr/runs/chip_plan_20261206_01/inputs/pnr/scripts/` | Staged [pin_assignment.tcl](../../rtlKGD/pnr/scripts/pin_assignment.tcl) and [power_grid.tcl](../../rtlKGD/pnr/scripts/power_grid.tcl) |
 | `pnr/runs/chip_plan_20261206_01/db/` | Step 9a `fifo_pins.enc.dat/` and Step 9b `fifo_chip_plan.enc.dat/` |
 | `pnr/runs/chip_plan_20261206_01/reports/` | `pin_verification.txt`, `chip_plan_verification.txt`, and checkpoint hashes |
-| `pnr/runs/place_20261206_01/inputs/pnr/scripts/placement.tcl` | Staged [placement.tcl](pnr/scripts/placement.tcl) |
+| `pnr/runs/place_20261206_01/inputs/pnr/scripts/placement.tcl` | Staged [placement.tcl](../../rtlKGD/pnr/scripts/placement.tcl) |
 | `pnr/runs/place_20261206_01/outputs/` | `fifo_placed.def` and `fifo16x8_m2_placed.v` |
 | `pnr/runs/place_20261206_01/reports/` | `placement_verification.txt`, `restored_placed.def`, pre-CTS timing, congestion, power, and checkpoint checks |
 | `pnr/runs/place_20261206_01/db/fifo_placed.enc.dat/` | Verified Step 10 checkpoint for CTS |
@@ -443,52 +443,73 @@ cells placed and passed 26 checkpoint hashes.
 
 | Server path | Contents |
 | --- | --- |
-| `pnr/runs/cts_20261203_02/inputs/pnr/scripts/` | Staged [cts.tcl](pnr/scripts/cts.tcl) with explicit 90 nm clock cells |
+| `pnr/runs/cts_20261203_02/inputs/pnr/scripts/` | Staged [cts.tcl](../../rtlKGD/pnr/scripts/cts.tcl) with explicit 90 nm clock cells |
 | `pnr/runs/cts_20261203_02/db/fifo_cts.enc.dat/` | Verified 20 ns clock-tree checkpoint for further physical work |
 | `pnr/runs/cts_20261203_02/reports/` | `cts_verification.txt`, clock tree and skew reports, post-CTS timing and fresh-restore checks |
 | `pnr/runs/cts_compare_20261203_01/reports/hold_guardband/` | Timing before and after hold repair at 20 ns with 250 ps hold uncertainty |
 | `pnr/runs/cts_compare_20261203_01/db/fifo_hold_trial.enc.dat/` | 600-cell hold repair trial checkpoint |
-| `pnr/runs/cts_compare_20261203_03/inputs/` | Compensated 20 ns and 3 ns SDCs and the staged [cts_timing_trial.tcl](pnr/scripts/cts_timing_trial.tcl) |
+| `pnr/runs/cts_compare_20261203_03/inputs/` | Compensated 20 ns and 3 ns SDCs and the staged [cts_timing_trial.tcl](../../rtlKGD/pnr/scripts/cts_timing_trial.tcl) |
 | `pnr/runs/cts_compare_20261203_03/reports/` | `cts_timing_comparison.txt` and controlled period comparison |
-| `pnr/runs/cts_20261206_01/` | Steps 11 and 12. Staged [cts_11_12.tcl](pnr/scripts/cts_11_12.tcl), `db/fifo_cts.enc.dat/`, and `reports/cts_verification.txt` with the restored timing and clock checks |
+| `pnr/runs/cts_20261206_01/` | Steps 11 and 12. Staged [cts_11_12.tcl](../../rtlKGD/pnr/scripts/cts_11_12.tcl), `db/fifo_cts.enc.dat/`, and `reports/cts_verification.txt` with the restored timing and clock checks |
 
 ## Routing and extraction
 
 | Server path | Contents |
 | --- | --- |
-| `pnr/runs/route_20261203_01/inputs/pnr/scripts/` | Staged [route_signals.tcl](pnr/scripts/route_signals.tcl) |
+| `pnr/runs/route_20261203_01/inputs/pnr/scripts/` | Staged [route_signals.tcl](../../rtlKGD/pnr/scripts/route_signals.tcl) |
 | `pnr/runs/route_20261203_01/reports/` | `routing_verification.txt`, before and after clock geometry, and native geometry and connectivity |
 | `pnr/runs/route_20261203_01/outputs/` | `fifo_routed.def` and `fifo16x8_m2_routed.v` |
 | `pnr/runs/route_20261203_01/db/fifo_routed.enc.dat/` | Verified routed layout |
-| `extraction/runs/extract_20261203_01/inputs/extraction/scripts/` | Staged [postroute_extract.tcl](extraction/scripts/postroute_extract.tcl) |
+| `extraction/runs/extract_20261203_01/inputs/extraction/scripts/` | Staged [postroute_extract.tcl](../../rtlKGD/extraction/scripts/postroute_extract.tcl) |
 | `extraction/runs/extract_20261203_01/outputs/` | `fifo16x8_m2_typical.spef`, `fifo16x8_m2_slow.spef` and `fifo16x8_m2_fast.spef` |
 | `extraction/runs/extract_20261203_01/reports/` | `postroute_verification.txt`, extracted setup and hold, and fresh SPEF restore results |
 | `extraction/runs/extract_20261203_01/db/fifo_extracted.enc.dat/` | Saved post-route views for timing with reloaded SPEFs |
-| `pnr/runs/route_20261206_01/` | Step 13. Staged [route_13.tcl](pnr/scripts/route_13.tcl), `fifo_routed.enc.dat/`, routed DEF and Verilog, and `reports/routing_verification.txt` |
-| `extraction/runs/extract_20261206_01/` | Step 14. Staged [extract_sta_14.tcl](extraction/scripts/extract_sta_14.tcl), three SPEFs, `reports/postroute_verification.txt` and `reports/resize_plan.txt` |
+| `pnr/runs/route_20261206_01/` | Step 13. Staged [route_13.tcl](../../rtlKGD/pnr/scripts/route_13.tcl), `fifo_routed.enc.dat/`, routed DEF and Verilog, and `reports/routing_verification.txt` |
+| `extraction/runs/extract_20261206_01/` | Step 14. Staged [extract_sta_14.tcl](../../rtlKGD/extraction/scripts/extract_sta_14.tcl), three SPEFs, `reports/postroute_verification.txt` and `reports/resize_plan.txt` |
 
 ## Physical verification and release
 
 | Server path | Contents |
 | --- | --- |
-| `pnr/runs/route_20261203_02/` | Staged [route_cap_eco.tcl](pnr/scripts/route_cap_eco.tcl), original capacitance violations, final route and native checks |
-| `pv/runs/pv_routed_20261203_03/inputs/pv/scripts/` | Staged [signoff_export.tcl](pv/scripts/signoff_export.tcl), [postfill_timing.tcl](pv/scripts/postfill_timing.tcl), and [erc_checks.rul](pv/scripts/erc_checks.rul) |
+| `pnr/runs/route_20261203_02/` | Staged [route_cap_eco.tcl](../../rtlKGD/pnr/scripts/route_cap_eco.tcl), original capacitance violations, final route and native checks |
+| `pv/runs/pv_routed_20261203_03/inputs/pv/scripts/` | Staged [signoff_export.tcl](../../rtlKGD/pv/scripts/signoff_export.tcl), [postfill_timing.tcl](../../rtlKGD/pv/scripts/postfill_timing.tcl), and [erc_checks.rul](../../rtlKGD/pv/scripts/erc_checks.rul) |
 | `pv/runs/pv_routed_20261203_03/work/` | `drc/` geometry report, `cdl/` reference conversion, `lvs_erc/` comparison and electrical rule reports, and `timing/` SPEFs, SDFs, setup, hold and coverage |
 | `dft/runs/atpg_routed_20261203_02/` | Final stuck-at fault statistics, chain order, STIL, and serial and parallel pattern simulations |
 | `sim/gls/gls_postfill_20261203_02/` | Final typical SDF, verification testbench copy, Xcelium logs and waveform |
 | `release/fifo16x8_m2_20261203_01/` | Checked GDSII and package contents with verification summaries in `reports/` |
 
-The [3 December signoff report](reports/fifo16x8-signoff.md) records the baseline closure changes and final measurements.
+The [3 December signoff report](../../reports/fifo16x8-signoff.md) records the baseline closure changes and final measurements.
 
 | 6 December walkthrough path | Contents |
 | --- | --- |
-| `pnr/runs/route_20261206_02/` | Staged [resize_15.tcl](pnr/scripts/resize_15.tcl), the new driver-capacitance report, `fifo_eco.enc.dat/` and `reports/eco_verification.txt` |
-| `pv/runs/pv_routed_20261206_01/` | Staged [fill_stream_15.tcl](pv/scripts/fill_stream_15.tcl), [assura_15.tcl](pv/scripts/assura_15.tcl), [postfill_sta_15.tcl](pv/scripts/postfill_sta_15.tcl), GDSII and Verilog, `reports/physical_verification.txt`, and final SPEFs and SDFs in `work/timing/outputs/` |
-| `dft/runs/atpg_routed_20261206_01/` | Staged [atpg_16.do](dft/scripts/atpg_16.do), [xcelium_16.tcl](sim/scripts/xcelium_16.tcl) with escaped-net normalization, pattern sidecars, STIL, and `reports/simulation_verification.txt` |
-| `release/fifo16x8_m2_20261206_01/` | Built with [release_17.tcl](release/scripts/release_17.tcl); final `fifo16x8_m2.gds`, Verilog and CDL, SPEFs and SDFs, STIL, reports and `SHA256SUMS` |
+| `pnr/runs/route_20261206_02/` | Staged [resize_15.tcl](../../rtlKGD/pnr/scripts/resize_15.tcl), the new driver-capacitance report, `fifo_eco.enc.dat/` and `reports/eco_verification.txt` |
+| `pv/runs/pv_routed_20261206_01/` | Staged [fill_stream_15.tcl](../../rtlKGD/pv/scripts/fill_stream_15.tcl), [assura_15.tcl](../../rtlKGD/pv/scripts/assura_15.tcl), [postfill_sta_15.tcl](../../rtlKGD/pv/scripts/postfill_sta_15.tcl), GDSII and Verilog, `reports/physical_verification.txt`, and final SPEFs and SDFs in `work/timing/outputs/` |
+| `dft/runs/atpg_routed_20261206_01/` | Staged [atpg_16.do](../../rtlKGD/dft/scripts/atpg_16.do), [xcelium_16.tcl](../../rtlKGD/sim/scripts/xcelium_16.tcl) with escaped-net normalization, pattern sidecars, STIL, and `reports/simulation_verification.txt` |
+| `release/fifo16x8_m2_20261206_01/` | Built with [release_17.tcl](../../rtlKGD/release/scripts/release_17.tcl); final `fifo16x8_m2.gds`, Verilog and CDL, SPEFs and SDFs, STIL, reports and `SHA256SUMS` |
 
 ## Local workspace and GitHub
 
-The [README](README.md) lists the tracked notes. The initial local folder also contains `ReportsFormat/` for templates and `.local/` for the preserved private notes. The GitHub tree represents the versioned project notes and approved project files. The server retains its run directories and outputs.
+The [project index](../../README.md) links to the guides, design sources, engineering summaries and college submissions. The local reorganization on 12 December 2026 preserved the server paths and the date of the last server observation.
 
-When a server path changes, update this tree and the evidence entry in [logs.txt](logs.txt). Update the snapshot timestamp from the server observation and commit the notes together. [rules.txt](rules.txt)
+| Local folder | Contents |
+| --- | --- |
+| [rtlKGD/](../../rtlKGD/) | RTL, testbench, settings, constraints and stage scripts. A path such as `synth/scripts/synth.tcl` in the server tree maps to [rtlKGD/synth/scripts/synth.tcl](../../rtlKGD/synth/scripts/synth.tcl) here. |
+| [docs/](../) | [Guides](../guides/), [project records](./) and [planning notes](../planning/) |
+| [reports/](../../reports/) | Signoff results and clock tree comparisons |
+| [PVL395/](../../PVL395/) | [Interim submission](../../PVL395/interim/), [final submission folder](../../PVL395/final/), [templates](../../PVL395/templates/) and [report standards](../../PVL395/standards.txt) |
+| `exports/` | Local copies of selected evidence, grouped by stage under `runs/`, plus `screenshots/` and `export-manifest.txt` |
+| `.local/` | Private access notes and original server records |
+
+The last two folders stay outside Git. Earlier [log entries](logs.txt) use the original export paths. To find `exports/<run_id>/` today, use `exports/runs/<stage>/<run_id>/`. The run ID and files within each run stay the same.
+
+| Stage | Exported run names beginning with |
+| --- | --- |
+| `sim` | `rtl_`, `gls_` |
+| `synth` | `syn_`, `power_genus_`, `scan_` |
+| `dft` | `atpg_` |
+| `pnr` | `innovus_import_`, `floorplan_`, `chip_plan_`, `place_`, `cts_`, `route_`, `power_stage_` |
+| `extraction` | `extract_` |
+| `pv` | `pv_` |
+| `release` | `release_` |
+
+When a server path changes, update this tree and the evidence entry in [logs.txt](logs.txt). Update the snapshot timestamp from the server observation and commit the notes together. [rules.txt](../../rules.txt)

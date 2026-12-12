@@ -1,6 +1,16 @@
 Project Rules
 =============
 
+Repository paths start at the folder containing README.md. The local
+engineering tree is rtlKGD/. Inside it, config/, constraints/, rtl/, tb/
+and each stage directory follow the server layout. Resolve server paths
+from the verified server project root. Keep server run IDs unchanged.
+
+The project records live in docs/records/. Store the guides in docs/guides/,
+plans in docs/planning/, engineering summaries in reports/ and college
+submissions in PVL395/. Keep exports/runs/<stage>/<run_id>/, screenshots
+under exports/screenshots/ and private .local/ files out of Git.
+
 1. Shared-server scope and approval
 -----------------------------------
 - Use the rtlKGD project root recorded in .local/InformationAndLocations.txt.
@@ -32,10 +42,11 @@ Project Rules
   output such as the synthesized netlist. Keep a successful baseline available
   for comparisons.
 - Retain raw waveforms, generated tool databases, and full run logs with their
-  run. Use reports/ for selected evidence and release/ for reviewed handoff
-  files. The GitHub record uses shareable project files, relative paths, and
-  result summaries. Follow the college's permissions for RTL, PDKs, and
-  generated images or data before copying those artifacts into Git.
+  run. Use the run's reports/ for selected evidence and the server's
+  release/ for reviewed handoff files. The GitHub record uses shareable
+  project files, relative paths, and result summaries. Follow the college's
+  permissions for RTL, PDKs, and generated images or data before copying
+  those artifacts into Git.
 
 3. Verification and logging
 ---------------------------
@@ -43,8 +54,8 @@ Project Rules
   Review errors, relevant warnings, and unconstrained timing paths. Record
   any remaining issues with the result. For simulation, distinguish a
   self-checking pass, a manual waveform check, and an exit code.
-- Append each completed or attempted server action to logs.txt. Preserve
-  previous entries. Start with ********************** and record TIMESTAMP
+- Append each completed or attempted server action to docs/records/logs.txt.
+  Preserve previous entries. Start with ********************** and record TIMESTAMP
   (YYYY-MM-DD HH:MM IST), ACTION, SERVER_LOCATION (project-relative), and
   RESULT. Include STAGE and RUN_ID for a run. Record SOURCE and revision or
   checksum for copied files, plus TOOL_VERSION, COMMAND, and EVIDENCE for a
@@ -55,15 +66,17 @@ Project Rules
 4. Server, local notes, and GitHub
 ---------------------------------
 1. At the start of a server session, verify the server project root and
-   compare the relevant live paths and active run with directory-structure.md.
+   compare the live paths and active run with docs/records/directory-structure.md.
    Use the latest local and GitHub notes to identify what needs reconciling.
 2. After each meaningful server change, verify the affected paths. Update
-   directory-structure.md when a project path is added, moved, or removed.
+   docs/records/directory-structure.md when a project path is added, moved
+   or removed.
    Record the observation time and where it came from. Group tool-generated
    files inside a named work directory when individual paths add no value.
-3. Update CleanContext.txt when the current status, evidence, or next action
-   changes. Update InformationAndLocations.txt when the environment or
-   reference locations change. Append the outcome and paths to logs.txt.
+3. In docs/records/, update CleanContext.txt when the current status,
+   evidence, or next action changes. Update InformationAndLocations.txt
+   when the environment or reference locations change. Append the outcome
+   and paths to logs.txt.
 4. Before closing the work session, check the diff and stage the intended,
    shareable files. Confirm the remote is kapiltrip/7-December-Project.
    Commit and push to the existing project branch. Verify that GitHub's

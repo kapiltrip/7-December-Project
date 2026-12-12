@@ -21,28 +21,28 @@ Both timing checks reported zero TNS and zero violating paths. The functional ti
 
 ### Placement buffering
 
-At 20 ns, typical setup WNS was +16.808 ns in the initial placement summary and +16.868 ns after optimization, with zero setup violations in both reports. Innovus inserted four `BUFX2` cells during its electrical optimization pass. That pass also considers driver load and signal transition time. The functional timing view holds `scan_en` at 0. [Placement Tcl](../pnr/scripts/placement.tcl) · [Placement log entry](../logs.txt)
+At 20 ns, typical setup WNS was +16.808 ns in the initial placement summary and +16.868 ns after optimization, with zero setup violations in both reports. Innovus inserted four `BUFX2` cells during its electrical optimization pass. That pass also considers driver load and signal transition time. The functional timing view holds `scan_en` at 0. [Placement Tcl](../rtlKGD/pnr/scripts/placement.tcl) · [Placement log entry](../docs/records/logs.txt)
 
 The original `scan_en` net drove all 146 scan-enable pins. After buffering, 37 pins remained on `scan_en`, 48 were driven by `FE_OFC2_scan_en`, and 61 were driven by `FE_OFC3_scan_en`. The second buffer takes its input from the first buffer's output.
 
 ### Filler insertion and driver sizing
 
-The first stream-out had 240 Assura markers for well and implant spacing. Inserting 831 library row fillers cleared the markers in the first repair run. The extracted timing report still showed seven capacitance violations already present in the original routed design. [Fill and export Tcl](../pv/scripts/signoff_export.tcl)
+The first stream-out had 240 Assura markers for well and implant spacing. Inserting 831 library row fillers cleared the markers in the first repair run. The extracted timing report still showed seven capacitance violations already present in the original routed design. [Fill and export Tcl](../rtlKGD/pv/scripts/signoff_export.tcl)
 
-The second scan buffer, `FE_OFC3_scan_en`, had 0.345 pF of extracted load at the slow corner. The `BUFX2` output limit was 0.294 pF, and the library's stronger `BUFX3` buffer had a 0.437 pF limit at that corner. Innovus used `ecoChangeCell -inst FE_OFC3_scan_en -cell BUFX3` to change the instance to the wider, functionally equivalent library cell. [Capacitance ECO Tcl](../pnr/scripts/route_cap_eco.tcl)
+The second scan buffer, `FE_OFC3_scan_en`, had 0.345 pF of extracted load at the slow corner. The `BUFX2` output limit was 0.294 pF, and the library's stronger `BUFX3` buffer had a 0.437 pF limit at that corner. Innovus used `ecoChangeCell -inst FE_OFC3_scan_en -cell BUFX3` to change the instance to the wider, functionally equivalent library cell. [Capacitance ECO Tcl](../rtlKGD/pnr/scripts/route_cap_eco.tcl)
 
 | Cell replacement | Drivers changed | Width in the LEF | Slow-corner limit in Liberty |
 | --- | ---: | --- | --- |
 | `BUFX2` → `BUFX3` | 2 | 1.74 → 2.32 µm | 0.294 → 0.437 pF |
 | `NOR2XL` → `NOR2X1` | 5 | 1.16 → 1.45 µm | 0.041 → 0.076 pF |
 
-The larger cells use the same 2.61 µm row height. Innovus ran `refinePlace` to legalize the wider cells and `ecoRoute` to repair the affected wires. The gate netlist comparison verified all 454 instance connections. The final layout used 828 fillers, and re-extraction verified zero max-capacitance violations. [Timing Tcl](../pv/scripts/postfill_timing.tcl)
+The larger cells use the same 2.61 µm row height. Innovus ran `refinePlace` to legalize the wider cells and `ecoRoute` to repair the affected wires. The gate netlist comparison verified all 454 instance connections. The final layout used 828 fillers, and re-extraction verified zero max-capacitance violations. [Timing Tcl](../rtlKGD/pv/scripts/postfill_timing.tcl)
 
 ### Simulation and ERC setup
 
 The first SDF run sampled reset one nanosecond after assertion, before the routed status flags had settled. The verification copy of the testbench samples after one full 20 ns cycle with reset held low. Xcelium annotated the final SDF with zero errors and 156 warnings about negative timing limits being rounded to zero when the cell model uses split checks. The original testbench and design source were preserved.
 
-The ERC commands were appended to a project copy of the PDK extraction deck. Assura used the extracted layout netlist and explicitly identified VDD as power and VSS as ground. Both the net and device reports list all seven checks. [ERC rules](../pv/scripts/erc_checks.rul) · [Cadence Assura Physical Verification, Electrical rule checks](https://www.cadence.com/en_US/home/resources/datasheets/assura-physical-verification-ds.html#features)
+The ERC commands were appended to a project copy of the PDK extraction deck. Assura used the extracted layout netlist and explicitly identified VDD as power and VSS as ground. Both the net and device reports list all seven checks. [ERC rules](../rtlKGD/pv/scripts/erc_checks.rul) · [Cadence Assura Physical Verification, Electrical rule checks](https://www.cadence.com/en_US/home/resources/datasheets/assura-physical-verification-ds.html#features)
 
 ## Evidence and run locations
 
