@@ -41,14 +41,16 @@ All commands, scripts, inputs, outputs, and reference numbers come from [logs.tx
 
 ## Before you start
 
-Four habits prevent almost every error on the college server:
+Start each practice step in Bash unless it says to stay in the current C-shell. Use the [Word guide](simulation-to-gdsii-guide.docx) for the saved GUI runs and this runbook for practice folders.
+
+**Copy one command at a time.** Run the Bash setup first. Enter `csh` on its own and wait for the C-shell prompt before copying the `source` line. After the tool returns to C-shell, type `exit` to get back to Bash before the next Bash block. If you are already in Bash, skip `exit`.
 
 1. **Always check where you are before running a tool.**
    ```bash
    pwd
    echo $DISPLAY
    ```
-   - `pwd` must end in your **practice** `work/` directory (never an official `*_2026120*` directory).
+   - Compare the output of `pwd` with the practice path in the [step table](#master-step-table). Most stages use `work/`. Step 0 uses `sim/rtl/r1/` and the timing sweep uses a separate folder for each case.
    - For GUI sessions, `echo $DISPLAY` should print something like `localhost:10.0`. If blank, enable X11 forwarding in MobaXterm session settings and reconnect.
 2. **Never mix Cadence and Mentor shells.**
    - Cadence tools (`xrun`, `genus`, `tempus`, `lec`, `innovus`, `assura`, `v2cdl`): `csh` → `source ~/cshrc_cad`.
@@ -62,7 +64,7 @@ Four habits prevent almost every error on the college server:
 4. **Keep the official baseline read-only.** Do not edit `rtl/fifo16x8_m2.v`, `tb/`, or any `*_2026120*` run folder. Practice folders use short names (`r1`, `g1`, `f1`, …) at the **exact same folder depth** so relative paths (`../inputs/...`) stay valid.
 
 > [!TIP]
-> **Two ways to practice:** Every step below starts by copying `inputs/` from the verified 5–6 Dec run so you can jump straight into **any** single step independently. If you want to chain **your own** output into the next step instead, replace the upstream file or checkpoint inside `../inputs/` with the one your previous practice run produced.
+> **Two ways to practice:** Most steps copy `inputs/` from a verified reference run so you can practice them independently. Steps 9b, 15c and 15d continue in an existing practice folder. If you want to chain **your own** output into the next step instead, replace the upstream file or checkpoint inside `../inputs/` with the one your previous practice run produced.
 
 > [!NOTE]
 > **Minimum straight-through RTL-to-GDSII path:** Steps 1–5 are pre-layout exploration and analysis steps. Because [scan_insert.tcl](../../rtlKGD/synth/scripts/scan_insert.tcl) synthesizes directly from RTL, the minimum chain to produce the final GDSII is **Step 0 → Step 6a–6d → Steps 7–17** (19 `.tcl` files).
@@ -157,12 +159,20 @@ Verify the original FIFO RTL against the self-checking reference-model testbench
 - **Inputs:**
   - `rtl/fifo16x8_m2.v` (65-line RTL)
   - `tb/fifo16x8_m2_a_tb.v` (self-checking testbench; pass `+dump` to write VCD)
-- **Commands (paste one by one):**
+- **Bash setup (paste one by one):**
   ```bash
   cd /home/student/rtlKGD/sim/rtl
   mkdir -p r1
   cd r1
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   xrun -64bit -access +rwc -timescale 1ns/1ps ../../../rtl/fifo16x8_m2.v ../../../tb/fifo16x8_m2_a_tb.v +dump
   ```
@@ -181,14 +191,22 @@ Elaborate the RTL and run `syn_generic` only (no 90 nm library cells mapped yet)
 - **Reference run:** `synth/runs/syn_generic_20261205_01/`
 - **Script:** [synth_unmapped.tcl](../../rtlKGD/synth/scripts/synth_unmapped.tcl)
 - **Inputs:** Reads directly from `/home/student/rtlKGD/synth/runs/syn_genus_20261202_02/inputs/` (`config/design.tcl`, `lib/typical.lib`, `rtl/fifo16x8_m2.v`, `constraints/fifo16x8.sdc`).
-- **Commands:**
+- **Bash setup:**
   ```bash
   cd /home/student/rtlKGD/synth/runs
   mkdir -p g1/work
   cp -a syn_generic_20261205_01/inputs g1/
   cd g1/work
   (cd ../inputs && sha256sum -c SHA256SUMS)
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   genus -abort_on_error -batch -no_gui -disable_user_startup -log genus -files ../inputs/synth/scripts/synth_unmapped.tcl
   ```
@@ -207,14 +225,22 @@ Run `syn_generic` + `syn_map` (stops before `syn_opt`) to map the FIFO to 90 nm 
 - **Reference run:** `synth/runs/syn_map_20261205_01/`
 - **Script:** [synth_map_only.tcl](../../rtlKGD/synth/scripts/synth_map_only.tcl)
 - **Inputs:** Same archived inputs in `/home/student/rtlKGD/synth/runs/syn_genus_20261202_02/inputs/` (`design.tcl`, `typical.lib`, `fifo16x8_m2.v`, `fifo16x8.sdc`).
-- **Commands:**
+- **Bash setup:**
   ```bash
   cd /home/student/rtlKGD/synth/runs
   mkdir -p m1/work
   cp -a syn_map_20261205_01/inputs m1/
   cd m1/work
   (cd ../inputs && sha256sum -c SHA256SUMS)
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   genus -abort_on_error -batch -no_gui -disable_user_startup -log genus -files ../inputs/synth/scripts/synth_map_only.tcl
   ```
@@ -232,14 +258,22 @@ This is the 2 December all-in-one script (`syn_generic` + `syn_map` + `syn_opt`)
 - **Reference run:** `synth/runs/syn_genus_20261202_02/`
 - **Script:** [synth.tcl](../../rtlKGD/synth/scripts/synth.tcl)
 - **Inputs:** Staged `../inputs/` (`config/design.tcl`, `constraints/fifo16x8.sdc`, `lib/typical.lib`, `rtl/fifo16x8_m2.v`).
-- **Commands (batch):**
+- **Bash setup (batch):**
   ```bash
   cd /home/student/rtlKGD/synth/runs
   mkdir -p t1/work
   cp -a syn_genus_20261202_02/inputs t1/
   cd t1/work
   (cd ../inputs && sha256sum -c SHA256SUMS)
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   setenv FIFO_PREFLIGHT 0
   genus -abort_on_error -batch -no_gui -files ../inputs/synth/scripts/synth.tcl
@@ -269,29 +303,45 @@ Check timing at `20.0`, `3.0`, and `2.5` ns on both the fixed Step 2 netlist and
   - Step 2 mapped netlist (`synth/runs/syn_map_20261205_01/outputs/fifo16x8_m2_mapped.v`)
   - Archived `typical.lib`, `design.tcl`, `fifo16x8_m2.v`
   - Environment variables: `FIFO_CLOCK_NS` (`20.0`, `3.0`, or `2.5`) and `FIFO_STA_NETLIST` (path to the Verilog to time)
-- **Commands (example shown for the `2.5` ns case; repeat with `20.0` / `3.0`):**
+- **Bash setup for the 2.5 ns case.** Repeat for 20 ns and 3 ns.
   ```bash
   cd /home/student/rtlKGD/sta/runs
   mkdir -p sw1/cases/2p5ns/{fixed_sta/hold_details,remap,remapped_sta/hold_details}
   cp -a sta_sweep_20261205_01/inputs sw1/
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   setenv FIFO_CLOCK_NS 2.5
+  ```
 
-  # 3a. STA on fixed Step 2 netlist (redirect stdin from /dev/null)
+  **3a.** Check timing on the fixed Step 2 netlist. Keep the input redirection from `/dev/null` so Tempus exits when the script finishes.
+  ```csh
   cd /home/student/rtlKGD/sta/runs/sw1/cases/2p5ns/fixed_sta
   setenv FIFO_STA_NETLIST /home/student/rtlKGD/synth/runs/syn_map_20261205_01/outputs/fifo16x8_m2_mapped.v
   tempus -no_gui -files ../../../inputs/sta_pre_layout.tcl < /dev/null
+  ```
 
-  # 3b. Separate hold and reset-removal breakdown
+  **3b.** Inspect hold and reset removal separately.
+  ```csh
   cd hold_details
   tempus -no_gui -files ../../../../inputs/sta_hold_details.tcl < /dev/null
+  ```
 
-  # 3c. Fresh Genus remap at 2.5 ns
+  **3c.** Remap the design in Genus at 2.5 ns.
+  ```csh
   cd ../../remap
   genus -abort_on_error -batch -no_gui -disable_user_startup -log genus -files ../../../inputs/synth_timing_sweep.tcl < /dev/null
+  ```
 
-  # 3d. STA on the freshly remapped netlist
+  **3d.** Check timing on the new netlist.
+  ```csh
   cd ../remapped_sta
   setenv FIFO_STA_NETLIST /home/student/rtlKGD/sta/runs/sw1/cases/2p5ns/remap/fifo16x8_m2_mapped.v
   tempus -no_gui -files ../../../inputs/sta_pre_layout.tcl < /dev/null
@@ -311,14 +361,22 @@ Mathematically prove the remapped gate-level netlist equals the golden RTL acros
 - **Reference run:** `lec/runs/lec_remap_20261205_01/` (has `cases/3ns/` and `cases/2p5ns/`)
 - **Script:** [rtl2remap.do](../../rtlKGD/lec/scripts/rtl2remap.do) *(a `.do` file, not `.tcl`)*
 - **Inputs (in `../inputs/`):** `typical.lib`, golden `fifo16x8_m2.v`, revised `fifo16x8_m2_mapped.v`.
-- **Commands (example for `2p5ns`; swap `2p5ns` with `3ns` for the other case):**
+- **Bash setup for `2p5ns`.** Use `3ns` for the other case.
   ```bash
   cd /home/student/rtlKGD/lec/runs
   mkdir -p l1/cases/2p5ns/work
   cp -a lec_remap_20261205_01/cases/2p5ns/inputs l1/cases/2p5ns/
   cp -a lec_remap_20261205_01/cases/2p5ns/work/rtl2remap.do l1/cases/2p5ns/work/
   cd l1/cases/2p5ns/work
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   lec -nogui -nolicwait -dofile rtl2remap.do -logfile conformal.log < /dev/null
   ```
@@ -334,14 +392,22 @@ Estimate vectorless (default activity) vs VCD-driven power on the 322-cell Step 
 - **Reference run:** `synth/runs/power_prelayout_20261205_01/`
 - **Script:** [power_pre_layout.tcl](../../rtlKGD/synth/scripts/power_pre_layout.tcl)
 - **Inputs (in `../inputs/`):** `typical.lib`, `fifo16x8_m2_mapped.v` (Step 2), `fifo16x8.sdc`, `fifo16x8_m2_a.vcd` (Step 0).
-- **Commands:**
+- **Bash setup:**
   ```bash
   cd /home/student/rtlKGD/synth/runs
   mkdir -p pw1/work
   cp -a power_prelayout_20261205_01/inputs pw1/
   cd pw1/work
   (cd ../inputs && sha256sum -c SHA256SUMS)
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   genus -abort_on_error -batch -no_gui -disable_user_startup -log genus -files ../inputs/power_pre_layout.tcl < /dev/null
   ```
@@ -357,14 +423,22 @@ Check that every flip-flop in the RTL obeys scan DFT rules (clean clock `clk`, c
 - **Reference run:** `synth/runs/dft_preflight_20261205_01/`
 - **Script:** [dft_preflight.tcl](../../rtlKGD/synth/scripts/dft_preflight.tcl)
 - **Inputs (`../inputs/`):** `config/design.tcl`, `constraints/fifo16x8.sdc`, `lib/typical.lib`, `rtl/fifo16x8_m2.v`.
-- **Commands:**
+- **Bash setup:**
   ```bash
   cd /home/student/rtlKGD/synth/runs
   mkdir -p df1/work
   cp -a dft_preflight_20261205_01/inputs df1/
   cd df1/work
   (cd ../inputs && sha256sum -c SHA256SUMS)
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   genus -abort_on_error -batch -no_gui -disable_user_startup -log genus -files ../inputs/synth/scripts/dft_preflight.tcl < /dev/null
   ```
@@ -380,14 +454,22 @@ Synthesize from RTL with scan flip-flops (`SDFFRHQX1`) and stitch one 146-flop s
 - **Reference run:** `synth/runs/scan_insert_20261205_01/` *(note: `scan_insert_20261202_02` uses the exact same `scan_insert.tcl`)*
 - **Script:** [scan_insert.tcl](../../rtlKGD/synth/scripts/scan_insert.tcl)
 - **Inputs (`../inputs/`):** `config/design.tcl`, `constraints/fifo16x8.sdc`, `lib/typical.lib`, `rtl/fifo16x8_m2.v`.
-- **Commands:**
+- **Bash setup:**
   ```bash
   cd /home/student/rtlKGD/synth/runs
   mkdir -p s1/work
   cp -a scan_insert_20261205_01/inputs s1/
   cd s1/work
   (cd ../inputs && sha256sum -c SHA256SUMS)
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   genus -abort_on_error -batch -no_gui -files ../inputs/synth/scripts/scan_insert.tcl
   ```
@@ -408,20 +490,32 @@ Compile the 90 nm Verilog cell library into a Tessent `.mdt` model, then generat
 - **Reference run:** `dft/runs/atpg_tessent_20261205_01/`
 - **Scripts:** [build_mdt.do](../../rtlKGD/dft/scripts/build_mdt.do), [atpg_stuck_at.do](../../rtlKGD/dft/scripts/atpg_stuck_at.do), [fifo_scan.testproc](../../rtlKGD/dft/scripts/fifo_scan.testproc) *(no `.tcl` files here — Tessent uses `.do` and `.testproc`)*
 - **Inputs (`../inputs/`):** `lib/typical.v`, `netlist/fifo16x8_m2_scan.v` (from Step 6b), `dft/scripts/{build_mdt.do,atpg_stuck_at.do,fifo_scan.testproc}`.
-- **Commands:**
+- **Bash setup:**
   ```bash
   cd /home/student/rtlKGD/dft/runs
   mkdir -p a1/{work,reports,outputs}
   cp -a atpg_tessent_20261205_01/inputs a1/
   cd a1/work
   (cd ../inputs && sha256sum -c SHA256SUMS)
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Mentor C-shell**
+  ```csh
   source ~/cshrc_mentor
+  ```
 
-  # 1. Compile 90 nm Verilog cell models into gsclib090_typical.mdt
+  Compile the 90 nm Verilog cell models into `gsclib090_typical.mdt`.
+  ```csh
   libcomp ../inputs/lib/typical.v -dofile ../inputs/dft/scripts/build_mdt.do
+  ```
 
-  # 2. Generate stuck-at ATPG patterns
+  Generate stuck-at ATPG patterns.
+  ```csh
   tessent -shell -logfile tessent_atpg.log -replace -dofile ../inputs/dft/scripts/atpg_stuck_at.do
   ```
 - **Outputs & check:**
@@ -442,14 +536,22 @@ Export the functional SDC (with `set_case_analysis 0 [get_ports scan_en]`) and t
 - **Reference run:** `synth/runs/scan_pnr_handoff_20261205_01/`
 - **Scripts:** Staged `scan_insert.tcl` inside `scan_pnr_handoff_20261205_01/inputs/synth/scripts/` (which sources [scan_pnr_handoff.tcl](../../rtlKGD/synth/scripts/scan_pnr_handoff.tcl) at the end — do **not** run `scan_pnr_handoff.tcl` by itself).
 - **Inputs (`../inputs/`):** Same scan-build inputs plus staged `scan_pnr_handoff.tcl`.
-- **Commands:**
+- **Bash setup:**
   ```bash
   cd /home/student/rtlKGD/synth/runs
   mkdir -p h1/work
   cp -a scan_pnr_handoff_20261205_01/inputs h1/
   cd h1/work
   (cd ../inputs && sha256sum -c SHA256SUMS)
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   genus -abort_on_error -batch -no_gui -files ../inputs/synth/scripts/scan_insert.tcl
   ```
@@ -472,14 +574,22 @@ Load the ATPG-tested scan netlist, combined 90 nm LEF, MMMC timing/RC view, and 
   - `constraints/fifo16x8_m2_scan.sdc` (unit lines omitted because `innovus_import.tcl` sets `1ns` / `1pf`)
   - `fifo16x8_m2_scan.scandef` (or staged scan DEF path in `inputs/`)
   - `lib/gsclib090_translated.lef`, `lib/typical.lib`, `lib/gpdk090.lef.extended.CapTbl`, `lib/gpdk090_9l.tch`
-- **Commands:**
+- **Bash setup:**
   ```bash
   cd /home/student/rtlKGD/pnr/runs
   mkdir -p i1/{work,reports,outputs,db}
   cp -a innovus_import_20261205_01/inputs i1/
   cd i1/work
   (cd ../inputs && sha256sum -c SHA256SUMS)
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   innovus -no_gui -files ../inputs/pnr/scripts/innovus_import.tcl -log innovus_import
   ```
@@ -498,14 +608,22 @@ Create the core box, die box, 6.0 µm ring margins (snapped to 6.09 µm on the 0
 - **Reference run:** `pnr/runs/floorplan_20261206_01/`
 - **Script:** [floorplan.tcl](../../rtlKGD/pnr/scripts/floorplan.tcl)
 - **Inputs (`../inputs/`):** `fifo_import.enc.dat/` (Step 7 checkpoint), `pnr/scripts/floorplan.tcl`.
-- **Commands:**
+- **Bash setup:**
   ```bash
   cd /home/student/rtlKGD/pnr/runs
   mkdir -p f1/{work,reports,outputs,db}
   cp -a floorplan_20261206_01/inputs f1/
   cd f1/work
   (cd ../inputs && sha256sum -c SHA256SUMS && sha256sum -c UPSTREAM_DB_SHA256SUMS)
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   innovus -no_gui -files ../inputs/pnr/scripts/floorplan.tcl -log floorplan
   ```
@@ -529,14 +647,22 @@ Place and fix all 25 signal pins on track (`Metal3` for left/right, `Metal2` for
 - **Reference run:** `pnr/runs/chip_plan_20261206_01/`
 - **Script:** [pin_assignment.tcl](../../rtlKGD/pnr/scripts/pin_assignment.tcl)
 - **Inputs (`../inputs/`):** `fifo_floorplan.enc.dat/` (Step 8 checkpoint), `pnr/scripts/pin_assignment.tcl`.
-- **Commands:**
+- **Bash setup:**
   ```bash
   cd /home/student/rtlKGD/pnr/runs
   mkdir -p cp1/{work,reports,outputs,db}
   cp -a chip_plan_20261206_01/inputs cp1/
   cd cp1/work
   (cd ../inputs && sha256sum -c SHA256SUMS)
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   innovus -no_gui -files ../inputs/pnr/scripts/pin_assignment.tcl -log pins
   ```
@@ -575,14 +701,22 @@ Place all standard cells legally into the 37 rows, reorder the 146-flop scan cha
 - **Reference run:** `pnr/runs/place_20261206_01/`
 - **Script:** [placement.tcl](../../rtlKGD/pnr/scripts/placement.tcl)
 - **Inputs (`../inputs/`):** `fifo_chip_plan.enc.dat/` (Step 9b checkpoint), `pnr/scripts/placement.tcl`.
-- **Commands:**
+- **Bash setup:**
   ```bash
   cd /home/student/rtlKGD/pnr/runs
   mkdir -p p1/{work,reports,outputs,db}
   cp -a place_20261206_01/inputs p1/
   cd p1/work
   (cd ../inputs && sha256sum -c SHA256SUMS)
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   innovus -no_gui -files ../inputs/pnr/scripts/placement.tcl -log placement
   ```
@@ -602,14 +736,22 @@ Build the balanced `clk` tree across all 146 sinks using explicit 90 nm clock bu
 - **Reference run:** `pnr/runs/cts_20261206_01/`
 - **Script:** [cts_11_12.tcl](../../rtlKGD/pnr/scripts/cts_11_12.tcl) *(automatically creates `../db`, `../outputs`, `../reports/{setup,hold}`)*
 - **Inputs (`../inputs/`):** `fifo_placed.enc.dat/` (Step 10 checkpoint), `pnr/scripts/cts_11_12.tcl`.
-- **Commands:**
+- **Bash setup:**
   ```bash
   cd /home/student/rtlKGD/pnr/runs
   mkdir -p c1/work
   cp -a cts_20261206_01/inputs c1/
   cd c1/work
   (cd ../inputs && sha256sum -c SHA256SUMS)
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   innovus -no_gui -files ../inputs/pnr/scripts/cts_11_12.tcl -log cts
   ```
@@ -628,14 +770,22 @@ Route all 468 regular signal nets using NanoRoute and run native DRC and connect
 - **Reference run:** `pnr/runs/route_20261206_01/`
 - **Script:** [route_13.tcl](../../rtlKGD/pnr/scripts/route_13.tcl)
 - **Inputs (`../inputs/`):** `fifo_cts.enc.dat/` (Steps 11–12 checkpoint), `pnr/scripts/route_13.tcl`.
-- **Commands:**
+- **Bash setup:**
   ```bash
   cd /home/student/rtlKGD/pnr/runs
   mkdir -p rt1/work
   cp -a route_20261206_01/inputs rt1/
   cd rt1/work
   (cd ../inputs && sha256sum -c SHA256SUMS)
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   innovus -no_gui -files ../inputs/pnr/scripts/route_13.tcl -log route
   ```
@@ -654,14 +804,22 @@ Extract RC parasitics across `typical` (25 °C), `slow` (125 °C), and `fast` (0
 - **Reference run:** `extraction/runs/extract_20261206_01/`
 - **Script:** [extract_sta_14.tcl](../../rtlKGD/extraction/scripts/extract_sta_14.tcl)
 - **Inputs (`../inputs/`):** `fifo_routed.enc.dat/` (Step 13 checkpoint, including its internal `mmmc/views/func_typ/latency.sdc`), `lib/{typical,slow,fast}.lib`, `lib/gpdk090_9l.tch`.
-- **Commands:**
+- **Bash setup:**
   ```bash
   cd /home/student/rtlKGD/extraction/runs
   mkdir -p ex1/work
   cp -a extract_20261206_01/inputs ex1/
   cd ex1/work
   (cd ../inputs && sha256sum -c SHA256SUMS)
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   innovus -no_gui -files ../inputs/extraction/scripts/extract_sta_14.tcl -log extract
   ```
@@ -680,7 +838,7 @@ Upsize the 7 drivers flagged with max-capacitance violations in Step 14 and run 
 - **Reference run:** `pnr/runs/route_20261206_02/`
 - **Script:** [resize_15.tcl](../../rtlKGD/pnr/scripts/resize_15.tcl)
 - **Inputs (`../inputs/`):** `fifo_extracted.enc.dat/` (Step 14 checkpoint), `resize_plan.txt`, env var `FIFO_RESIZE_PLAN` (Tcl list of `instance old_master new_master` triples).
-- **Commands:**
+- **Bash setup:**
   ```bash
   cd /home/student/rtlKGD/pnr/runs
   mkdir -p eco1/work
@@ -688,9 +846,15 @@ Upsize the 7 drivers flagged with max-capacitance violations in Step 14 and run 
   cd eco1/work
   cat ../inputs/resize_plan.txt
   ```
-  Verify `resize_plan.txt` contains the 7 `instance old_master new_master` triples (no header/comment lines). Then in `csh`:
+  Verify that `resize_plan.txt` has seven `instance old_master new_master` rows and no header or comment lines.
+
+  **Start C-shell from Bash**
   ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   setenv FIFO_RESIZE_PLAN "`tr '\n' ' ' < ../inputs/resize_plan.txt`"
   innovus -no_gui -files ../inputs/pnr/scripts/resize_15.tcl -log resize
@@ -710,14 +874,22 @@ Add standard-cell fillers across empty row sites to ensure well/implant continui
 - **Reference run:** `pv/runs/pv_routed_20261206_01/`
 - **Script:** [fill_stream_15.tcl](../../rtlKGD/pv/scripts/fill_stream_15.tcl)
 - **Inputs (`../inputs/`):** `signoff_source.enc.dat/` (copy of Step 15a `fifo_eco.enc.dat`), `soce_gds.map`, `gds/*.gds` (standard-cell layout links).
-- **Commands:**
+- **Bash setup:**
   ```bash
   cd /home/student/rtlKGD/pv/runs
   mkdir -p pv1/work
   cp -a pv_routed_20261206_01/inputs pv1/
   cd pv1/work
   (cd ../inputs && sha256sum -c SHA256SUMS)
+  ```
+
+  **Start C-shell from Bash**
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   innovus -no_gui -files ../inputs/pv/scripts/fill_stream_15.tcl -log fill_stream
   ```
@@ -784,22 +956,34 @@ Regenerate stuck-at ATPG patterns for the **final post-ECO/post-fill netlist** (
 - **Reference run:** `dft/runs/atpg_routed_20261206_01/`
 - **Scripts:** [atpg_16.do](../../rtlKGD/dft/scripts/atpg_16.do), [fifo_scan.testproc](../../rtlKGD/dft/scripts/fifo_scan.testproc), [xcelium_16.tcl](../../rtlKGD/sim/scripts/xcelium_16.tcl)
 - **Inputs (`../inputs/`):** `netlist/fifo16x8_m2_scan.v` (byte-matched copy of final `fifo16x8_m2_routed.v`), `sdf/fifo16x8_m2_scan.sdf` (byte-matched copy of `fifo16x8_m2_postfill_typical.sdf`), `lib/gsclib090_typical.mdt`, `lib/typical.v`, functional GLS testbench.
-- **Commands:**
+- **Bash setup:**
   ```bash
   cd /home/student/rtlKGD/dft/runs
   mkdir -p a2/work
   cp -a atpg_routed_20261206_01/inputs a2/
   cd a2/work
   (cd ../inputs && sha256sum -c SHA256SUMS)
+  ```
 
-  # Part 1: Final Tessent ATPG (Mentor environment)
+  **Bash** · Start a fresh shell for Tessent.
+  ```bash
   csh
+  ```
+
+  **Mentor C-shell**
+  ```csh
   source ~/cshrc_mentor
   tessent -shell -logfile tessent_atpg.log -replace -dofile ../inputs/dft/scripts/atpg_16.do
   exit
+  ```
 
-  # Part 2: Scan-order cross-check + SDF functional GLS + serial & parallel ATPG sims (Cadence environment)
+  **Back in Bash** · Start a fresh shell for the scan checks and Xcelium simulations.
+  ```bash
   csh
+  ```
+
+  **Cadence C-shell**
+  ```csh
   source ~/cshrc_cad
   tclsh ../inputs/sim/scripts/xcelium_16.tcl
   exit
@@ -820,7 +1004,7 @@ Cross-check that Step 16 simulated the **exact** final netlist and nominal SDF f
 - **Reference run:** `release/fifo16x8_m2_20261206_01/`
 - **Script:** [release_17.tcl](../../rtlKGD/release/scripts/release_17.tcl) (takes 3 arguments: `<pv-run> <final-atpg-run> <new-release-dir>`)
 - **Inputs:** Completed Step 15 run directory + completed Step 16 run directory (byte-matched netlist and nominal SDF).
-- **Commands (packaging from your own `pv1` and `a2` runs; or swap in the official `*_20261206_01` paths to test packaging alone):**
+- **Package the release in Bash.** Use your `pv1` and `a2` runs. To test packaging alone, use the official `*_20261206_01` inputs.
   ```bash
   cd /home/student/rtlKGD
   tclsh dft/runs/atpg_routed_20261206_01/inputs/release/scripts/release_17.tcl \
@@ -840,13 +1024,15 @@ Cross-check that Step 16 simulated the **exact** final netlist and nominal SDF f
 
 | Symptom / error | Cause | Fix |
 | --- | --- | --- |
+| `setenv: command not found` | The command reached Bash. | Enter `csh` on its own, wait for the new prompt and run the section's `source` line again. |
+| A lone `>` after pasting in the shell | The shell is waiting for the rest of a command. | Press Ctrl+C once, check the prompt and enter the complete command again. |
 | `genus: cannot open ...` or Tcl ignores script | Missing `-files` flag | Use `genus -files ../inputs/...` (not `genus ../inputs/...`). |
 | `../inputs/...: No such file or directory` | Forgot `cp -a <ref>/inputs <practice>/`, or still in previous run's `work/` | Check `pwd` and `ls ../inputs`; copy `inputs` into your practice folder. |
 | `libcomp: Command not found` or `tessent: Command not found` | Sourced `~/cshrc_cad` instead of `~/cshrc_mentor` | `exit` to bash, run `csh`, then `source ~/cshrc_mentor`. |
 | `innovus` / `genus` / `xrun` fails after Tessent | Still inside Mentor `csh` | `exit` to bash, run `csh`, then `source ~/cshrc_cad`. |
 | Commands fail at `@genus:root: >` or `innovus 1>` | Typing shell commands inside an EDA prompt | Type `exit` to get back to Linux shell. |
 | `cannot open ../reports/...` or `../db/...` in Steps 6c, 7, 8, 9, 10 | Script expects sibling output folders to already exist | Run `mkdir -p <run>/{work,reports,outputs,db}` before launching the tool. |
-| `Use a fresh ... work directory` in Steps 14–16 | Re-running inside a directory that already has outputs/DB | Clear `rm -rf ../db ../outputs ../reports` (or `drc cdl lvs_erc` for Assura) or pick a new practice folder. |
+| `Use a fresh ... work directory` in Steps 14–16 | The practice run already has results. | Choose a new practice folder at the same depth. Repeat the setup there so the previous results stay available for comparison. |
 | `tempus` hangs after finishing script | Waiting on interactive stdin | Add `< /dev/null` at the end of the `tempus` command. |
 | `displayScanChain -color red` errors in Innovus | `-color` unsupported in Innovus 20.14 | Run bare `displayScanChain`. |
 | `gui_show` fails / no GUI window | `$DISPLAY` is empty | Enable X11 forwarding in MobaXterm session settings and reconnect. |

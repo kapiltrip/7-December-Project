@@ -8,11 +8,11 @@
 
 | Guide | Use it to |
 | --- | --- |
-| [Command runbook](docs/guides/handy-runbook.md) | Find the working directory, command, script and expected result for each step. |
-| [Simulation to GDSII](docs/guides/simulation-to-gdsii-guide.docx) | Follow the implementation from the RTL testbench through the physical checks. |
+| [Command runbook](docs/guides/handy-runbook.md) | Practice the flow in separate run folders. Check the [shell setup](docs/guides/handy-runbook.md#before-you-start) before copying commands. |
+| [Simulation to GDSII](docs/guides/simulation-to-gdsii-guide.docx) | Open the saved runs in the GUI. Start on page 3 for MobaXterm and X11 setup or page 34 for the Tcl reference. |
 | [Live server demo](docs/guides/live-server-demo-guide.docx) | Prepare a walkthrough on the college server. |
 
-The [GitHub archive](https://github.com/kapiltrip/7-December-Project/tree/main/docs/guides/archive) holds the earlier Word runbook and synthesis walkthrough.
+Earlier Word guides remain available in Git history. [RTL-to-GDSII runbook](https://github.com/kapiltrip/7-December-Project/blob/d6f4729049997414b8ca7597b7e6d42bc7e995f5/docs/guides/archive/rtl-to-gdsii-runbook.docx) · [Synthesis walkthrough](https://github.com/kapiltrip/7-December-Project/blob/d6f4729049997414b8ca7597b7e6d42bc7e995f5/docs/guides/archive/synthesis-walkthrough.docx)
 
 ## Design files
 
